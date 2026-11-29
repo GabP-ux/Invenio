@@ -118,6 +118,12 @@ subs = {
     "microfoni": ("audio", "Microfoni"),
     "amplificatori-audio": ("circuiti-integrati", "Amplificatori audio"),
     "dac": ("mcu", "Convertitori digitale-analogico"),
+    "imu": ("sensori", "Sensori di movimento – giroscopi e IMU"),
+    "corrente": ("sensori", "Sensori di corrente"),
+    "touch": ("sensori", "Sensori touch capacitivi"),
+    "ricevitori-ir": ("sensori", "Sensori ottici – ricevitori per telecomandi"),
+    "reed": ("interruttori", "Interruttori reed e finecorsa"),
+    "ventole": ("termico", "Ventole"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -172,4 +178,8 @@ principles = [
     {"id": "cristalli-liquidi", "name": "Cristalli liquidi", "text": "Molecole allungate che si dispongono a elica e ruotano la polarizzazione della luce; una tensione le allinea e la rotazione sparisce. Tra due filtri polarizzatori, questo accende o spegne un pixel.", "source": {"title": "Wikipedia – Display a cristalli liquidi", "url": "https://it.wikipedia.org/wiki/Display_a_cristalli_liquidi"}},
     {"id": "elettroforesi", "name": "Elettroforesi", "text": "Particelle cariche sospese in un liquido si spostano verso l'elettrodo di carica opposta. Tolta la tensione, restano dove sono.", "source": {"title": "Wikipedia – Carta elettronica", "url": "https://it.wikipedia.org/wiki/Carta_elettronica"}},
     {"id": "multiplexing", "name": "Multiplexing", "text": "Più elementi condividono gli stessi fili e vengono accesi a turno, così in fretta che l'occhio li vede tutti accesi insieme.", "source": {"title": "Wikipedia – Display a sette segmenti", "url": "https://it.wikipedia.org/wiki/Display_a_sette_segmenti"}},
+    {"id": "coriolis", "name": "Effetto Coriolis", "text": "Un oggetto che si muove dentro qualcosa che ruota subisce una spinta di lato, proporzionale alla velocità di rotazione. Misurando quella spinta si misura quanto in fretta si sta girando.", "source": {"title": "Wikipedia – Vibrating structure gyroscope", "url": "https://en.wikipedia.org/wiki/Vibrating_structure_gyroscope"}},
+    {"id": "magnetoresistenza", "name": "Magnetoresistenza", "text": "In alcuni materiali magnetici la resistenza elettrica cambia con la direzione del campo magnetico rispetto alla corrente: si può misurare anche un campo debole come quello terrestre.", "source": {"title": "Wikipedia – Magnetoresistenza", "url": "https://it.wikipedia.org/wiki/Magnetoresistenza"}},
+    {"id": "modulazione", "name": "Modulazione su portante", "text": "Il segnale viene trasportato accendendo e spegnendo un'onda veloce a frequenza fissa (la portante). Il ricevitore ascolta solo quella frequenza e ignora le altre luci o rumori.", "source": {"title": "Wikipedia – Modulazione", "url": "https://it.wikipedia.org/wiki/Modulazione"}},
+    {"id": "magnetizzazione", "name": "Magnetizzazione", "text": "Un pezzo di ferro o nichel vicino a un magnete diventa a sua volta una calamita, con i suoi poli: per questo viene attratto.", "source": {"title": "Wikipedia – Magnetizzazione", "url": "https://it.wikipedia.org/wiki/Magnetizzazione"}},
 ]

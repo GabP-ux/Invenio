@@ -12,6 +12,7 @@ import * as Fo from './fondamenti'
 import * as Ce from './cervello'
 import * as S2 from './semiconduttori2'
 import * as In from './interfacce'
+import * as Sa from './sensatt2'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -110,6 +111,16 @@ export const VIS = {
   'microfono-mems': vis(In.MicrofonoMems, true),
   'classe-d': vis(In.ClasseD, true),
   dac: vis(In.Dac, true),
+  giroscopio: vis(Sa.Giroscopio, true),
+  magnetometro: vis(Sa.Magnetometro, true),
+  'sensore-corrente': vis(Sa.SensoreCorrente, true),
+  'touch-capacitivo': vis(Sa.TouchCapacitivo, true),
+  'cella-carico': vis(Sa.CellaCarico, true),
+  'ricevitore-ir': vis(Sa.RicevitoreIr, true),
+  reed: vis(Sa.Reed, true),
+  'driver-passo-passo': vis(Sa.DriverPassoPasso, true),
+  esc: vis(Sa.Esc, true),
+  ventola: vis(Sa.Ventola, true),
 }
 
 export function Visual ({ k, mode }) {

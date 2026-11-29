@@ -47,9 +47,17 @@
   "artist": "Retired electrician",
   "license": "CC0"
  },
+ "80mm fan.jpg": {
+  "artist": "cappie2000",
+  "license": "pubblico dominio"
+ },
  "A few Jumper Wires.jpg": {
   "artist": "oomlout",
   "license": "CC BY-SA 2.0"
+ },
+ "A4988 stepper motor driver.jpg": {
+  "artist": "Kushagra Keshari",
+  "license": "CC BY-SA 4.0"
  },
  "ATMEGA328P-PU.jpg": {
   "artist": "oomlout",
@@ -99,6 +107,14 @@
   "artist": "Iliakriv",
   "license": "CC BY-SA 3.0"
  },
+ "Brushless ESC and propellor.jpg": {
+  "artist": "Drew Dollas",
+  "license": "CC BY-SA 3.0"
+ },
+ "Capacitive touch buttons.jpg": {
+  "artist": "Zeroping",
+  "license": "CC BY 4.0"
+ },
  "Carbon film resistor cross section.jpg": {
   "artist": "TubeTimeUS",
   "license": "CC BY-SA 4.0"
@@ -117,6 +133,10 @@
  },
  "Coaxial cable braided wire.jpg": {
   "artist": "Wtshymanski",
+  "license": "CC BY-SA 4.0"
+ },
+ "Computer fan aka CPU fan with dust in it.jpg": {
+  "artist": "B722N",
   "license": "CC BY-SA 4.0"
  },
  "Concept of LiDAR.svg": {
@@ -138,6 +158,10 @@
  "DHT22 digital temperature and humidity sensor module pcb.jpg": {
   "artist": "Suyash Dwivedi",
   "license": "CC BY-SA 4.0"
+ },
+ "Digital Compass sensor.jpg": {
+  "artist": "Ctg4Rahat",
+  "license": "CC BY 3.0"
  },
  "Diode 1N4007.jpg": {
   "artist": "Zxelt",
@@ -199,6 +223,10 @@
   "artist": "SLXViper",
   "license": "CC BY-SA 3.0"
  },
+ "GY-521 MPU-6050 Module 3 Axis Gyroscope + Accelerometer 0487.jpg": {
+  "artist": "Nevit Dilmen",
+  "license": "CC BY-SA 3.0"
+ },
  "Generic 2N2222A.jpeg": {
   "artist": "MarkMossGH",
   "license": "CC0"
@@ -233,6 +261,10 @@
  },
  "I2C analyze.jpg": {
   "artist": "Martinfred",
+  "license": "CC BY-SA 4.0"
+ },
+ "Interrupteur reed.jpg": {
+  "artist": "Timothée Cognard",
   "license": "CC BY-SA 4.0"
  },
  "JST CZH hand crimper tool.jpg": {
@@ -282,6 +314,18 @@
  "Memory Spring Quadrat.jpg": {
   "artist": "DaniSMI",
   "license": "CC BY-SA 4.0"
+ },
+ "Miniature S-beam load cell.jpg": {
+  "artist": "FUTEK Advanced Sensor Technology, Inc",
+  "license": "CC BY-SA 4.0"
+ },
+ "Motor and ESC Connected By Butt Connectors.JPG": {
+  "artist": "Shatton8111",
+  "license": "CC BY-SA 3.0"
+ },
+ "Mpu6050-big-HD.jpg": {
+  "artist": "ZeptoBars",
+  "license": "CC BY 3.0"
  },
  "NE555 DIP & SOIC.jpg": {
   "artist": "Swift.Hg",
@@ -359,6 +403,10 @@
   "artist": "Phiarc",
   "license": "CC BY-SA 4.0"
  },
+ "Reed switch.jpg": {
+  "artist": "Bidgee",
+  "license": "CC BY 3.0"
+ },
  "Rotary Encoder.jpg": {
   "artist": "Projuktiponno",
   "license": "CC BY-SA 4.0"
@@ -415,6 +463,10 @@
   "artist": "ToT89",
   "license": "CC BY-SA 4.0"
  },
+ "SparkFun ACS712 HallSensor 08882-01.jpg": {
+  "artist": "SparkFun",
+  "license": "CC BY 2.0"
+ },
  "SparkFun HC-SR04 Ultrasonic-Sensor 13959-01a.jpg": {
   "artist": "SparkFun",
   "license": "CC BY 2.0"
@@ -425,6 +477,10 @@
  },
  "TP4056 board P1089956.jpg": {
   "artist": "-stk",
+  "license": "CC BY-SA 4.0"
+ },
+ "TSOP1738 infrared (IR) receiver sensor (1).jpg": {
+  "artist": "Suyash Dwivedi",
   "license": "CC BY-SA 4.0"
  },
  "Tact switch cross section.jpg": {

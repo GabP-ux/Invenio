@@ -36,11 +36,11 @@ Legenda: ✅ già nell'app · ⬜ da fare
 
 ## 7 · Sentire — sensori
 - ✅ 15 sensori (distanza, movimento, Hall, temperatura, luce, forza, encoder, GPS…) · ✅ 6 sensori ambientali
-- ⬜ IMU e giroscopio · ⬜ Magnetometro (bussola) · ⬜ Microfono MEMS · ⬜ Sensore di corrente · ⬜ Touch capacitivo · ⬜ Cella di carico + HX711 · ⬜ Ricevitore IR · ⬜ Reed e finecorsa
+- ✅ Giroscopio e IMU · ✅ Magnetometro (bussola) · ✅ Sensore di corrente · ✅ Touch capacitivo · ✅ Cella di carico + HX711 · ✅ Ricevitore IR · ✅ Interruttore reed (con i finecorsa come variante)
 
 ## 8 · Muovere — attuatori
 - ✅ 14 attuatori (motori DC, BLDC, passo-passo, servo, solenoide, relè, piezo, Peltier, ponte H…)
-- ⬜ Driver per passo-passo (A4988) · ⬜ ESC per motori brushless · ⬜ Ventola · ⬜ Pompa
+- ✅ Driver per passo-passo (A4988) · ✅ ESC per motori brushless · ✅ Ventola (le pompe come variante)
 
 ## 9 · Pensare — elaborazione
 - ✅ Microcontrollore · ✅ Convertitore analogico-digitale (ADC) · ✅ PWM · ⬜ Interrupt e timer · ⬜ Memorie (flash, EEPROM) · ⬜ Computer a scheda singola (Raspberry Pi)
@@ -56,13 +56,13 @@ Legenda: ✅ già nell'app · ⬜ da fare
 2. ✅ **Pensare + comunicare**: microcontrollore, ADC, PWM, UART, I²C, SPI, ESP32, LED indirizzabili. Collega sensori e attuatori già presenti.
 3. ✅ **Semiconduttori 2**: Zener, optoaccoppiatore, amplificatore operazionale, 555, porte logiche.
 4. ✅ **Interfacce**: display, e-paper, 7 segmenti, audio (microfono, classe D, DAC).
-5. **Sensori 2 e attuatori 2** ← prossima: IMU, magnetometro, corrente, touch, cella di carico, IR, driver passo-passo, ESC, ventole e pompe.
-6. **Radio e completamenti**: LoRa, RFID/NFC, BMS, alimentatore da rete, potenza ed energia, massa.
+5. ✅ **Sensori 2 e attuatori 2**: giroscopio, magnetometro, corrente, touch, cella di carico, IR, reed, driver passo-passo, ESC, ventola.
+6. **Radio e completamenti** ← prossima: LoRa, RFID/NFC, BMS, alimentatore da rete, potenza ed energia, massa.
 
 Ogni scheda nuova: testo dalla voce di Wikipedia citata, foto da Wikimedia Commons controllate a occhio, 1–2 domande di quiz, uno schema di funzionamento secondo la skill `invenio-schemi`.
 
 ## Percorsi tematici
-Oltre al feed, l'app propone percorsi con un obiettivo concreto (definiti in `tools/content/percorsi.py`): Il tuo primo circuito · Accendere e regolare la luce · Stazione meteo connessa · Far muovere un robot · Un progetto a batteria · Il banco da lavoro · Magneti, bobine e motori · Segnali e logica · Dal sensore al telefono · Schermi e suoni. Ogni passo è una scheda con una riga che spiega perché viene lì; il passo si completa con la spunta "studiato". Quando arrivano schede nuove, si aggiungono ai percorsi adatti o se ne crea uno nuovo.
+Oltre al feed, l'app propone percorsi con un obiettivo concreto (definiti in `tools/content/percorsi.py`): Il tuo primo circuito · Accendere e regolare la luce · Stazione meteo connessa · Far muovere un robot · Un progetto a batteria · Il banco da lavoro · Magneti, bobine e motori · Segnali e logica · Dal sensore al telefono · Schermi e suoni · Un drone che sta in aria · Toccare, pesare, comandare. Ogni passo è una scheda con una riga che spiega perché viene lì; il passo si completa con la spunta "studiato". Quando arrivano schede nuove, si aggiungono ai percorsi adatti o se ne crea uno nuovo.
 
 ## Regole per i quiz
 - Le alternative sbagliate sono errori che una persona potrebbe davvero fare (un fattore dimenticato, un rapporto invertito, un principio confuso con un altro), mai battute o risposte ovviamente assurde.
