@@ -3,6 +3,10 @@
   "artist": "SparkFun Electronics",
   "license": "CC BY 2.0"
  },
+ "16x2 LCD Display (cropped).jpg": {
+  "artist": "oomlout derivative work",
+  "license": "CC BY-SA 2.0"
+ },
  "18650 and 21700 lithium ion battery cell.jpg": {
   "artist": "Sevenethics",
   "license": "CC0"
@@ -51,6 +55,10 @@
   "artist": "oomlout",
   "license": "CC BY-SA 2.0"
  },
+ "Adafruit 128x64 OLED FeatherWing with Adafruit AHT20 Temperature & Humidity Sensor.gif": {
+  "artist": "Kattni Rembor",
+  "license": "CC BY-SA 3.0"
+ },
  "Adafruit GPS Module Breakout.jpg": {
   "artist": "oomlout",
   "license": "CC BY-SA 2.0"
@@ -59,8 +67,16 @@
   "artist": "autore sconosciuto",
   "license": "CC BY-SA 3.0"
  },
+ "Aurora electronic calculator DT210 10.jpg": {
+  "artist": "Coyau",
+  "license": "CC BY-SA 3.0"
+ },
  "BMP280Sensor.jpg": {
   "artist": "AGermanBeck",
+  "license": "CC BY-SA 4.0"
+ },
+ "Bang & Olufsen ICE POWER Module Class D Amplifier.jpg": {
+  "artist": "Musicproducer",
   "license": "CC BY-SA 4.0"
  },
  "Battery Series and Parallel Bulb.jpg": {
@@ -91,6 +107,10 @@
   "artist": "Glosome",
   "license": "CC BY-SA 4.0"
  },
+ "CirrusLogicCS4282-AB.jpg": {
+  "artist": "Chepry 💬 (Andrzej Barabasz) 📷 🇵🇱",
+  "license": "CC BY-SA 3.0"
+ },
  "Close-up of a polycrystalline solar PV panel.jpg": {
   "artist": "Guilhem Vellut",
   "license": "CC BY 2.0"
@@ -101,6 +121,10 @@
  },
  "Concept of LiDAR.svg": {
   "artist": "Cartographer3d",
+  "license": "CC BY-SA 4.0"
+ },
+ "Cross section of an electret microphone element.jpg": {
+  "artist": "TubeTimeUS",
   "license": "CC BY-SA 4.0"
  },
  "Crystal oscillator 4MHz.jpg": {
@@ -127,6 +151,10 @@
   "artist": "Journey234",
   "license": "pubblico dominio"
  },
+ "E Ink time table, Frankfurt am Main (LRM 20210314 161021).jpg": {
+  "artist": "Matti Blume",
+  "license": "CC BY-SA 4.0"
+ },
  "ESP32-C3 with Traffic Light Module from Above.jpg": {
   "artist": "DavesCodeMusings",
   "license": "CC0"
@@ -134,6 +162,10 @@
  "Electrolytic capacitors-P1090328.JPG": {
   "artist": "Elcap",
   "license": "CC0"
+ },
+ "Electronic paper display microphotography.jpg": {
+  "artist": "Nikita Mikheev",
+  "license": "CC BY-SA 4.0"
  },
  "Electronic-Axial-Lead-Resistors-Array.jpg": {
   "artist": "Evan-Amos",
@@ -174,6 +206,10 @@
  "HC SR04 Ultrasonic Module.jpg": {
   "artist": "Suyash Dwivedi",
   "license": "CC BY-SA 4.0"
+ },
+ "HD44780.jpg": {
+  "artist": "Autopilot",
+  "license": "CC BY-SA 3.0"
  },
  "Hall effect wafer n-doped germanium.jpg": {
   "artist": "Panoga",
@@ -307,6 +343,10 @@
   "artist": "The arduino.cc team",
   "license": "CC BY-SA 3.0"
  },
+ "R-2R Ladder.png": {
+  "artist": "autore non indicato",
+  "license": "CC BY-SA 3.0"
+ },
  "RG-6 coaxial cable.png": {
   "artist": "User",
   "license": "CC BY-SA 3.0"
@@ -349,6 +389,10 @@
  },
  "Servo motor 1530625.JPG": {
   "artist": "Nevit Dilmen",
+  "license": "CC BY-SA 3.0"
+ },
+ "Seven segment display-gallery.png": {
+  "artist": "Oliver Wolters",
   "license": "CC BY-SA 3.0"
  },
  "Silicon diode cross section.jpg": {

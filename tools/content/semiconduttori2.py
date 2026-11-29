@@ -22,10 +22,8 @@ card(id="zener", name="Diodo Zener", aka="es. 5,1 V · 1N4733A", area="semicondu
      diagram="zener",
      images=IMAGES.get("zener", []),
      source={"title": "Wikipedia – Diodo Zener", "url": "https://it.wikipedia.org/wiki/Diodo_Zener"},
-     quiz=[{"q": "Come si monta uno Zener per tenere ferma una tensione?", "options": ["Al contrario, con una resistenza in serie", "Come un diodo normale, senza resistenza", "In parallelo alla pila senza altro", "Non importa il verso"], "correct": 0,
-            "expl": "Lavora in polarizzazione inversa; la resistenza in serie limita la corrente."},
-           {"q": "Zener da 5,1 V, ingresso 12 V, resistenza 220 Ω. Quanta corrente passa (senza carico)?", "options": ["Circa 31 mA", "Circa 55 mA", "Circa 5 mA", "Nessuna"], "correct": 0,
-            "expl": "(12 − 5,1) ÷ 220 ≈ 0,031 A."}])
+     quiz=[{"q": "Come si monta uno Zener per tenere ferma una tensione?", "options": ["Diritto, con una resistenza in serie", "Al contrario, con una resistenza in serie", "Al contrario, direttamente sulla pila", "Diritto, in serie al carico"], "correct": 1, "expl": "Lavora in polarizzazione inversa; la resistenza in serie limita la corrente."},
+           {"q": "Zener da 5,1 V, ingresso 12 V, resistenza 220 Ω. Quanta corrente passa (senza carico)?", "options": ["Circa 31 mA", "Circa 55 mA", "Circa 23 mA", "0 mA"], "correct": 0, "expl": "(12 − 5,1) ÷ 220 ≈ 0,031 A."}])
 
 card(id="optoaccoppiatore", name="Optoaccoppiatore", aka="optoisolatore, es. PC817", area="opto", sub="optoisolatori",
      principles=["elettroluminescenza", "giunzione-pn"], related=["led", "fotodiodo", "rele"],
@@ -44,10 +42,8 @@ card(id="optoaccoppiatore", name="Optoaccoppiatore", aka="optoisolatore, es. PC8
      diagram="optoaccoppiatore",
      images=IMAGES.get("optoaccoppiatore", []),
      source={"title": "Wikipedia – Optoisolatore", "url": "https://it.wikipedia.org/wiki/Optoisolatore"},
-     quiz=[{"q": "Come passa il segnale dentro un optoaccoppiatore?", "options": ["Con la luce, tra un LED e un fototransistor", "Con un filo sottile", "Con un campo magnetico", "Con un suono"], "correct": 0,
-            "expl": "Il LED illumina il fototransistor: nessun collegamento elettrico tra i due lati."},
-           {"q": "Perché si usa un optoaccoppiatore invece di un collegamento diretto?", "options": ["Per isolare due circuiti con masse o tensioni diverse", "Per amplificare la tensione", "Per risparmiare un filo", "Per fare luce"], "correct": 0,
-            "expl": "L'isolamento protegge il lato delicato (es. il microcontrollore) dal lato ad alta tensione."}])
+     quiz=[{"q": "Come passa il segnale dentro un optoaccoppiatore?", "options": ["Con la luce di un LED verso un fototransistor", "Con il campo magnetico di una piccola bobina", "Con un filo sottile che fa da fusibile", "Con un condensatore che lascia passare gli impulsi"], "correct": 0, "expl": "Il LED illumina il fototransistor: nessun collegamento elettrico tra i due lati."},
+           {"q": "Perché si usa un optoaccoppiatore invece di un collegamento diretto?", "options": ["Per amplificare un segnale troppo debole", "Per invertire un segnale logico", "Per isolare circuiti con masse o tensioni diverse", "Per ridurre il consumo del microcontrollore"], "correct": 2, "expl": "L'isolamento protegge il lato delicato (es. il microcontrollore) dal lato ad alta tensione."}])
 
 card(id="amplificatore-operazionale", name="Amplificatore operazionale", aka="op-amp, es. LM358, TL072", area="circuiti-integrati", sub="amplificatori",
      principles=["amplificazione", "retroazione"], related=["bjt", "timer-555", "estensimetro"],
@@ -66,10 +62,8 @@ card(id="amplificatore-operazionale", name="Amplificatore operazionale", aka="op
      diagram="amplificatore-operazionale",
      images=IMAGES.get("amplificatore-operazionale", []),
      source={"title": "Wikipedia – Amplificatore operazionale", "url": "https://it.wikipedia.org/wiki/Amplificatore_operazionale"},
-     quiz=[{"q": "In un amplificatore non invertente con Rf = 10 kΩ e Rg = 1 kΩ, quanto vale il guadagno?", "options": ["11", "10", "0,1", "1"], "correct": 0,
-            "expl": "1 + 10 ÷ 1 = 11."},
-           {"q": "Che cosa succede se il segnale amplificato supererebbe l'alimentazione?", "options": ["L'uscita si ferma vicino all'alimentazione: l'onda viene tagliata", "L'uscita supera l'alimentazione", "L'op-amp cambia guadagno da solo", "L'uscita va a zero"], "correct": 0,
-            "expl": "L'uscita non può andare oltre le tensioni con cui l'op-amp è alimentato: si ha la saturazione."}])
+     quiz=[{"q": "In un amplificatore non invertente con Rf = 10 kΩ e Rg = 1 kΩ, quanto vale il guadagno?", "options": ["11", "10", "9", "0,1"], "correct": 0, "expl": "1 + 10 ÷ 1 = 11."},
+           {"q": "Che cosa succede se il segnale amplificato supererebbe l'alimentazione?", "options": ["L'uscita supera l'alimentazione per un istante", "L'op-amp riduce da solo il guadagno", "Resta vicino all'alimentazione: l'onda è tagliata", "L'uscita cambia segno e torna indietro"], "correct": 2, "expl": "L'uscita non può andare oltre le tensioni con cui l'op-amp è alimentato: si ha la saturazione."}])
 
 card(id="timer-555", name="Timer 555", aka="NE555", area="circuiti-integrati", sub="timer",
      principles=["confronto-soglie", "capacita"], related=["condensatore", "led", "amplificatore-operazionale"],
@@ -88,10 +82,8 @@ card(id="timer-555", name="Timer 555", aka="NE555", area="circuiti-integrati", s
      diagram="timer-555",
      images=IMAGES.get("timer-555", []),
      source={"title": "Wikipedia – NE555", "url": "https://it.wikipedia.org/wiki/NE555"},
-     quiz=[{"q": "Tra quali tensioni oscilla il condensatore in un 555 astabile?", "options": ["Tra 1/3 e 2/3 della tensione di alimentazione", "Tra 0 V e la tensione di alimentazione", "Tra 1 V e 2 V", "Non oscilla"], "correct": 0,
-            "expl": "I due comparatori scattano a 1/3 e 2/3 di Vcc."},
-           {"q": "Se raddoppi il condensatore, la frequenza…", "options": ["si dimezza", "raddoppia", "resta uguale", "diventa zero"], "correct": 0,
-            "expl": "f = 1,44 ÷ ((R1 + 2·R2) × C): C più grande, frequenza più bassa."}])
+     quiz=[{"q": "Tra quali tensioni oscilla il condensatore in un 555 astabile?", "options": ["Tra 0 V e la tensione di alimentazione", "Tra 1/3 e 2/3 della tensione di alimentazione", "Tra 1/4 e 3/4 della tensione di alimentazione", "Tra 0 V e metà della tensione di alimentazione"], "correct": 1, "expl": "I due comparatori scattano a 1/3 e 2/3 di Vcc."},
+           {"q": "Se raddoppi il condensatore, la frequenza…", "options": ["raddoppia", "resta uguale", "diventa un quarto", "si dimezza"], "correct": 3, "expl": "f = 1,44 ÷ ((R1 + 2·R2) × C): C più grande, frequenza più bassa."}])
 
 card(id="porte-logiche", name="Porte logiche", aka="AND, OR, NOT · es. 74HC00", area="circuiti-integrati", sub="logica",
      principles=["logica-booleana"], related=["microcontrollore", "mosfet", "pulsante"],
@@ -110,7 +102,5 @@ card(id="porte-logiche", name="Porte logiche", aka="AND, OR, NOT · es. 74HC00",
      diagram="porte-logiche",
      images=IMAGES.get("porte-logiche", []),
      source={"title": "Wikipedia – Porta logica", "url": "https://it.wikipedia.org/wiki/Porta_logica"},
-     quiz=[{"q": "Porta AND con A = 1 e B = 0: uscita?", "options": ["0", "1", "Dipende dalla tensione", "Oscilla"], "correct": 0,
-            "expl": "AND dà 1 solo se entrambi gli ingressi sono 1."},
-           {"q": "Due interruttori in parallelo che accendono una lampadina si comportano come…", "options": ["una porta OR", "una porta AND", "una porta NOT", "nessuna porta"], "correct": 0,
-            "expl": "Basta che uno dei due sia chiuso: è la regola dell'OR."}])
+     quiz=[{"q": "Porta AND con A = 1 e B = 0: uscita?", "options": ["1", "0", "Dipende da quale ingresso è cambiato per ultimo", "Indefinita"], "correct": 1, "expl": "AND dà 1 solo se entrambi gli ingressi sono 1."},
+           {"q": "Due interruttori in parallelo che accendono una lampadina si comportano come…", "options": ["una porta AND", "una porta NOT", "una porta XOR", "una porta OR"], "correct": 3, "expl": "Basta che uno dei due sia chiuso: è la regola dell'OR."}])

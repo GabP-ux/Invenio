@@ -20,10 +20,8 @@ card(id="lidar", name="LiDAR", aka="Light Detection and Ranging", area="sensori"
              img("LIDAR equipped mobile robot.jpg", "Robot mobile con scanner laser SICK (il blocco giallo) per evitare gli ostacoli", "S. Winkvist", "pubblico dominio"),
              img("20151124 lidar system scanner of atmosphere National Observatory of Athens Greece 3.jpg", "LiDAR atmosferico dell'Osservatorio Nazionale di Atene: il raggio verde sonda il cielo", "Georgios Giannopoulos", "CC BY-SA 4.0")],
      source={"title": "Wikipedia – Lidar", "url": "https://it.wikipedia.org/wiki/Lidar"},
-     quiz=[{"q": "Un LiDAR riceve l'eco dopo 100 nanosecondi. A che distanza si trova l'oggetto?", "options": ["1,5 metri", "15 metri", "30 metri", "100 metri"], "correct": 1,
-            "expl": "La luce percorre circa 30 cm ogni nanosecondo: in 100 ns fa 30 m. Ma è andata e ritorno, quindi l'oggetto è a 15 m."},
-           {"q": "Che cosa distingue il LiDAR dal radar?", "options": ["Il LiDAR usa la luce, il radar le onde radio", "Il LiDAR misura solo la velocità", "Il radar non usa il tempo di volo", "Il LiDAR funziona solo di giorno"], "correct": 0,
-            "expl": "Il principio è lo stesso (tempo di volo); cambia il tipo di onda: luce laser per il LiDAR, onde radio per il radar."}])
+     quiz=[{"q": "Un LiDAR riceve l'eco dopo 100 nanosecondi. A che distanza si trova l'oggetto?", "options": ["1,5 metri", "15 metri", "30 metri", "150 metri"], "correct": 1, "expl": "La luce percorre circa 30 cm ogni nanosecondo: in 100 ns fa 30 m. Ma è andata e ritorno, quindi l'oggetto è a 15 m."},
+           {"q": "Che cosa distingue il LiDAR dal radar?", "options": ["Il LiDAR usa la luce, il radar le onde radio", "Il LiDAR misura il tempo, il radar l'intensità dell'eco", "Il LiDAR usa il suono, il radar la luce", "Il radar vede solo oggetti in movimento"], "correct": 0, "expl": "Il principio è lo stesso (tempo di volo); cambia il tipo di onda: luce laser per il LiDAR, onde radio per il radar."}])
 
 card(id="ultrasuoni", name="Sensore a ultrasuoni", aka="es. modulo HC-SR04", area="sensori", sub="ultrasuoni",
      principles=["tempo-di-volo"], related=["lidar", "tof-ir"],
@@ -41,10 +39,8 @@ card(id="ultrasuoni", name="Sensore a ultrasuoni", aka="es. modulo HC-SR04", are
      images=[img("SparkFun HC-SR04 Ultrasonic-Sensor 13959-01a.jpg", "Il modulo HC-SR04: un cilindro trasmette, l'altro ascolta. Misura da 2 cm a 4 m", "SparkFun", "CC BY 2.0"),
              img("HC SR04 Ultrasonic Module.jpg", "Lo stesso modulo visto da vicino", "Suyash Dwivedi", "CC BY-SA 4.0")],
      source={"title": "Wikipedia – Ultrasonic transducer", "url": "https://en.wikipedia.org/wiki/Ultrasonic_transducer"},
-     quiz=[{"q": "Perché nel calcolo della distanza si divide per 2?", "options": ["Perché il suono fa andata e ritorno", "Perché ci sono due cilindri", "Per compensare la temperatura", "Perché il suono rallenta a metà strada"], "correct": 0,
-            "expl": "Il tempo misurato comprende il viaggio verso l'ostacolo e quello di ritorno: la distanza è metà del percorso totale."},
-           {"q": "Che cosa può rendere imprecisa la misura di un sensore a ultrasuoni?", "options": ["La temperatura dell'aria", "Il colore dell'ostacolo", "La luce del sole", "Il campo magnetico terrestre"], "correct": 0,
-            "expl": "La velocità del suono nell'aria dipende dalla temperatura: se cambia, cambia anche la distanza calcolata."}])
+     quiz=[{"q": "Perché nel calcolo della distanza si divide per 2?", "options": ["I trasduttori sono due: uno trasmette, uno riceve", "Il suono rallenta dopo aver colpito l'ostacolo", "Il suono fa andata e ritorno", "Si fa la media tra due misure"], "correct": 2, "expl": "Il tempo misurato comprende il viaggio verso l'ostacolo e quello di ritorno: la distanza è metà del percorso totale."},
+           {"q": "Che cosa può rendere imprecisa la misura di un sensore a ultrasuoni?", "options": ["Il colore dell'ostacolo", "La temperatura dell'aria", "La luce del sole diretta", "Il campo magnetico vicino"], "correct": 1, "expl": "La velocità del suono nell'aria dipende dalla temperatura: se cambia, cambia anche la distanza calcolata."}])
 
 card(id="tof-ir", name="Sensore ToF a infrarossi", aka="es. VL53L0X", area="sensori", sub="distanza",
      principles=["tempo-di-volo"], related=["lidar", "ultrasuoni", "fotodiodo"],
@@ -58,8 +54,7 @@ card(id="tof-ir", name="Sensore ToF a infrarossi", aka="es. VL53L0X", area="sens
      uses=["Autofocus degli smartphone", "Sensori di presenza", "Robot e droni"],
      diagram="lidar",
      source={"title": "Wikipedia – Time-of-flight camera", "url": "https://en.wikipedia.org/wiki/Time-of-flight_camera"},
-     quiz=[{"q": "Che tipo di luce usa un sensore ToF come il VL53L0X?", "options": ["Infrarossa, invisibile all'occhio", "Ultravioletta", "Luce verde visibile", "Nessuna: usa il suono"], "correct": 0,
-            "expl": "Usa un piccolo laser a infrarossi: la luce non si vede, ma il principio è lo stesso del LiDAR."}])
+     quiz=[{"q": "Che tipo di luce usa un sensore ToF come il VL53L0X?", "options": ["Ultravioletta, invisibile all'occhio", "Rossa visibile, come i puntatori laser", "Bianca, da un piccolo LED", "Infrarossa, invisibile all'occhio"], "correct": 3, "expl": "Usa un piccolo laser a infrarossi: la luce non si vede, ma il principio è lo stesso del LiDAR."}])
 
 card(id="pir", name="Sensore PIR", aka="Passive InfraRed", area="sensori", sub="movimento",
      principles=["piroelettrico"], related=["fotodiodo"],
@@ -77,10 +72,8 @@ card(id="pir", name="Sensore PIR", aka="Passive InfraRed", area="sensori", sub="
      images=[img("PIR motion sensor for Arduino oblique view.jpg", "Modulo PIR per Arduino: la cupola bianca è la lente di Fresnel", "Sjilla", "CC BY-SA 4.0"),
              img("PIR Sensor Visonic Next+MCW.jpg", "Sensore PIR di un antifurto: la luce rossa si accende quando rileva movimento", "Geom", "CC BY-SA 4.0")],
      source={"title": "Wikipedia – Passive infrared sensor", "url": "https://en.wikipedia.org/wiki/Passive_infrared_sensor"},
-     quiz=[{"q": "Perché un sensore PIR usa due elementi sensibili collegati in modo differenziale?", "options": ["Per rilevare il movimento ignorando i cambiamenti che colpiscono tutto il campo visivo", "Per misurare la temperatura esatta di una persona", "Per emettere e ricevere raggi infrarossi", "Per raddoppiare la portata"], "correct": 0,
-            "expl": "Un cambiamento uguale su entrambi (per esempio un lampo) si annulla; un corpo caldo che passa colpisce prima l'uno e poi l'altro."},
-           {"q": "Una persona entra in una stanza e poi resta immobile a lungo. Che cosa fa il PIR?", "options": ["Smette di rilevarla", "La rileva per sempre", "Misura la sua temperatura", "Fa scattare l'allarme di continuo"], "correct": 0,
-            "expl": "Il PIR reagisce alle variazioni dell'infrarosso ricevuto: se nulla si muove, non c'è variazione e quindi nessun segnale."}])
+     quiz=[{"q": "Perché un sensore PIR usa due elementi sensibili collegati in modo differenziale?", "options": ["Per vedere il movimento ignorando i cambi che colpiscono tutto il campo", "Per misurare la temperatura esatta di una persona", "Perché uno emette infrarossi e l'altro li riceve", "Per vedere più lontano sommando i due segnali"], "correct": 0, "expl": "Un cambiamento uguale su entrambi (per esempio un lampo) si annulla; un corpo caldo che passa colpisce prima l'uno e poi l'altro."},
+           {"q": "Una persona entra in una stanza e poi resta immobile a lungo. Che cosa fa il PIR?", "options": ["Continua a rilevarla dal calore", "La rileva solo se la stanza è fredda", "Smette di rilevarla", "Fa scattare l'allarme a intermittenza"], "correct": 2, "expl": "Il PIR reagisce alle variazioni dell'infrarosso ricevuto: se nulla si muove, non c'è variazione e quindi nessun segnale."}])
 
 card(id="hall", name="Sensore a effetto Hall", aka="", area="sensori", sub="magnetici",
      principles=["effetto-hall"], related=["encoder"],
@@ -95,10 +88,8 @@ card(id="hall", name="Sensore a effetto Hall", aka="", area="sensori", sub="magn
      diagram="hall",
      images=[img("Hall effect wafer n-doped germanium.jpg", "Piastrina di germanio usata in laboratorio per mostrare l'effetto Hall", "Panoga", "CC BY-SA 4.0")],
      source={"title": "Wikipedia – Effetto Hall", "url": "https://it.wikipedia.org/wiki/Effetto_Hall"},
-     quiz=[{"q": "Che cosa succede alla tensione di Hall se si inverte il campo magnetico?", "options": ["Cambia segno", "Raddoppia", "Resta uguale", "Diventa alternata"], "correct": 0,
-            "expl": "Invertendo il campo la spinta sulle cariche si inverte: le cariche si accumulano sull'altro bordo e la tensione cambia segno."},
-           {"q": "In che verso si muovono gli elettroni rispetto alla corrente convenzionale?", "options": ["In verso opposto", "Nello stesso verso", "Perpendicolare", "Non si muovono"], "correct": 0,
-            "expl": "Per convenzione la corrente va dal + al −; gli elettroni, che hanno carica negativa, si muovono al contrario."}])
+     quiz=[{"q": "Che cosa succede alla tensione di Hall se si inverte il campo magnetico?", "options": ["Raddoppia", "Cambia segno", "Resta uguale", "Diventa alternata"], "correct": 1, "expl": "Invertendo il campo la spinta sulle cariche si inverte: le cariche si accumulano sull'altro bordo e la tensione cambia segno."},
+           {"q": "In che verso si muovono gli elettroni rispetto alla corrente convenzionale?", "options": ["Nello stesso verso", "Perpendicolari alla corrente", "In verso opposto", "Dipende dal campo magnetico"], "correct": 2, "expl": "Per convenzione la corrente va dal + al −; gli elettroni, che hanno carica negativa, si muovono al contrario."}])
 
 card(id="umidita-cap", name="Sensore di umidità capacitivo", aka="es. nel modulo DHT22", area="sensori", sub="umidita",
      principles=["capacita"], related=["accelerometro"],
@@ -114,8 +105,7 @@ card(id="umidita-cap", name="Sensore di umidità capacitivo", aka="es. nel modul
      diagram="humidity",
      images=[img("DHT22 digital temperature and humidity sensor module pcb.jpg", "Modulo DHT22: misura umidità e temperatura", "Suyash Dwivedi", "CC BY-SA 4.0")],
      source={"title": "Wikipedia – Hygrometer", "url": "https://en.wikipedia.org/wiki/Hygrometer"},
-     quiz=[{"q": "In un sensore di umidità capacitivo, che cosa succede quando l'umidità aumenta?", "options": ["La capacità aumenta", "La capacità diminuisce", "Il sensore si scalda", "Si genera una corrente"], "correct": 0,
-            "expl": "L'acqua assorbita dal polimero cambia la costante dielettrica tra gli elettrodi e fa crescere la capacità."}])
+     quiz=[{"q": "In un sensore di umidità capacitivo, che cosa succede quando l'umidità aumenta?", "options": ["La capacità diminuisce", "La resistenza del polimero aumenta", "Il sensore genera una piccola tensione", "La capacità aumenta"], "correct": 3, "expl": "L'acqua assorbita dal polimero cambia la costante dielettrica tra gli elettrodi e fa crescere la capacità."}])
 
 card(id="accelerometro", name="Accelerometro MEMS", aka="Micro-Electro-Mechanical System", area="sensori", sub="accelerometri",
      principles=["capacita"], related=["umidita-cap"],
@@ -131,10 +121,8 @@ card(id="accelerometro", name="Accelerometro MEMS", aka="Micro-Electro-Mechanica
      images=[img("FreescaleSemiconductor 3-Axis-MEMS-Accelerometer MMA8452Q 10953-01b.jpg", "Il chip MMA8452Q: dentro questo quadratino di pochi millimetri c'è un accelerometro MEMS a tre assi", "SparkFun", "CC BY 2.0")],
      diagram="accelerometro",
      source={"title": "Wikipedia – Accelerometro", "url": "https://it.wikipedia.org/wiki/Accelerometro"},
-     quiz=[{"q": "Un accelerometro fermo sul tavolo misura zero accelerazione?", "options": ["No, misura la gravità", "Sì, sempre zero", "Dipende dalla temperatura", "Solo se è spento"], "correct": 0,
-            "expl": "La massa interna è tirata verso il basso dalla gravità: il sensore la misura, ed è così che il telefono capisce il proprio orientamento."},
-           {"q": "Che cosa misura il chip per capire lo spostamento della massa?", "options": ["Una variazione di capacità", "Una variazione di luce", "Il suono della massa", "La temperatura"], "correct": 0,
-            "expl": "I pettini mobili e quelli fissi formano condensatori: quando la distanza cambia, cambia la capacità."}])
+     quiz=[{"q": "Un accelerometro fermo sul tavolo misura zero accelerazione?", "options": ["No: misura la gravità, circa 9,8 m/s²", "Sì: è fermo, quindi misura zero", "No: misura la rotazione della Terra", "Sì, ma solo se è perfettamente in piano"], "correct": 0, "expl": "La massa interna è tirata verso il basso dalla gravità: il sensore la misura, ed è così che il telefono capisce il proprio orientamento."},
+           {"q": "Che cosa misura il chip per capire lo spostamento della massa?", "options": ["Una variazione di resistenza", "Una variazione di luce", "Una variazione di capacità", "Una variazione di temperatura"], "correct": 2, "expl": "I pettini mobili e quelli fissi formano condensatori: quando la distanza cambia, cambia la capacità."}])
 
 card(id="ldr", name="Fotoresistenza (LDR)", aka="Light Dependent Resistor", area="sensori", sub="fotorilevatori",
      principles=["fotoconduttivita"], related=["fotodiodo"],
@@ -148,8 +136,7 @@ card(id="ldr", name="Fotoresistenza (LDR)", aka="Light Dependent Resistor", area
      images=[img("25mm light-dependent resistor (LDR) (5).jpg", "Fotoresistenza da 25 mm: la serpentina è il materiale sensibile alla luce", "Suyash Dwivedi", "CC BY-SA 4.0")],
      diagram="ldr",
      source={"title": "Wikipedia – Fotoresistenza", "url": "https://it.wikipedia.org/wiki/Fotoresistenza"},
-     quiz=[{"q": "Che cosa succede alla resistenza di una LDR quando la illumini?", "options": ["Diminuisce", "Aumenta", "Resta uguale", "Diventa infinita"], "correct": 0,
-            "expl": "La luce libera cariche nel materiale: il materiale conduce meglio, quindi la resistenza scende."}])
+     quiz=[{"q": "Che cosa succede alla resistenza di una LDR quando la illumini?", "options": ["Aumenta", "Resta uguale", "Diminuisce", "Prima aumenta, poi diminuisce"], "correct": 2, "expl": "La luce libera cariche nel materiale: il materiale conduce meglio, quindi la resistenza scende."}])
 
 card(id="fotodiodo", name="Fotodiodo", aka="", area="sensori", sub="fotorilevatori",
      principles=["giunzione-pn"], related=["ldr", "tof-ir", "pir"],
@@ -166,8 +153,7 @@ card(id="fotodiodo", name="Fotodiodo", aka="", area="sensori", sub="fotorilevato
      images=[img("Photodiode-closeup.jpg", "Fotodiodo da vicino: il quadrato blu iridescente è l'area attiva, collegata da fili sottilissimi", "John Maushammer", "CC BY-SA 2.5")],
      diagram="fotodiodo",
      source={"title": "Wikipedia – Fotodiodo", "url": "https://it.wikipedia.org/wiki/Fotodiodo"},
-     quiz=[{"q": "Perché nelle fibre ottiche si usano fotodiodi e non fotoresistenze?", "options": ["Perché i fotodiodi sono molto più veloci", "Perché costano di più", "Perché le fotoresistenze non vedono la luce", "Perché i fotodiodi emettono luce"], "correct": 0,
-            "expl": "Il fotodiodo risponde in tempi brevissimi; la fotoresistenza è lenta e non riuscirebbe a seguire segnali così rapidi."}])
+     quiz=[{"q": "Perché nelle fibre ottiche si usano fotodiodi e non fotoresistenze?", "options": ["I fotodiodi rispondono molto più in fretta", "Le fotoresistenze non reggono la luce laser", "I fotodiodi non hanno bisogno di alimentazione", "Le fotoresistenze danno solo acceso o spento"], "correct": 0, "expl": "Il fotodiodo risponde in tempi brevissimi; la fotoresistenza è lenta e non riuscirebbe a seguire segnali così rapidi."}])
 
 card(id="ntc", name="Termistore NTC", aka="Negative Temperature Coefficient", area="sensori", sub="temperatura-ntc",
      principles=["resistenza-temperatura"], related=["termocoppia"],
@@ -184,8 +170,7 @@ card(id="ntc", name="Termistore NTC", aka="Negative Temperature Coefficient", ar
              img("NTC bead.jpg", "Termistore NTC a goccia con fili isolati", "Ansgar Hellwig", "CC BY-SA 2.0 de")],
      diagram="ntc",
      source={"title": "Wikipedia – Termistore", "url": "https://it.wikipedia.org/wiki/Termistore"},
-     quiz=[{"q": "In un termistore NTC, cosa succede alla resistenza se la temperatura sale?", "options": ["Diminuisce", "Aumenta", "Resta uguale", "Oscilla"], "correct": 0,
-            "expl": "NTC vuol dire coefficiente di temperatura negativo: più caldo, meno resistenza."}])
+     quiz=[{"q": "In un termistore NTC, cosa succede alla resistenza se la temperatura sale?", "options": ["Aumenta", "Resta uguale", "Diminuisce", "Cambia solo sopra i 100 °C"], "correct": 2, "expl": "NTC vuol dire coefficiente di temperatura negativo: più caldo, meno resistenza."}])
 
 card(id="termocoppia", name="Termocoppia", aka="es. tipo K", area="sensori", sub="temperatura-tc",
      principles=["seebeck"], related=["ntc"],
@@ -201,8 +186,7 @@ card(id="termocoppia", name="Termocoppia", aka="es. tipo K", area="sensori", sub
      images=[img("Thermocouple K (2).jpg", "Termocoppia di tipo K saldata, con connettore: verde il polo +, bianco il −", "Harke", "pubblico dominio")],
      diagram="termocoppia",
      source={"title": "Wikipedia – Termocoppia", "url": "https://it.wikipedia.org/wiki/Termocoppia"},
-     quiz=[{"q": "Che cosa misura davvero una termocoppia?", "options": ["Una differenza di temperatura tra punta ed estremità", "La temperatura assoluta della punta, da sola", "La resistenza del filo", "La luce emessa dal calore"], "correct": 0,
-            "expl": "La tensione dipende dalla differenza tra giunzione calda ed estremità fredde: per questo lo strumento deve conoscere anche la temperatura delle estremità."}])
+     quiz=[{"q": "Che cosa misura davvero una termocoppia?", "options": ["La temperatura assoluta della punta, da sola", "Una differenza di temperatura tra punta ed estremità", "La resistenza del filo, che cambia col calore", "La luce infrarossa emessa dal calore"], "correct": 1, "expl": "La tensione dipende dalla differenza tra giunzione calda ed estremità fredde: per questo lo strumento deve conoscere anche la temperatura delle estremità."}])
 
 card(id="encoder", name="Encoder rotativo", aka="", area="sensori", sub="encoder",
      principles=["quadratura"], related=["hall"],
@@ -220,8 +204,7 @@ card(id="encoder", name="Encoder rotativo", aka="", area="sensori", sub="encoder
              img("Rotary Pulse Encoder Operation & Teardown.jpg", "Encoder a impulsi smontato, con il diagramma dei due canali A e B sfasati", "Binarysequence", "CC BY-SA 4.0")],
      diagram="encoder",
      source={"title": "Wikipedia – Rotary encoder", "url": "https://en.wikipedia.org/wiki/Rotary_encoder"},
-     quiz=[{"q": "A cosa servono due uscite A e B sfasate in un encoder?", "options": ["A capire il verso di rotazione", "A raddoppiare la tensione", "A misurare la temperatura", "A collegare due dispositivi"], "correct": 0,
-            "expl": "Guardando quale delle due cambia per prima si capisce se l'albero gira in un verso o nell'altro."}])
+     quiz=[{"q": "A cosa servono due uscite A e B sfasate in un encoder?", "options": ["Ad avere un segnale di riserva se uno si guasta", "A capire il verso di rotazione", "Ad alimentare il sensore e leggerlo", "A separare i giri pari da quelli dispari"], "correct": 1, "expl": "Guardando quale delle due cambia per prima si capisce se l'albero gira in un verso o nell'altro."}])
 
 card(id="fsr", name="Sensore di forza resistivo (FSR)", aka="Force Sensing Resistor", area="sensori", sub="forza",
      principles=["deformazione"], related=["estensimetro"],
@@ -235,8 +218,7 @@ card(id="fsr", name="Sensore di forza resistivo (FSR)", aka="Force Sensing Resis
      images=[img("Force Sensing Resistor.jpg", "Sensore FSR 402 di Interlink Electronics: la parte rotonda è l'area sensibile", "oomlout", "CC BY-SA 2.0")],
      diagram="fsr",
      source={"title": "Wikipedia – Force-sensing resistor", "url": "https://en.wikipedia.org/wiki/Force-sensing_resistor"},
-     quiz=[{"q": "Cosa succede alla resistenza di un FSR se lo premi più forte?", "options": ["Diminuisce", "Aumenta", "Non cambia", "Si azzera subito"], "correct": 0,
-            "expl": "La pressione crea più contatti tra le particelle conduttive: la corrente passa più facilmente e la resistenza scende."}])
+     quiz=[{"q": "Cosa succede alla resistenza di un FSR se lo premi più forte?", "options": ["Aumenta", "Non cambia", "Diminuisce", "Aumenta e poi si azzera"], "correct": 2, "expl": "La pressione crea più contatti tra le particelle conduttive: la corrente passa più facilmente e la resistenza scende."}])
 
 card(id="estensimetro", name="Estensimetro", aka="strain gauge", area="sensori", sub="forza",
      principles=["deformazione"], related=["fsr"],
@@ -252,8 +234,7 @@ card(id="estensimetro", name="Estensimetro", aka="strain gauge", area="sensori",
      images=[img("Unmounted strain gauge.jpg", "Un estensimetro a foglio, non ancora incollato", "Pleriche", "CC BY-SA 4.0")],
      diagram="estensimetro",
      source={"title": "Wikipedia – Estensimetro", "url": "https://it.wikipedia.org/wiki/Estensimetro"},
-     quiz=[{"q": "Perché la resistenza di un estensimetro aumenta quando il pezzo si allunga?", "options": ["Il filo diventa più lungo e più sottile", "Il metallo si scalda", "Il filo si rompe", "Entra aria nella griglia"], "correct": 0,
-            "expl": "La resistenza di un filo cresce con la lunghezza e diminuisce con lo spessore: allungandosi, il filo diventa più lungo e sottile."}])
+     quiz=[{"q": "Perché la resistenza di un estensimetro aumenta quando il pezzo si allunga?", "options": ["Il filo diventa più lungo e più sottile", "Il filo si scalda per lo sforzo", "Il filo diventa più corto e più spesso", "Nel filo nasce una piccola tensione"], "correct": 0, "expl": "La resistenza di un filo cresce con la lunghezza e diminuisce con lo spessore: allungandosi, il filo diventa più lungo e sottile."}])
 
 card(id="gps", name="Ricevitore GPS", aka="sistema GNSS", area="rf", sub="gnss",
      principles=["tempo-di-volo"], related=["lidar"],
@@ -269,6 +250,5 @@ card(id="gps", name="Ricevitore GPS", aka="sistema GNSS", area="rf", sub="gnss",
      images=[img("Adafruit GPS Module Breakout.jpg", "Modulo GPS per maker: il quadratino chiaro è l'antenna", "oomlout", "CC BY-SA 2.0")],
      diagram="gps",
      source={"title": "Wikipedia – Global Positioning System", "url": "https://it.wikipedia.org/wiki/Global_Positioning_System"},
-     quiz=[{"q": "Perché un ricevitore GPS ha bisogno di almeno 4 satelliti?", "options": ["Tre per la posizione e uno per correggere il proprio orologio", "Perché ogni satellite copre un quarto della Terra", "Per avere quattro colori di segnale", "Perché uno di loro trasmette la mappa"], "correct": 0,
-            "expl": "Le incognite sono tre coordinate più l'errore dell'orologio del ricevitore: servono quattro misure."}])
+     quiz=[{"q": "Perché un ricevitore GPS ha bisogno di almeno 4 satelliti?", "options": ["Ogni satellite copre solo un quarto del cielo", "Tre per la posizione e uno per correggere il proprio orologio", "Uno dei quattro trasmette la mappa della zona", "Tre per la posizione e uno per l'altitudine"], "correct": 1, "expl": "Le incognite sono tre coordinate più l'errore dell'orologio del ricevitore: servono quattro misure."}])
 

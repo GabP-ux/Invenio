@@ -18,10 +18,8 @@ card(id="resistore", name="Resistore", aka="resistenza", area="resistori", sub="
      images=[img("Electronic-Axial-Lead-Resistors-Array.jpg", "Resistori di valori diversi: il valore è scritto con le fasce colorate"),
              img("Carbon film resistor cross section.jpg", "Un resistore tagliato a metà: il corpo di ceramica ricoperto dallo strato resistivo")],
      source={"title": "Wikipedia – Resistore", "url": "https://it.wikipedia.org/wiki/Resistore"},
-     quiz=[{"q": "Pila da 9 V e resistenza da 450 Ω: quanta corrente scorre?", "options": ["20 mA", "2 mA", "450 mA", "9 mA"], "correct": 0,
-            "expl": "I = V ÷ R = 9 ÷ 450 = 0,02 A, cioè 20 mA."},
-           {"q": "Se raddoppi la resistenza e lasci uguale la tensione, la corrente…", "options": ["si dimezza", "raddoppia", "resta uguale", "si azzera"], "correct": 0,
-            "expl": "Corrente e resistenza sono inversamente proporzionali: I = V ÷ R."}])
+     quiz=[{"q": "Pila da 9 V e resistenza da 450 Ω: quanta corrente scorre?", "options": ["2 mA", "50 mA", "20 mA", "200 mA"], "correct": 2, "expl": "I = V ÷ R = 9 ÷ 450 = 0,02 A, cioè 20 mA."},
+           {"q": "Se raddoppi la resistenza e lasci uguale la tensione, la corrente…", "options": ["raddoppia", "resta uguale", "si dimezza", "diventa un quarto"], "correct": 2, "expl": "Corrente e resistenza sono inversamente proporzionali: I = V ÷ R."}])
 
 card(id="condensatore", name="Condensatore", aka="capacitor", area="condensatori", sub="condensatori-el",
      principles=["capacita"], related=["induttore", "umidita-cap", "accelerometro"],
@@ -39,10 +37,8 @@ card(id="condensatore", name="Condensatore", aka="capacitor", area="condensatori
      diagram="condensatore",
      images=[img("Electrolytic capacitors-P1090328.JPG", "Condensatori elettrolitici di varie forme e dimensioni")],
      source={"title": "Wikipedia – Capacitor", "url": "https://en.wikipedia.org/wiki/Capacitor"},
-     quiz=[{"q": "Che cosa fa la corrente mentre un condensatore si carica da una pila?", "options": ["Parte forte e cala fino a zero", "Resta sempre uguale", "Cresce senza fermarsi", "Cambia verso di continuo"], "correct": 0,
-            "expl": "Più il condensatore è carico, meno differenza c'è tra la sua tensione e quella della pila: la corrente si riduce fino a fermarsi."},
-           {"q": "Perché un condensatore elettrolitico va montato nel verso giusto?", "options": ["Perché ha una polarità: al contrario si danneggia", "Perché altrimenti non si vede la fascia", "Perché scalda di meno", "Non importa il verso"], "correct": 0,
-            "expl": "L'isolante interno degli elettrolitici si forma solo con la polarità corretta: al contrario il condensatore si rovina."}])
+     quiz=[{"q": "Che cosa fa la corrente mentre un condensatore si carica da una pila?", "options": ["Parte da zero e cresce fino a un massimo", "Resta costante finché è carico", "Parte forte e cala fino a zero", "Sale e scende più volte"], "correct": 2, "expl": "Più il condensatore è carico, meno differenza c'è tra la sua tensione e quella della pila: la corrente si riduce fino a fermarsi."},
+           {"q": "Perché un condensatore elettrolitico va montato nel verso giusto?", "options": ["Ha una polarità: al contrario si danneggia", "Al contrario si carica, ma con meno capacità", "Al contrario non si carica, ma senza danni", "Il verso conta solo in corrente alternata"], "correct": 0, "expl": "L'isolante interno degli elettrolitici si forma solo con la polarità corretta: al contrario il condensatore si rovina."}])
 
 card(id="induttore", name="Induttore", aka="bobina", area="induttori", sub="induttori-fissi",
      principles=["autoinduzione"], related=["condensatore", "solenoide", "rele"],
@@ -60,8 +56,7 @@ card(id="induttore", name="Induttore", aka="bobina", area="induttori", sub="indu
      diagram="induttore",
      images=[img("Toroidal inductor.jpg", "Induttore avvolto su un anello (toroide)")],
      source={"title": "Wikipedia – Inductor", "url": "https://en.wikipedia.org/wiki/Inductor"},
-     quiz=[{"q": "Perché aprendo di colpo un circuito con una bobina può nascere una scintilla?", "options": ["L'energia del campo magnetico si libera in un picco di tensione", "Perché la bobina si scalda", "Perché manca la resistenza", "Perché la pila si scarica"], "correct": 0,
-            "expl": "La bobina si oppone alla variazione di corrente: se la corrente viene interrotta di colpo, produce una tensione molto alta."}])
+     quiz=[{"q": "Perché aprendo di colpo un circuito con una bobina può nascere una scintilla?", "options": ["La bobina si comporta da condensatore e si scarica di colpo", "La corrente nella bobina raddoppia per un istante", "Le cariche accumulate nel filo saltano tra i contatti", "L'energia del campo magnetico si libera in un picco di tensione"], "correct": 3, "expl": "La bobina si oppone alla variazione di corrente: se la corrente viene interrotta di colpo, produce una tensione molto alta."}])
 
 card(id="diodo", name="Diodo", aka="es. 1N4007", area="semiconduttori", sub="diodi",
      principles=["diodo-pn"], related=["led", "fotodiodo", "bjt"],
@@ -80,10 +75,8 @@ card(id="diodo", name="Diodo", aka="es. 1N4007", area="semiconduttori", sub="dio
      images=[img("Diode 1N4007.jpg", "Diodo 1N4007: la fascia grigia indica il catodo"),
              img("Silicon diode cross section.jpg", "Un diodo 1N4007 tagliato a metà: al centro il minuscolo chip di silicio")],
      source={"title": "Wikipedia – Diode", "url": "https://en.wikipedia.org/wiki/Diode"},
-     quiz=[{"q": "Da che lato si trova il catodo di un diodo?", "options": ["Dal lato della fascia", "Dal lato opposto alla fascia", "Al centro", "Dipende dal colore"], "correct": 0,
-            "expl": "La fascia segna il catodo: la corrente passa dall'anodo verso il catodo."},
-           {"q": "Che cosa succede in polarizzazione inversa?", "options": ["Non passa praticamente corrente", "Passa più corrente", "Il diodo emette luce", "La tensione raddoppia"], "correct": 0,
-            "expl": "La zona di svuotamento si allarga e blocca il passaggio delle cariche."}])
+     quiz=[{"q": "Da che lato si trova il catodo di un diodo?", "options": ["Dal lato opposto alla fascia", "Dal piedino più lungo", "Dal lato della fascia", "Dal lato della scritta"], "correct": 2, "expl": "La fascia segna il catodo: la corrente passa dall'anodo verso il catodo."},
+           {"q": "Che cosa succede in polarizzazione inversa?", "options": ["Passa corrente, ma con più caduta di tensione", "Passa corrente nel verso opposto", "Si comporta come una resistenza qualsiasi", "Non passa praticamente corrente"], "correct": 3, "expl": "La zona di svuotamento si allarga e blocca il passaggio delle cariche."}])
 
 card(id="led", name="LED", aka="Light Emitting Diode", area="opto", sub="led",
      principles=["elettroluminescenza"], related=["diodo", "fotodiodo", "resistore"],
@@ -101,10 +94,8 @@ card(id="led", name="LED", aka="Light Emitting Diode", area="opto", sub="led",
      diagram="led",
      images=[img("5mm Red LED.jpg", "LED rosso da 5 mm: il piedino più lungo è l'anodo")],
      source={"title": "Wikipedia – Light-emitting diode", "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"},
-     quiz=[{"q": "Perché si mette una resistenza in serie a un LED?", "options": ["Per limitare la corrente", "Per cambiare il colore", "Per farlo lampeggiare", "Per aumentare la tensione"], "correct": 0,
-            "expl": "Il LED da solo lascerebbe passare troppa corrente: la resistenza la limita a un valore sicuro."},
-           {"q": "Alimentazione 5 V, LED rosso da 2 V, corrente voluta 15 mA: che resistenza serve?", "options": ["200 Ω", "330 Ω", "75 Ω", "1 kΩ"], "correct": 0,
-            "expl": "R = (5 − 2) ÷ 0,015 = 200 Ω."}])
+     quiz=[{"q": "Perché si mette una resistenza in serie a un LED?", "options": ["Per limitare la corrente", "Per proteggerlo dalle inversioni", "Per stabilizzarne il colore", "Per ridurne lo sfarfallio"], "correct": 0, "expl": "Il LED da solo lascerebbe passare troppa corrente: la resistenza la limita a un valore sicuro."},
+           {"q": "Alimentazione 5 V, LED rosso da 2 V, corrente voluta 15 mA: che resistenza serve?", "options": ["333 Ω", "133 Ω", "200 Ω", "75 Ω"], "correct": 2, "expl": "R = (5 − 2) ÷ 0,015 = 200 Ω."}])
 
 card(id="bjt", name="Transistor bipolare (BJT)", aka="es. 2N2222", area="semiconduttori", sub="transistor-bjt",
      principles=["amplificazione"], related=["mosfet", "rele", "driver-ponte-h"],
@@ -121,10 +112,8 @@ card(id="bjt", name="Transistor bipolare (BJT)", aka="es. 2N2222", area="semicon
      diagram="bjt",
      images=[img("Generic 2N2222A.jpeg", "Transistor 2N2222A nel classico contenitore TO-92")],
      source={"title": "Wikipedia – Bipolar junction transistor", "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"},
-     quiz=[{"q": "Con β = 100 e 0,1 mA di corrente di base, quanta corrente di collettore può passare?", "options": ["10 mA", "1 mA", "100 mA", "0,1 mA"], "correct": 0,
-            "expl": "100 × 0,1 mA = 10 mA, se il resto del circuito lo permette."},
-           {"q": "Che cosa significa che un transistor è \"saturo\"?", "options": ["Conduce al massimo e fa da interruttore chiuso", "È rotto", "Non conduce", "È troppo freddo"], "correct": 0,
-            "expl": "Aumentare la corrente di base non fa più crescere quella di collettore: il transistor è completamente acceso."}])
+     quiz=[{"q": "Con β = 100 e 0,1 mA di corrente di base, quanta corrente di collettore può passare?", "options": ["1 mA", "100 mA", "10 mA", "0,1 mA"], "correct": 2, "expl": "100 × 0,1 mA = 10 mA, se il resto del circuito lo permette."},
+           {"q": "Che cosa significa che un transistor è \"saturo\"?", "options": ["Non conduce e fa da interruttore aperto", "Amplifica al massimo il segnale di base", "Ha raggiunto la temperatura massima", "Conduce al massimo e fa da interruttore chiuso"], "correct": 3, "expl": "Aumentare la corrente di base non fa più crescere quella di collettore: il transistor è completamente acceso."}])
 
 card(id="mosfet", name="MOSFET", aka="transistor a effetto di campo", area="semiconduttori", sub="transistor-mosfet",
      principles=["amplificazione"], related=["bjt", "driver-ponte-h"],
@@ -141,8 +130,7 @@ card(id="mosfet", name="MOSFET", aka="transistor a effetto di campo", area="semi
      diagram="mosfet",
      images=[img("MOSFET transistors.jpg", "MOSFET in contenitori diversi, dai più piccoli a quelli di potenza")],
      source={"title": "Wikipedia – MOSFET", "url": "https://en.wikipedia.org/wiki/MOSFET"},
-     quiz=[{"q": "Perché si dice che il gate di un MOSFET non assorbe corrente?", "options": ["Perché è isolato da un velo di ossido", "Perché è collegato a massa", "Perché è fatto di plastica", "Perché funziona solo con la luce"], "correct": 0,
-            "expl": "Il gate agisce solo con il campo elettrico attraverso l'isolante: a regime non passa corrente."}])
+     quiz=[{"q": "Perché si dice che il gate di un MOSFET non assorbe corrente?", "options": ["Il gate è collegato al source dentro il chip", "La corrente del gate esce subito dal drain", "Il gate assorbe solo quando il MOSFET è spento", "Il gate è isolato da un sottile strato di ossido"], "correct": 3, "expl": "Il gate agisce solo con il campo elettrico attraverso l'isolante: a regime non passa corrente."}])
 
 card(id="potenziometro", name="Potenziometro", aka="", area="potenziometri", sub="potenziometri-rot",
      principles=["partitore"], related=["resistore", "servo", "ldr"],
@@ -159,8 +147,7 @@ card(id="potenziometro", name="Potenziometro", aka="", area="potenziometri", sub
      diagram="potenziometro",
      images=[img("Drehpotentiometer2 hg.jpg", "Potenziometri a filo di potenza: la spazzola scorre sulla pista avvolta")],
      source={"title": "Wikipedia – Potentiometer", "url": "https://en.wikipedia.org/wiki/Potentiometer"},
-     quiz=[{"q": "Pista lineare collegata a 5 V, spazzola a metà corsa: che tensione esce?", "options": ["2,5 V", "5 V", "0 V", "1 V"], "correct": 0,
-            "expl": "In una pista lineare la tensione è proporzionale alla posizione: metà corsa, metà tensione."}])
+     quiz=[{"q": "Pista lineare collegata a 5 V, spazzola a metà corsa: che tensione esce?", "options": ["5 V", "2,5 V", "1,25 V", "0 V"], "correct": 1, "expl": "In una pista lineare la tensione è proporzionale alla posizione: metà corsa, metà tensione."}])
 
 card(id="quarzo", name="Cristallo di quarzo", aka="oscillatore al quarzo", area="cristalli", sub="quarzi",
      principles=["piezo-inverso"], related=["piezo"],
@@ -177,8 +164,7 @@ card(id="quarzo", name="Cristallo di quarzo", aka="oscillatore al quarzo", area=
      diagram="quarzo",
      images=[img("Crystal oscillator 4MHz.jpg", "Quarzo da 4 MHz nel suo contenitore metallico sigillato")],
      source={"title": "Wikipedia – Crystal oscillator", "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"},
-     quiz=[{"q": "Perché i quarzi degli orologi vibrano proprio a 32 768 Hz?", "options": ["È 2 elevato alla 15: dividendo per 2 si arriva a 1 Hz", "È la frequenza più bassa possibile", "È un numero casuale", "Perché si sente meglio"], "correct": 0,
-            "expl": "Dividere per 2 è facilissimo per un circuito digitale: quindici divisioni portano esattamente a un impulso al secondo."}])
+     quiz=[{"q": "Perché i quarzi degli orologi vibrano proprio a 32 768 Hz?", "options": ["È la frequenza a cui vibra naturalmente ogni quarzo", "È la frequenza più alta che un quarzo regge", "È un multiplo dei 50 Hz della rete elettrica", "È 2 alla 15: dividendo per 2 quindici volte si ottiene 1 Hz"], "correct": 3, "expl": "Dividere per 2 è facilissimo per un circuito digitale: quindici divisioni portano esattamente a un impulso al secondo."}])
 
 card(id="fusibile", name="Fusibile", aka="", area="protezione", sub="fusibili",
      principles=["effetto-joule"], related=["resistore", "ntc"],
@@ -195,5 +181,4 @@ card(id="fusibile", name="Fusibile", aka="", area="protezione", sub="fusibili",
      diagram="fusibile",
      images=[img("G-Sicherung ausgelöst.png", "Fusibile di vetro bruciato: il filo interno si è interrotto")],
      source={"title": "Wikipedia – Fuse (electrical)", "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"},
-     quiz=[{"q": "Perché non si deve sostituire un fusibile con uno di valore più alto?", "options": ["Perché non interverrebbe più in tempo a proteggere il circuito", "Perché costa di più", "Perché non entra nel portafusibile", "Perché consuma più corrente"], "correct": 0,
-            "expl": "Un fusibile più grande lascerebbe passare correnti pericolose senza fondere."}])
+     quiz=[{"q": "Perché non si deve sostituire un fusibile con uno di valore più alto?", "options": ["Interverrebbe troppo presto, a ogni accensione", "Non interverrebbe più in tempo a proteggere il circuito", "Farebbe passare più corrente nel carico", "Si scalderebbe fino a sciogliere il portafusibile"], "correct": 1, "expl": "Un fusibile più grande lascerebbe passare correnti pericolose senza fondere."}])

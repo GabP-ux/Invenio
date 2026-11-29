@@ -22,10 +22,8 @@ card(id="microcontrollore", name="Microcontrollore", aka="es. ATmega328P di Ardu
      diagram="microcontrollore",
      images=IMAGES.get("microcontrollore", []),
      source={"title": "Wikipedia – Microcontrollore", "url": "https://it.wikipedia.org/wiki/Microcontrollore"},
-     quiz=[{"q": "Che cosa c'è dentro un microcontrollore, oltre al processore?", "options": ["Memorie e periferiche di ingresso/uscita", "Solo il processore", "Un sistema operativo completo", "Uno schermo"], "correct": 0,
-            "expl": "Processore, memoria del programma, RAM e periferiche (piedini, ADC, timer, seriali) stanno nello stesso chip."},
-           {"q": "Perché non si collega un motore direttamente a un piedino di uscita?", "options": ["Il piedino dà solo pochi milliampere", "Perché il motore è troppo veloce", "Perché il motore è digitale", "Si può fare senza problemi"], "correct": 0,
-            "expl": "Un piedino regge circa 20 mA: per motori e relè serve un transistor o un driver che faccia da interruttore."}])
+     quiz=[{"q": "Che cosa c'è dentro un microcontrollore, oltre al processore?", "options": ["Un sistema operativo e un piccolo disco", "Una scheda grafica per gestire uno schermo", "Una batteria che tiene in vita la memoria", "Memorie e periferiche di ingresso e uscita"], "correct": 3, "expl": "Processore, memoria del programma, RAM e periferiche (piedini, ADC, timer, seriali) stanno nello stesso chip."},
+           {"q": "Perché non si collega un motore direttamente a un piedino di uscita?", "options": ["Il motore manda impulsi digitali che confondono il chip", "Il piedino dà corrente alternata, il motore vuole continua", "Un piedino regge solo una ventina di milliampere", "Un piedino di uscita può solo leggere, non comandare"], "correct": 2, "expl": "Un piedino regge circa 20 mA: per motori e relè serve un transistor o un driver che faccia da interruttore."}])
 
 card(id="adc", name="Convertitore analogico-digitale", aka="ADC", area="mcu", sub="periferiche",
      principles=["campionamento", "quantizzazione"], related=["microcontrollore", "potenziometro", "ntc"],
@@ -44,10 +42,8 @@ card(id="adc", name="Convertitore analogico-digitale", aka="ADC", area="mcu", su
      diagram="adc",
      images=IMAGES.get("adc", []),
      source={"title": "Wikipedia – Convertitore analogico-digitale", "url": "https://it.wikipedia.org/wiki/Convertitore_analogico-digitale"},
-     quiz=[{"q": "Con un ADC a 10 bit e riferimento 5 V, che numero dà una tensione di 2,5 V?", "options": ["512", "250", "1023", "10"], "correct": 0,
-            "expl": "2,5 × 1024 ÷ 5 = 512: metà della scala."},
-           {"q": "Quanti gradini ha un ADC a 12 bit?", "options": ["4096", "1024", "12", "256"], "correct": 0,
-            "expl": "2 elevato alla 12 = 4096 valori possibili."}])
+     quiz=[{"q": "Con un ADC a 10 bit e riferimento 5 V, che numero dà una tensione di 2,5 V?", "options": ["512", "256", "1023", "250"], "correct": 0, "expl": "2,5 × 1024 ÷ 5 = 512: metà della scala."},
+           {"q": "Quanti gradini ha un ADC a 12 bit?", "options": ["1024", "4096", "2048", "12"], "correct": 1, "expl": "2 elevato alla 12 = 4096 valori possibili."}])
 
 card(id="pwm", name="PWM", aka="modulazione a larghezza d'impulso", area="mcu", sub="periferiche",
      principles=["modulazione-pwm"], related=["microcontrollore", "led", "driver-ponte-h"],
@@ -66,10 +62,8 @@ card(id="pwm", name="PWM", aka="modulazione a larghezza d'impulso", area="mcu", 
      diagram="pwm",
      images=IMAGES.get("pwm", []),
      source={"title": "Wikipedia – Modulazione di larghezza d'impulso", "url": "https://it.wikipedia.org/wiki/Modulazione_di_larghezza_d%27impulso"},
-     quiz=[{"q": "Con analogWrite(64) su un'uscita a 5 V, qual è circa la tensione media?", "options": ["1,25 V", "2,5 V", "64 V", "0,64 V"], "correct": 0,
-            "expl": "64 ÷ 255 ≈ 25 % del tempo accesa: 0,25 × 5 V ≈ 1,25 V di media."},
-           {"q": "Perché non si vede il LED lampeggiare con la PWM?", "options": ["Lampeggia troppo in fretta per l'occhio", "Perché la tensione è costante", "Perché il LED si scalda", "Perché è spento"], "correct": 0,
-            "expl": "Centinaia di accensioni al secondo si fondono: l'occhio percepisce la luminosità media."}])
+     quiz=[{"q": "Con analogWrite(64) su un'uscita a 5 V, qual è circa la tensione media?", "options": ["0,64 V", "2,5 V", "3,2 V", "1,25 V"], "correct": 3, "expl": "64 ÷ 255 ≈ 25 % del tempo accesa: 0,25 × 5 V ≈ 1,25 V di media."},
+           {"q": "Perché non si vede il LED lampeggiare con la PWM?", "options": ["Il LED resta acceso fisso a metà potenza", "Un condensatore nel LED lo tiene acceso", "Lampeggia troppo in fretta perché l'occhio lo noti", "Il LED riceve una tensione costante più bassa"], "correct": 2, "expl": "Centinaia di accensioni al secondo si fondono: l'occhio percepisce la luminosità media."}])
 
 card(id="uart", name="Seriale UART", aka="TX / RX", area="interfacce", sub="bus-seriali",
      principles=["trasmissione-seriale"], related=["microcontrollore", "i2c", "spi"],
@@ -88,10 +82,8 @@ card(id="uart", name="Seriale UART", aka="TX / RX", area="interfacce", sub="bus-
      diagram="uart",
      images=IMAGES.get("uart", []),
      source={"title": "Wikipedia – Universal asynchronous receiver-transmitter", "url": "https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter"},
-     quiz=[{"q": "Come si collegano due dispositivi in seriale UART?", "options": ["TX con RX, RX con TX, masse in comune", "TX con TX e RX con RX", "Solo con il filo di clock", "Basta un filo"], "correct": 0,
-            "expl": "Ognuno trasmette sul suo TX e riceve sul suo RX: i fili vanno incrociati."},
-           {"q": "Perché entrambi devono usare la stessa velocità (baud rate)?", "options": ["Non c'è un clock: i bit si leggono a tempi fissi", "Per consumare meno", "Perché lo vuole l'USB", "Non serve"], "correct": 0,
-            "expl": "Senza clock, il ricevitore campiona la linea a intervalli calcolati sulla velocità concordata."}])
+     quiz=[{"q": "Come si collegano due dispositivi in seriale UART?", "options": ["TX con TX e RX con RX, masse in comune", "TX con RX e RX con TX, masse in comune", "TX con RX e RX con TX, masse separate", "Un filo per i dati e uno per il clock"], "correct": 1, "expl": "Ognuno trasmette sul suo TX e riceve sul suo RX: i fili vanno incrociati."},
+           {"q": "Perché entrambi devono usare la stessa velocità (baud rate)?", "options": ["La velocità decide anche la tensione dei bit", "Il cavo funziona solo alla velocità per cui è fatto", "Non c'è un clock: ogni bit si legge a tempi fissi", "Il ricevitore la ricava da solo a ogni bit"], "correct": 2, "expl": "Senza clock, il ricevitore campiona la linea a intervalli calcolati sulla velocità concordata."}])
 
 card(id="i2c", name="Bus I²C", aka="IIC, TWI · SDA e SCL", area="interfacce", sub="bus-seriali",
      principles=["trasmissione-seriale"], related=["spi", "uart", "barometro"],
@@ -110,10 +102,8 @@ card(id="i2c", name="Bus I²C", aka="IIC, TWI · SDA e SCL", area="interfacce", 
      diagram="i2c",
      images=IMAGES.get("i2c", []),
      source={"title": "Wikipedia – I²C", "url": "https://it.wikipedia.org/wiki/I%C2%B2C"},
-     quiz=[{"q": "Come fa un dispositivo I²C a sapere che il messaggio è per lui?", "options": ["Riconosce il proprio indirizzo all'inizio del messaggio", "Ha un filo tutto suo", "Ascolta solo se è il primo", "Dal colore del filo"], "correct": 0,
-            "expl": "Il controllore manda prima l'indirizzo: risponde (ACK) solo il dispositivo che lo riconosce."},
-           {"q": "Quali sono i due fili dell'I²C?", "options": ["SDA (dati) e SCL (clock)", "TX e RX", "MOSI e MISO", "VCC e GND"], "correct": 0,
-            "expl": "SDA porta i dati, SCL il clock che scandisce ogni bit."}])
+     quiz=[{"q": "Come fa un dispositivo I²C a sapere che il messaggio è per lui?", "options": ["Il controllore abbassa un filo dedicato a quel dispositivo", "Riconosce il proprio indirizzo all'inizio del messaggio", "Risponde il primo dispositivo libero sul bus", "Ogni dispositivo ascolta a una velocità diversa"], "correct": 1, "expl": "Il controllore manda prima l'indirizzo: risponde (ACK) solo il dispositivo che lo riconosce."},
+           {"q": "Quali sono i due fili dell'I²C?", "options": ["SDA (dati) e SCL (clock)", "TX (trasmette) e RX (riceve)", "MOSI (uscita) e MISO (ingresso)", "SCK (clock) e CS (selezione)"], "correct": 0, "expl": "SDA porta i dati, SCL il clock che scandisce ogni bit."}])
 
 card(id="spi", name="Bus SPI", aka="SCK, MOSI, MISO, CS", area="interfacce", sub="bus-seriali",
      principles=["trasmissione-seriale"], related=["i2c", "uart", "microcontrollore"],
@@ -132,10 +122,8 @@ card(id="spi", name="Bus SPI", aka="SCK, MOSI, MISO, CS", area="interfacce", sub
      diagram="spi",
      images=IMAGES.get("spi", []),
      source={"title": "Wikipedia – Serial Peripheral Interface", "url": "https://en.wikipedia.org/wiki/Serial_Peripheral_Interface"},
-     quiz=[{"q": "A che cosa serve il filo CS in SPI?", "options": ["A scegliere con quale dispositivo parlare", "A portare il clock", "A dare l'alimentazione", "A trasmettere i dati"], "correct": 0,
-            "expl": "Ogni dispositivo ascolta solo quando il suo CS è basso."},
-           {"q": "In SPI, mentre il controllore trasmette un byte, il dispositivo…", "options": ["ne trasmette uno nello stesso momento", "aspetta in silenzio", "si spegne", "cambia indirizzo"], "correct": 0,
-            "expl": "MOSI e MISO lavorano insieme a ogni impulso di clock: è una trasmissione bidirezionale simultanea."}])
+     quiz=[{"q": "A che cosa serve il filo CS in SPI?", "options": ["A scandire il ritmo dei bit", "A portare i dati dal dispositivo al controllore", "A confermare che il dato è arrivato", "A scegliere con quale dispositivo parlare"], "correct": 3, "expl": "Ogni dispositivo ascolta solo quando il suo CS è basso."},
+           {"q": "In SPI, mentre il controllore trasmette un byte, il dispositivo…", "options": ["ne trasmette uno nello stesso momento", "aspetta la fine del byte per rispondere", "conferma ogni bit con un impulso", "ascolta soltanto, finché non tocca a lui"], "correct": 0, "expl": "MOSI e MISO lavorano insieme a ogni impulso di clock: è una trasmissione bidirezionale simultanea."}])
 
 card(id="esp32", name="ESP32", aka="Wi-Fi e Bluetooth", area="rf", sub="moduli-wifi",
      principles=["onde-radio", "programma"], related=["microcontrollore", "uart", "gps"],
@@ -154,10 +142,8 @@ card(id="esp32", name="ESP32", aka="Wi-Fi e Bluetooth", area="rf", sub="moduli-w
      diagram="esp32",
      images=IMAGES.get("esp32", []),
      source={"title": "Wikipedia – ESP32", "url": "https://en.wikipedia.org/wiki/ESP32"},
-     quiz=[{"q": "A che frequenza trasmette la radio dell'ESP32 per Wi-Fi e Bluetooth?", "options": ["2,4 GHz", "50 Hz", "16 MHz", "5 kHz"], "correct": 0,
-            "expl": "Wi-Fi a 2,4 GHz e Bluetooth usano la stessa banda: la corrente nell'antenna oscilla 2,4 miliardi di volte al secondo."},
-           {"q": "Perché bisogna fare attenzione a collegare un sensore a 5 V a un ESP32?", "options": ["I suoi piedini lavorano a 3,3 V", "Perché l'ESP32 è troppo veloce", "Perché il Wi-Fi si spegne", "Non serve attenzione"], "correct": 0,
-            "expl": "Gli ingressi dell'ESP32 non sono fatti per 5 V: serve un partitore o un convertitore di livello."}])
+     quiz=[{"q": "A che frequenza trasmette la radio dell'ESP32 per Wi-Fi e Bluetooth?", "options": ["240 MHz", "868 MHz", "2,4 GHz", "16 MHz"], "correct": 2, "expl": "Wi-Fi a 2,4 GHz e Bluetooth usano la stessa banda: la corrente nell'antenna oscilla 2,4 miliardi di volte al secondo."},
+           {"q": "Perché bisogna fare attenzione a collegare un sensore a 5 V a un ESP32?", "options": ["I suoi piedini lavorano a 3,3 V", "I 5 V disturbano la radio del Wi-Fi", "I suoi ingressi accettano solo segnali analogici", "L'ESP32 si può alimentare solo da USB"], "correct": 0, "expl": "Gli ingressi dell'ESP32 non sono fatti per 5 V: serve un partitore o un convertitore di livello."}])
 
 card(id="led-indirizzabili", name="LED indirizzabili", aka="WS2812, NeoPixel", area="display", sub="led-indirizzabili",
      principles=["trasmissione-seriale", "elettroluminescenza"], related=["led", "pwm", "microcontrollore"],
@@ -176,7 +162,5 @@ card(id="led-indirizzabili", name="LED indirizzabili", aka="WS2812, NeoPixel", a
      diagram="led-indirizzabili",
      images=IMAGES.get("led-indirizzabili", []),
      source={"title": "Wikipedia – LED strip light", "url": "https://en.wikipedia.org/wiki/LED_strip_light"},
-     quiz=[{"q": "Come fa il terzo LED di una striscia a sapere quale colore è il suo?", "options": ["I primi due si sono tenuti i loro 24 bit e gli passano il resto", "Ha un indirizzo come l'I²C", "Ha un filo tutto suo", "Sceglie a caso"], "correct": 0,
-            "expl": "Ogni LED prende i primi 24 bit che riceve e ritrasmette gli altri: il terzo riceve per primi proprio i suoi."},
-           {"q": "Quanti bit servono per il colore di un LED WS2812?", "options": ["24", "8", "3", "256"], "correct": 0,
-            "expl": "8 bit per ciascuno dei tre colori: 3 × 8 = 24."}])
+     quiz=[{"q": "Come fa il terzo LED di una striscia a sapere quale colore è il suo?", "options": ["Riconosce il suo indirizzo all'inizio dei dati", "Conta gli impulsi di clock fino al suo turno", "Ha un filo dati separato da quello degli altri", "I primi due si tengono i loro 24 bit e gli passano il resto"], "correct": 3, "expl": "Ogni LED prende i primi 24 bit che riceve e ritrasmette gli altri: il terzo riceve per primi proprio i suoi."},
+           {"q": "Quanti bit servono per il colore di un LED WS2812?", "options": ["8", "12", "48", "24"], "correct": 3, "expl": "8 bit per ciascuno dei tre colori: 3 × 8 = 24."}])

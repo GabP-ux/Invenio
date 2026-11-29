@@ -22,10 +22,8 @@ card(id="tensione-corrente", name="Tensione e corrente", aka="volt e ampere", ar
      diagram="tensione-corrente",
      images=IMAGES.get("tensione-corrente", []),
      source={"title": "Wikipedia – Corrente elettrica", "url": "https://it.wikipedia.org/wiki/Corrente_elettrica"},
-     quiz=[{"q": "Che cosa serve perché in un circuito scorra corrente?", "options": ["Un percorso chiuso dal + al −", "Solo una pila carica", "Fili molto spessi", "Una lampadina"], "correct": 0,
-            "expl": "La tensione da sola non basta: la corrente scorre solo se il circuito è chiuso."},
-           {"q": "In che verso si muovono gli elettroni in un filo, rispetto alla corrente convenzionale?", "options": ["Al contrario", "Nello stesso verso", "Avanti e indietro", "Non si muovono"], "correct": 0,
-            "expl": "La corrente convenzionale va dal + al −; gli elettroni, che hanno carica negativa, dal − al +."}])
+     quiz=[{"q": "Che cosa serve perché in un circuito scorra corrente?", "options": ["Una pila carica, anche a circuito aperto", "Un filo collegato al solo polo +", "Una tensione di almeno 5 V", "Un percorso chiuso dal + al −"], "correct": 3, "expl": "La tensione da sola non basta: la corrente scorre solo se il circuito è chiuso."},
+           {"q": "In che verso si muovono gli elettroni in un filo, rispetto alla corrente convenzionale?", "options": ["Al contrario", "Nello stesso verso", "Dipende dal metallo del filo", "Avanti e indietro, senza spostarsi"], "correct": 0, "expl": "La corrente convenzionale va dal + al −; gli elettroni, che hanno carica negativa, dal − al +."}])
 
 card(id="serie-parallelo", name="Collegamento in serie e in parallelo", aka="serie, parallelo", area="fondamenti", sub="concetti",
      principles=["kirchhoff"], related=["tensione-corrente", "resistore", "batteria-litio"],
@@ -44,10 +42,8 @@ card(id="serie-parallelo", name="Collegamento in serie e in parallelo", aka="ser
      diagram="serie-parallelo",
      images=IMAGES.get("serie-parallelo", []),
      source={"title": "Wikipedia – Circuito in serie e in parallelo", "url": "https://it.wikipedia.org/wiki/Circuito_in_serie_e_in_parallelo"},
-     quiz=[{"q": "Due lampadine uguali in serie su una pila da 6 V: che tensione ha ciascuna?", "options": ["3 V", "6 V", "12 V", "1,5 V"], "correct": 0,
-            "expl": "In serie la tensione si divide: 6 V in parti uguali tra due lampadine uguali."},
-           {"q": "Perché se togli una lampadina in parallelo le altre restano accese?", "options": ["Ogni ramo è collegato alla pila per conto suo", "Perché la corrente aumenta", "Perché le lampadine sono in serie", "Non restano accese"], "correct": 0,
-            "expl": "In parallelo ogni ramo chiude il suo circuito con la pila: interromperne uno non tocca gli altri."}])
+     quiz=[{"q": "Due lampadine uguali in serie su una pila da 6 V: che tensione ha ciascuna?", "options": ["6 V", "12 V", "3 V", "2 V"], "correct": 2, "expl": "In serie la tensione si divide: 6 V in parti uguali tra due lampadine uguali."},
+           {"q": "Perché se togli una lampadina in parallelo le altre restano accese?", "options": ["In parallelo la tensione si divide tra le lampadine", "Ogni ramo è collegato alla pila per conto suo", "Le lampadine rimaste sono ancora in serie tra loro", "La pila aumenta la tensione per compensare"], "correct": 1, "expl": "In parallelo ogni ramo chiude il suo circuito con la pila: interromperne uno non tocca gli altri."}])
 
 card(id="corrente-alternata", name="Corrente alternata", aka="AC, 230 V 50 Hz", area="fondamenti", sub="concetti",
      principles=["induzione"], related=["trasformatore", "ponte-raddrizzatore", "tensione-corrente"],
@@ -66,10 +62,8 @@ card(id="corrente-alternata", name="Corrente alternata", aka="AC, 230 V 50 Hz", 
      diagram="corrente-alternata",
      images=IMAGES.get("corrente-alternata", []),
      source={"title": "Wikipedia – Corrente alternata", "url": "https://it.wikipedia.org/wiki/Corrente_alternata"},
-     quiz=[{"q": "Quante volte al secondo cambia verso la corrente delle prese italiane?", "options": ["100", "50", "230", "1"], "correct": 0,
-            "expl": "50 cicli al secondo, e in ogni ciclo il verso si inverte due volte."},
-           {"q": "Qual è il picco della tensione di una presa da 230 V?", "options": ["Circa 325 V", "230 V", "115 V", "460 V"], "correct": 0,
-            "expl": "230 V è il valore efficace: il picco è 230 × 1,41 ≈ 325 V."}])
+     quiz=[{"q": "Quante volte al secondo cambia verso la corrente delle prese italiane?", "options": ["50", "230", "100", "25"], "correct": 2, "expl": "50 cicli al secondo, e in ogni ciclo il verso si inverte due volte."},
+           {"q": "Qual è il picco della tensione di una presa da 230 V?", "options": ["230 V", "Circa 163 V", "Circa 325 V", "Circa 460 V"], "correct": 2, "expl": "230 V è il valore efficace: il picco è 230 × 1,41 ≈ 325 V."}])
 
 card(id="trasformatore", name="Trasformatore", aka="trafo", area="trasformatori", sub="trasformatori-rete",
      principles=["induzione"], related=["corrente-alternata", "induttore", "ponte-raddrizzatore"],
@@ -88,10 +82,8 @@ card(id="trasformatore", name="Trasformatore", aka="trafo", area="trasformatori"
      diagram="trasformatore",
      images=IMAGES.get("trasformatore", []),
      source={"title": "Wikipedia – Trasformatore", "url": "https://it.wikipedia.org/wiki/Trasformatore"},
-     quiz=[{"q": "Primario da 1000 spire a 230 V, secondario da 52 spire: tensione in uscita?", "options": ["Circa 12 V", "Circa 52 V", "230 V", "Circa 4 V"], "correct": 0,
-            "expl": "230 × 52 ÷ 1000 ≈ 12 V."},
-           {"q": "Perché un trasformatore non funziona con una batteria?", "options": ["Con la corrente continua il campo non cambia", "Perché la batteria è troppo debole", "Perché serve più rame", "Funziona benissimo"], "correct": 0,
-            "expl": "Serve un campo magnetico che varia per indurre tensione nel secondario."}])
+     quiz=[{"q": "Primario da 1000 spire a 230 V, secondario da 52 spire: tensione in uscita?", "options": ["Circa 52 V", "Circa 23 V", "Circa 4400 V", "Circa 12 V"], "correct": 3, "expl": "230 × 52 ÷ 1000 ≈ 12 V."},
+           {"q": "Perché un trasformatore non funziona con una batteria?", "options": ["La batteria non dà abbastanza corrente al primario", "La tensione della batteria è troppo bassa per il primario", "Con la continua il campo non cambia e non induce tensione", "Funziona, ma solo per abbassare la tensione"], "correct": 2, "expl": "Serve un campo magnetico che varia per indurre tensione nel secondario."}])
 
 card(id="multimetro", name="Multimetro", aka="tester", area="strumenti", sub="misura",
      principles=["legge-ohm"], related=["tensione-corrente", "oscilloscopio", "fusibile"],
@@ -110,10 +102,8 @@ card(id="multimetro", name="Multimetro", aka="tester", area="strumenti", sub="mi
      diagram="multimetro",
      images=IMAGES.get("multimetro", []),
      source={"title": "Wikipedia – Multimetro", "url": "https://it.wikipedia.org/wiki/Multimetro"},
-     quiz=[{"q": "Come si collega il multimetro per misurare una corrente?", "options": ["In serie, aprendo il circuito", "In parallelo ai capi del componente", "Solo a circuito spento", "Appoggiandolo vicino al filo"], "correct": 0,
-            "expl": "La corrente deve passare dentro lo strumento: va inserito al posto di un tratto di filo."},
-           {"q": "Perché la resistenza si misura a circuito spento?", "options": ["Lo strumento usa una sua piccola corrente per misurarla", "Per risparmiare la batteria", "Perché altrimenti suona", "Non serve spegnerlo"], "correct": 0,
-            "expl": "Altre tensioni presenti nel circuito falserebbero la misura (e possono danneggiare lo strumento)."}])
+     quiz=[{"q": "Come si collega il multimetro per misurare una corrente?", "options": ["In parallelo ai capi del componente", "In parallelo alla pila, con il puntale in A", "In serie, aprendo il circuito", "In serie, ma a circuito spento"], "correct": 2, "expl": "La corrente deve passare dentro lo strumento: va inserito al posto di un tratto di filo."},
+           {"q": "Perché la resistenza si misura a circuito spento?", "options": ["La tensione del circuito scaricherebbe la pila del tester", "Le resistenze cambiano valore quando sono alimentate", "Lo strumento usa una sua piccola corrente per misurare", "A circuito acceso misurerebbe la potenza"], "correct": 2, "expl": "Altre tensioni presenti nel circuito falserebbero la misura (e possono danneggiare lo strumento)."}])
 
 card(id="oscilloscopio", name="Oscilloscopio", aka="scope", area="strumenti", sub="misura",
      principles=["campionamento"], related=["multimetro", "corrente-alternata", "pulsante"],
@@ -132,10 +122,8 @@ card(id="oscilloscopio", name="Oscilloscopio", aka="scope", area="strumenti", su
      diagram="oscilloscopio",
      images=IMAGES.get("oscilloscopio", []),
      source={"title": "Wikipedia – Oscilloscopio", "url": "https://it.wikipedia.org/wiki/Oscilloscopio"},
-     quiz=[{"q": "Un ciclo occupa 4 quadretti con 5 ms per quadretto. Che frequenza ha il segnale?", "options": ["50 Hz", "20 Hz", "200 Hz", "5 Hz"], "correct": 0,
-            "expl": "Periodo = 4 × 5 ms = 20 ms; frequenza = 1 ÷ 0,02 s = 50 Hz."},
-           {"q": "A che cosa serve il trigger?", "options": ["A far partire il disegno sempre nello stesso punto del segnale", "A cambiare la scala dei volt", "A spegnere lo strumento", "A misurare la corrente"], "correct": 0,
-            "expl": "Così un segnale ripetitivo appare fermo invece di scorrere."}])
+     quiz=[{"q": "Un ciclo occupa 4 quadretti con 5 ms per quadretto. Che frequenza ha il segnale?", "options": ["20 Hz", "200 Hz", "5 Hz", "50 Hz"], "correct": 3, "expl": "Periodo = 4 × 5 ms = 20 ms; frequenza = 1 ÷ 0,02 s = 50 Hz."},
+           {"q": "A che cosa serve il trigger?", "options": ["A catturare il segnale solo quando supera un livello pericoloso", "A far partire il disegno sempre nello stesso punto del segnale", "A scegliere quanti campioni al secondo prendere", "A sincronizzare la sonda con la rete elettrica"], "correct": 1, "expl": "Così un segnale ripetitivo appare fermo invece di scorrere."}])
 
 card(id="saldatore", name="Saldatore e saldatura a stagno", aka="stagnatore", area="strumenti", sub="saldatura",
      principles=["saldatura-dolce"], related=["termorestringente", "multimetro", "crimpaggio"],
@@ -154,10 +142,8 @@ card(id="saldatore", name="Saldatore e saldatura a stagno", aka="stagnatore", ar
      diagram="saldatore",
      images=IMAGES.get("saldatore", []),
      source={"title": "Wikipedia – Saldatore (attrezzo)", "url": "https://it.wikipedia.org/wiki/Saldatore_(attrezzo)"},
-     quiz=[{"q": "Dove si appoggia il filo di stagno durante la saldatura?", "options": ["Sul giunto caldo (piazzola e piedino)", "Sulla punta del saldatore", "Sulla spugnetta", "Sul lato opposto della scheda"], "correct": 0,
-            "expl": "Lo stagno deve fondere a contatto con i metalli da unire: così li bagna e il flussante li pulisce."},
-           {"q": "A che cosa serve il flussante dentro lo stagno?", "options": ["A togliere l'ossido così lo stagno aderisce", "A colorare la saldatura", "A raffreddare il giunto", "A isolare i fili"], "correct": 0,
-            "expl": "Il metallo ossidato non si bagna: il flussante lo pulisce mentre lo stagno fonde."}])
+     quiz=[{"q": "Dove si appoggia il filo di stagno durante la saldatura?", "options": ["Sulla punta, poi si porta la goccia sul giunto", "Sul giunto caldo, tra piazzola e piedino", "Sulla piazzola fredda, prima di scaldare", "Sul piedino, dal lato dei componenti"], "correct": 1, "expl": "Lo stagno deve fondere a contatto con i metalli da unire: così li bagna e il flussante li pulisce."},
+           {"q": "A che cosa serve il flussante dentro lo stagno?", "options": ["A far fondere lo stagno a temperatura più bassa", "A raffreddare il giunto più in fretta", "A rendere lucida la saldatura finita", "A togliere l'ossido, così lo stagno aderisce"], "correct": 3, "expl": "Il metallo ossidato non si bagna: il flussante lo pulisce mentre lo stagno fonde."}])
 
 card(id="pulsante", name="Pulsante e interruttore", aka="tasto, switch", area="interruttori", sub="pulsanti",
      principles=["contatto-pressione", "circuito-chiuso"], related=["rele", "oscilloscopio", "tensione-corrente"],
@@ -175,8 +161,7 @@ card(id="pulsante", name="Pulsante e interruttore", aka="tasto, switch", area="i
      diagram="pulsante",
      images=IMAGES.get("pulsante", []),
      source={"title": "Wikipedia – Interruttore", "url": "https://it.wikipedia.org/wiki/Interruttore"},
-     quiz=[{"q": "Che cos'è il rimbalzo di un pulsante?", "options": ["La lamella si chiude e si apre più volte per pochi millisecondi", "Il pulsante che torna su", "Una scarica elettrica", "Un difetto del microcontrollore"], "correct": 0,
-            "expl": "I contatti metallici rimbalzano: senza antirimbalzo una pressione può essere letta come più pressioni."}])
+     quiz=[{"q": "Che cos'è il rimbalzo di un pulsante?", "options": ["Il pulsante che torna su da solo quando lo lasci", "Un picco di tensione dovuto a una bobina interna", "La lamella si chiude e si apre più volte in pochi millisecondi", "Il ritardo tra la pressione e la lettura del programma"], "correct": 2, "expl": "I contatti metallici rimbalzano: senza antirimbalzo una pressione può essere letta come più pressioni."}])
 
 card(id="alimentatore-banco", name="Alimentatore da banco", aka="bench power supply", area="strumenti", sub="alimentatori-banco",
      principles=["retroazione"], related=["regolatore-lineare", "convertitore-buck", "multimetro"],
@@ -195,5 +180,4 @@ card(id="alimentatore-banco", name="Alimentatore da banco", aka="bench power sup
      diagram="alimentatore-banco",
      images=IMAGES.get("alimentatore-banco", []),
      source={"title": "Wikipedia – Power supply", "url": "https://en.wikipedia.org/wiki/Power_supply"},
-     quiz=[{"q": "Imposti 12 V e limite 0,5 A, poi colleghi 10 Ω. Che cosa succede?", "options": ["Va in CC: 0,5 A e circa 5 V", "Dà 12 V e 1,2 A", "Si spegne", "Dà 12 V e 0,5 A"], "correct": 0,
-            "expl": "A 12 V servirebbero 1,2 A, oltre il limite: l'alimentatore tiene 0,5 A, e su 10 Ω la tensione diventa 5 V."}])
+     quiz=[{"q": "Imposti 12 V e limite 0,5 A, poi colleghi 10 Ω. Che cosa succede?", "options": ["Resta in CV: 12 V e 1,2 A", "Va in CC: 0,5 A e circa 5 V", "Resta in CV: 12 V e 0,5 A", "Si spegne per sovraccarico"], "correct": 1, "expl": "A 12 V servirebbero 1,2 A, oltre il limite: l'alimentatore tiene 0,5 A, e su 10 Ω la tensione diventa 5 V."}])

@@ -13,7 +13,8 @@ const ICONS = {
   tools: 'M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2zM5 5l4 4',
   magnet: 'M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3zM6 7h4M14 7h4',
   wave: 'M2 12h3l2-6 4 12 3-9 2 3h6',
-  radio: 'M12 12v9M8.5 8.5a5 5 0 0 1 7 0M5.6 5.6a9 9 0 0 1 12.8 0M12 12h.01'
+  radio: 'M12 12v9M8.5 8.5a5 5 0 0 1 7 0M5.6 5.6a9 9 0 0 1 12.8 0M12 12h.01',
+  screen: 'M3 5h18v11H3zM8 20h8M12 16v4'
 }
 export const PathIcon = ({ name, c, s = 22 }) => <svg width={s} height={s} viewBox="0 0 24 24" {...P} stroke={c}><path d={ICONS[name] || ICONS.spark} /></svg>
 

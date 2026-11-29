@@ -16,10 +16,8 @@ card(id="motore-dc", name="Motore DC a spazzole", aka="motore a corrente continu
      images=[img("Brushed DC motor disassembled.jpg", "Motore DC smontato: si vedono il rotore con il collettore, le calamite e le spazzole")],
      diagram="motore-dc",
      source={"title": "Wikipedia – Brushed DC electric motor", "url": "https://en.wikipedia.org/wiki/Brushed_DC_electric_motor"},
-     quiz=[{"q": "A cosa servono spazzole e collettore in un motore DC?", "options": ["A invertire la corrente nella bobina al momento giusto", "A raffreddare il motore", "A misurare la velocità", "A frenare il rotore"], "correct": 0,
-            "expl": "Senza l'inversione, il rotore si fermerebbe dopo mezzo giro: spazzole e collettore cambiano il verso della corrente proprio quando serve."},
-           {"q": "Come si fa girare al contrario un motore DC a magneti permanenti?", "options": ["Invertendo i due fili dell'alimentazione", "Aumentando la tensione", "Togliendo una spazzola", "Non si può"], "correct": 0,
-            "expl": "Invertendo la polarità si inverte la corrente negli avvolgimenti e quindi il verso della spinta."}])
+     quiz=[{"q": "A cosa servono spazzole e collettore in un motore DC?", "options": ["A portare corrente ai magneti permanenti", "A misurare la velocità del rotore", "A invertire la corrente nella bobina al momento giusto", "A tenere costante la tensione sulla bobina"], "correct": 2, "expl": "Senza l'inversione, il rotore si fermerebbe dopo mezzo giro: spazzole e collettore cambiano il verso della corrente proprio quando serve."},
+           {"q": "Come si fa girare al contrario un motore DC a magneti permanenti?", "options": ["Invertendo i due fili dell'alimentazione", "Mettendo un diodo in serie al motore", "Abbassando la tensione sotto una soglia", "Collegando un condensatore in parallelo"], "correct": 0, "expl": "Invertendo la polarità si inverte la corrente negli avvolgimenti e quindi il verso della spinta."}])
 
 card(id="bldc", name="Motore brushless", aka="BLDC, senza spazzole", area="motori", sub="motori-dc",
      principles=["lorentz"], related=["motore-dc", "hall", "driver-ponte-h"],
@@ -37,10 +35,8 @@ card(id="bldc", name="Motore brushless", aka="BLDC, senza spazzole", area="motor
              img("Floppy drive spindle motor open.jpg", "Il motore di un lettore di floppy aperto: le bobine fisse a stella e il rotore con le calamite")],
      diagram="bldc",
      source={"title": "Wikipedia – Brushless DC electric motor", "url": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor"},
-     quiz=[{"q": "In un motore brushless, che cosa sostituisce spazzole e collettore?", "options": ["Un circuito che alimenta le bobine in sequenza", "Un secondo motore", "Una molla", "Un ingranaggio"], "correct": 0,
-            "expl": "La commutazione è elettronica: il controllore decide quale bobina accendere in base alla posizione del rotore."},
-           {"q": "A cosa servono i sensori di Hall in molti motori brushless?", "options": ["A sapere dove si trova il rotore", "A misurare la temperatura", "A contare le persone", "A ricaricare la batteria"], "correct": 0,
-            "expl": "Rilevano le calamite del rotore: così il controllore sa quale bobina accendere, anche da fermo."}])
+     quiz=[{"q": "In un motore brushless, che cosa sostituisce spazzole e collettore?", "options": ["Un secondo magnete che ruota con il rotore", "Un circuito che alimenta le bobine in sequenza", "Un anello di contatti striscianti in grafite", "Una molla che riporta il rotore in posizione"], "correct": 1, "expl": "La commutazione è elettronica: il controllore decide quale bobina accendere in base alla posizione del rotore."},
+           {"q": "A cosa servono i sensori di Hall in molti motori brushless?", "options": ["A misurare la corrente nelle bobine", "A sapere dove si trova il rotore", "A misurare la temperatura dei magneti", "A frenare il motore quando si ferma"], "correct": 1, "expl": "Rilevano le calamite del rotore: così il controllore sa quale bobina accendere, anche da fermo."}])
 
 card(id="passo-passo", name="Motore passo-passo", aka="stepper", area="motori", sub="passo-passo",
      principles=["elettromagnete"], related=["driver-ponte-h", "lineare", "servo"],
@@ -58,10 +54,8 @@ card(id="passo-passo", name="Motore passo-passo", aka="stepper", area="motori", 
      diagram="stepper",
      images=[img("Nema 17 Stepper Motor.jpg", "Motore passo-passo NEMA 17, il formato tipico delle stampanti 3D")],
      source={"title": "Wikipedia – Stepper motor", "url": "https://en.wikipedia.org/wiki/Stepper_motor"},
-     quiz=[{"q": "Di quanti gradi avanza a ogni passo un motore da 200 passi per giro?", "options": ["1,8°", "0,5°", "3,6°", "18°"], "correct": 0,
-            "expl": "360° diviso 200 passi fa 1,8° per passo."},
-           {"q": "Perché un motore passo-passo può \"perdere passi\"?", "options": ["Perché non misura la posizione: se il carico è eccessivo il rotore non segue", "Perché le spazzole si consumano", "Perché si scarica la batteria", "Perché i passi sono troppo piccoli"], "correct": 0,
-            "expl": "Funziona ad anello aperto: il controllore conta gli impulsi inviati, non i passi fatti davvero."}])
+     quiz=[{"q": "Di quanti gradi avanza a ogni passo un motore da 200 passi per giro?", "options": ["0,5°", "3,6°", "1,8°", "18°"], "correct": 2, "expl": "360° diviso 200 passi fa 1,8° per passo."},
+           {"q": "Perché un motore passo-passo può \"perdere passi\"?", "options": ["Non misura la posizione: con troppo carico il rotore resta indietro", "Le spazzole si consumano e saltano qualche contatto", "Il driver conta male i passi quando va piano", "I magneti perdono forza quando si scaldano"], "correct": 0, "expl": "Funziona ad anello aperto: il controllore conta gli impulsi inviati, non i passi fatti davvero."}])
 
 card(id="servo", name="Servomotore da modellismo", aka="servo", area="motori", sub="motori-dc",
      principles=["retroazione"], related=["motore-dc", "passo-passo", "encoder"],
@@ -78,10 +72,8 @@ card(id="servo", name="Servomotore da modellismo", aka="servo", area="motori", s
      images=[img("Servo motor 1530625.JPG", "Un servomotore da modellismo con le sue squadrette")],
      diagram="servo",
      source={"title": "Wikipedia – Servo (radio control)", "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)"},
-     quiz=[{"q": "Quale componente dice al servo dove si trova l'albero?", "options": ["Il potenziometro", "Il magnete", "La molla", "Il fusibile"], "correct": 0,
-            "expl": "Il potenziometro è collegato all'albero: la sua resistenza cambia con la posizione e il circuito la legge."},
-           {"q": "Come si dice a un servo da modellismo in che posizione andare?", "options": ["Con la durata di un impulso ripetuto", "Con la tensione di alimentazione", "Con il numero di giri", "Con un segnale audio"], "correct": 0,
-            "expl": "Un impulso da circa 1 a 2 millisecondi, ripetuto 50 volte al secondo: più è lungo, più l'albero ruota."}])
+     quiz=[{"q": "Quale componente dice al servo dove si trova l'albero?", "options": ["Il potenziometro", "Il motore, dalla corrente che assorbe", "Due finecorsa agli estremi", "Il circuito, contando i giri"], "correct": 0, "expl": "Il potenziometro è collegato all'albero: la sua resistenza cambia con la posizione e il circuito la legge."},
+           {"q": "Come si dice a un servo da modellismo in che posizione andare?", "options": ["Con il livello della tensione di alimentazione", "Con la durata di un impulso ripetuto", "Con il numero di impulsi inviati", "Con la frequenza degli impulsi"], "correct": 1, "expl": "Un impulso da circa 1 a 2 millisecondi, ripetuto 50 volte al secondo: più è lungo, più l'albero ruota."}])
 
 card(id="solenoide", name="Solenoide lineare", aka="elettromagnete a stantuffo", area="motori", sub="solenoidi",
      principles=["elettromagnete"], related=["rele", "elettrovalvola"],
@@ -96,8 +88,7 @@ card(id="solenoide", name="Solenoide lineare", aka="elettromagnete a stantuffo",
      uses=["Serrature elettriche", "Flipper", "Campanelli din-don", "Distributori automatici"],
      diagram="solenoid",
      source={"title": "Wikipedia – Solenoid", "url": "https://en.wikipedia.org/wiki/Solenoid"},
-     quiz=[{"q": "Perché si mette un diodo in parallelo a un solenoide?", "options": ["Per assorbire il picco di tensione quando la corrente si spegne", "Per farlo andare più veloce", "Per accenderlo con la luce", "Per raddoppiare la forza"], "correct": 0,
-            "expl": "Quando la corrente si interrompe la bobina genera una tensione inversa che può danneggiare i transistor: il diodo le dà una strada sicura."}])
+     quiz=[{"q": "Perché si mette un diodo in parallelo a un solenoide?", "options": ["Per assorbire il picco di tensione allo spegnimento", "Per lasciar passare la corrente in un solo verso", "Per proteggerlo dalle inversioni di polarità", "Per far tornare il pistone più in fretta"], "correct": 0, "expl": "Quando la corrente si interrompe la bobina genera una tensione inversa che può danneggiare i transistor: il diodo le dà una strada sicura."}])
 
 card(id="rele", name="Relè", aka="", area="interruttori", sub="rele",
      principles=["elettromagnete"], related=["solenoide"],
@@ -114,8 +105,7 @@ card(id="rele", name="Relè", aka="", area="interruttori", sub="rele",
      images=[img("SRD-05VDC-SL-C 5V one-channel relay module.jpg", "Modulo relè a 5 V per Arduino: il blocco azzurro è il relè")],
      diagram="rele",
      source={"title": "Wikipedia – Relay", "url": "https://en.wikipedia.org/wiki/Relay"},
-     quiz=[{"q": "Che cosa significa \"NA\" su un contatto di un relè?", "options": ["Normalmente aperto: si chiude solo quando la bobina è alimentata", "Non alimentato", "Nessuna azione", "Nucleo d'acciaio"], "correct": 0,
-            "expl": "A riposo il contatto NA è aperto; quando la bobina attira la lamina, si chiude."}])
+     quiz=[{"q": "Che cosa significa \"NA\" su un contatto di un relè?", "options": ["Normalmente alimentato: la bobina riceve sempre corrente", "Non attivo: il contatto è scollegato", "Normalmente aperto: si apre con la bobina alimentata", "Normalmente aperto: si chiude con la bobina alimentata"], "correct": 3, "expl": "A riposo il contatto NA è aperto; quando la bobina attira la lamina, si chiude."}])
 
 card(id="vibrazione", name="Motore a vibrazione", aka="ERM e LRA", area="motori", sub="motori-dc",
      principles=["massa-sbilanciata"], related=["motore-dc"],
@@ -130,8 +120,7 @@ card(id="vibrazione", name="Motore a vibrazione", aka="ERM e LRA", area="motori"
      images=[img("Nokia X3-00 - vibrating alert motor-3275.jpg", "Il motorino di vibrazione di un cellulare Nokia, saldato sulla scheda")],
      diagram="vibrazione",
      source={"title": "Wikipedia – Vibrating alert", "url": "https://en.wikipedia.org/wiki/Vibrating_alert"},
-     quiz=[{"q": "Che cosa fa vibrare un motorino ERM?", "options": ["Un peso montato fuori centro sull'albero", "Una calamita che si accende e spegne", "Un cristallo piezoelettrico", "L'aria che esce dal motore"], "correct": 0,
-            "expl": "Il peso sbilanciato, girando, tira continuamente in direzioni diverse: l'oggetto vibra."}])
+     quiz=[{"q": "Che cosa fa vibrare un motorino ERM?", "options": ["Una bobina che inverte la corrente di continuo", "Un cristallo che si deforma con la tensione", "Un motore che gira avanti e indietro", "Un peso montato fuori centro sull'albero"], "correct": 3, "expl": "Il peso sbilanciato, girando, tira continuamente in direzioni diverse: l'oggetto vibra."}])
 
 card(id="lineare", name="Attuatore lineare elettrico", aka="", area="motori", sub="attuatori-elettrici",
      principles=["vite"], related=["motore-dc", "passo-passo"],
@@ -147,8 +136,7 @@ card(id="lineare", name="Attuatore lineare elettrico", aka="", area="motori", su
      images=[img("Linear actuator photo.jpg", "Un attuatore lineare elettrico compatto, con i cavi di alimentazione e di controllo")],
      diagram="lineare",
      source={"title": "Wikipedia – Linear actuator", "url": "https://en.wikipedia.org/wiki/Linear_actuator"},
-     quiz=[{"q": "In un attuatore lineare, che cosa trasforma la rotazione in movimento dritto?", "options": ["Una vite che fa avanzare un dado", "Una molla", "Un elettromagnete", "Un pistone ad aria"], "correct": 0,
-            "expl": "Il dado non può girare, quindi quando la vite ruota è costretto ad avanzare lungo di essa."}])
+     quiz=[{"q": "In un attuatore lineare, che cosa trasforma la rotazione in movimento dritto?", "options": ["Una cremagliera mossa da un elettromagnete", "Un pistone spinto da aria compressa", "Una molla caricata dal motore", "Una vite che fa avanzare un dado"], "correct": 3, "expl": "Il dado non può girare, quindi quando la vite ruota è costretto ad avanzare lungo di essa."}])
 
 card(id="piezo", name="Buzzer piezoelettrico", aka="", area="audio", sub="buzzer",
      principles=["piezo-inverso"], related=["altoparlante"],
@@ -164,8 +152,7 @@ card(id="piezo", name="Buzzer piezoelettrico", aka="", area="audio", sub="buzzer
      images=[img("Piezo.jpg", "Dischi piezoelettrici: la ceramica bianca è incollata sulla lamina di ottone")],
      diagram="piezo",
      source={"title": "Wikipedia – Buzzer", "url": "https://en.wikipedia.org/wiki/Buzzer"},
-     quiz=[{"q": "Che differenza c'è tra un buzzer attivo e uno passivo?", "options": ["L'attivo ha un oscillatore interno, il passivo ha bisogno di un segnale alternato", "Il passivo non fa rumore", "L'attivo funziona solo a batteria", "Nessuna"], "correct": 0,
-            "expl": "Il buzzer attivo genera da solo la nota; quello passivo suona la frequenza del segnale che gli mandi."}])
+     quiz=[{"q": "Che differenza c'è tra un buzzer attivo e uno passivo?", "options": ["L'attivo va in alternata; il passivo in continua", "L'attivo ha un oscillatore interno; il passivo vuole un segnale che oscilla", "L'attivo ha un amplificatore; il passivo suona uguale ma più piano", "Il passivo suona da solo; l'attivo vuole un segnale che oscilla"], "correct": 1, "expl": "Il buzzer attivo genera da solo la nota; quello passivo suona la frequenza del segnale che gli mandi."}])
 
 card(id="memoria-forma", name="Filo a memoria di forma", aka="Nitinol", area="motori", sub="attuatori-elettrici",
      principles=["memoria-di-forma"], related=["solenoide"],
@@ -179,8 +166,7 @@ card(id="memoria-forma", name="Filo a memoria di forma", aka="Nitinol", area="mo
      images=[img("Memory Spring Quadrat.jpg", "Molla in lega a memoria di forma scaldata con un cannello")],
      diagram="memoria-forma",
      source={"title": "Wikipedia – Shape-memory alloy", "url": "https://en.wikipedia.org/wiki/Shape-memory_alloy"},
-     quiz=[{"q": "Che cosa fa un filo di Nitinol quando viene scaldato?", "options": ["Torna alla forma memorizzata, accorciandosi", "Si scioglie", "Diventa magnetico", "Si allunga all'infinito"], "correct": 0,
-            "expl": "Il calore cambia la struttura cristallina della lega, che recupera la forma originale."}])
+     quiz=[{"q": "Che cosa fa un filo di Nitinol quando viene scaldato?", "options": ["Si allunga per la dilatazione termica", "Diventa magnetico e attira il ferro", "Si irrigidisce senza cambiare lunghezza", "Torna alla forma memorizzata e si accorcia"], "correct": 3, "expl": "Il calore cambia la struttura cristallina della lega, che recupera la forma originale."}])
 
 card(id="elettrovalvola", name="Elettrovalvola", aka="valvola a solenoide", area="motori", sub="solenoidi",
      principles=["elettromagnete"], related=["solenoide"],
@@ -196,8 +182,7 @@ card(id="elettrovalvola", name="Elettrovalvola", aka="valvola a solenoide", area
      images=[img("Solenoid valve 2019.jpg", "Elettrovalvola (il blocchetto con la bobina nera) montata su un attuatore pneumatico")],
      diagram="elettrovalvola",
      source={"title": "Wikipedia – Solenoid valve", "url": "https://en.wikipedia.org/wiki/Solenoid_valve"},
-     quiz=[{"q": "Perché molte elettrovalvole sono \"normalmente chiuse\"?", "options": ["Così, se manca la corrente, il fluido si ferma", "Perché costano meno", "Perché fanno meno rumore", "Perché non hanno la molla"], "correct": 0,
-            "expl": "Senza corrente la molla chiude la valvola: in caso di guasto l'acqua o il gas non continuano a scorrere."}])
+     quiz=[{"q": "Perché molte elettrovalvole sono \"normalmente chiuse\"?", "options": ["Se manca la corrente, il fluido si ferma", "Consumano corrente solo mentre si chiudono", "Così la molla tiene aperto il passaggio", "Reggono pressioni più alte quando sono aperte"], "correct": 0, "expl": "Senza corrente la molla chiude la valvola: in caso di guasto l'acqua o il gas non continuano a scorrere."}])
 
 card(id="altoparlante", name="Altoparlante dinamico", aka="", area="audio", sub="altoparlanti",
      principles=["lorentz"], related=["piezo", "motore-dc"],
@@ -213,8 +198,7 @@ card(id="altoparlante", name="Altoparlante dinamico", aka="", area="audio", sub=
      images=[img("Dynamischer Tiefton-Lautsprecher (geschnittenes Original).jpg", "Altoparlante tagliato a metà: si vedono il magnete, la bobina mobile e il cono")],
      diagram="altoparlante",
      source={"title": "Wikipedia – Loudspeaker", "url": "https://en.wikipedia.org/wiki/Loudspeaker"},
-     quiz=[{"q": "Che cosa muove il cono di un altoparlante dinamico?", "options": ["Una bobina spinta dal campo di un magnete", "Un motore a vibrazione", "L'aria compressa", "Un cristallo piezoelettrico"], "correct": 0,
-            "expl": "La corrente del segnale nella bobina, immersa nel campo del magnete, genera una forza che la spinge avanti e indietro."}])
+     quiz=[{"q": "Che cosa muove il cono di un altoparlante dinamico?", "options": ["Un cristallo che si deforma con il segnale", "Una bobina spinta dal campo di un magnete", "Un elettromagnete che attira una lamina di ferro", "Un motorino con un peso eccentrico"], "correct": 1, "expl": "La corrente del segnale nella bobina, immersa nel campo del magnete, genera una forza che la spinge avanti e indietro."}])
 
 card(id="cella-peltier", name="Cella di Peltier", aka="modulo termoelettrico", area="termico", sub="peltier",
      principles=["peltier"], related=["termocoppia"],
@@ -228,10 +212,8 @@ card(id="cella-peltier", name="Cella di Peltier", aka="modulo termoelettrico", a
      images=[img("Peltierelement 16x16.jpg", "Una piccola cella di Peltier con i due fili di alimentazione")],
      diagram="peltier",
      source={"title": "Wikipedia – Thermoelectric cooling", "url": "https://en.wikipedia.org/wiki/Thermoelectric_cooling"},
-     quiz=[{"q": "Che cosa succede se inverti la corrente in una cella di Peltier?", "options": ["Il lato freddo e quello caldo si scambiano", "Si rompe", "Raffredda entrambi i lati", "Non cambia nulla"], "correct": 0,
-            "expl": "Il verso della corrente decide in che direzione viene trasportato il calore."},
-           {"q": "Che legame c'è tra cella di Peltier e termocoppia?", "options": ["Sono due facce dello stesso fenomeno termoelettrico", "Nessuno", "La termocoppia è una Peltier più grande", "Usano entrambe il magnetismo"], "correct": 0,
-            "expl": "La termocoppia produce tensione da una differenza di temperatura (Seebeck); la Peltier crea una differenza di temperatura dalla corrente."}])
+     quiz=[{"q": "Che cosa succede se inverti la corrente in una cella di Peltier?", "options": ["Il lato freddo e quello caldo si scambiano", "Raffredda di più, perché la corrente è invertita", "Smette di funzionare finché non torna il verso giusto", "Si scaldano entrambi i lati"], "correct": 0, "expl": "Il verso della corrente decide in che direzione viene trasportato il calore."},
+           {"q": "Che legame c'è tra cella di Peltier e termocoppia?", "options": ["La termocoppia è una Peltier usata come resistenza", "Usano entrambe il campo magnetico prodotto dal calore", "Sono lo stesso fenomeno termoelettrico, nei due versi", "Si somigliano nella forma, ma i principi sono diversi"], "correct": 2, "expl": "La termocoppia produce tensione da una differenza di temperatura (Seebeck); la Peltier crea una differenza di temperatura dalla corrente."}])
 
 card(id="driver-ponte-h", name="Driver a ponte H", aka="es. moduli L298N, DRV8833", area="motori", sub="driver",
      principles=["ponte-h"], related=["motore-dc", "passo-passo", "bldc"],
@@ -244,7 +226,5 @@ card(id="driver-ponte-h", name="Driver a ponte H", aka="es. moduli L298N, DRV883
      uses=["Robot su ruote", "Moduli per Arduino", "Motori passo-passo bipolari (ne servono due)"],
      diagram="hbridge",
      source={"title": "Wikipedia – H-bridge", "url": "https://en.wikipedia.org/wiki/H-bridge"},
-     quiz=[{"q": "Che cosa succede se in un ponte H si chiudono i due interruttori dello stesso lato?", "options": ["Un cortocircuito tra + e −", "Il motore gira più veloce", "Il motore si ferma dolcemente", "Niente"], "correct": 0,
-            "expl": "La corrente passerebbe direttamente dall'alimentazione a massa senza attraversare il motore: è il cosiddetto shoot-through."},
-           {"q": "Come fa un ponte H a regolare la velocità del motore?", "options": ["Accendendo e spegnendo velocemente gli interruttori (PWM)", "Cambiando il numero di interruttori", "Scaldando il motore", "Con una resistenza variabile"], "correct": 0,
-            "expl": "Con il PWM il motore riceve tensione solo per una parte del tempo: più lunga è quella parte, più veloce gira."}])
+     quiz=[{"q": "Che cosa succede se in un ponte H si chiudono i due interruttori dello stesso lato?", "options": ["Il motore frena di colpo", "Il motore gira al massimo", "Il motore gira al contrario", "Un cortocircuito tra + e −"], "correct": 3, "expl": "La corrente passerebbe direttamente dall'alimentazione a massa senza attraversare il motore: è il cosiddetto shoot-through."},
+           {"q": "Come fa un ponte H a regolare la velocità del motore?", "options": ["Chiudendo solo a metà gli interruttori", "Cambiando quali interruttori sono chiusi", "Mettendo una resistenza in serie al motore", "Accendendo e spegnendo in fretta gli interruttori (PWM)"], "correct": 3, "expl": "Con il PWM il motore riceve tensione solo per una parte del tempo: più lunga è quella parte, più veloce gira."}])

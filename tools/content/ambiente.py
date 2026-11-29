@@ -16,10 +16,8 @@ card(id="gas-mox", name="Sensore di gas a ossido metallico", aka="MOX, es. MQ-2,
      uses=["Allarmi per fughe di gas", "Indicatori della qualità dell'aria", "Progetti didattici con Arduino"],
      diagram="gas-mox",
      source={"title": "Wikipedia – Chemiresistor", "url": "https://en.wikipedia.org/wiki/Chemiresistor"},
-     quiz=[{"q": "Che cosa succede alla resistenza di un sensore MOX quando arriva del gas infiammabile?", "options": ["Scende", "Sale", "Resta uguale", "Diventa infinita"], "correct": 0,
-            "expl": "Il gas reagisce con l'ossigeno sulla superficie e libera elettroni: il materiale conduce meglio."},
-           {"q": "Perché il sensore MQ ha un riscaldatore?", "options": ["Le reazioni in superficie funzionano solo a temperatura alta", "Per asciugare l'aria", "Per fare luce", "Per bruciare il gas"], "correct": 0,
-            "expl": "L'ossido di stagno reagisce con i gas in modo utile solo a qualche centinaio di gradi."}])
+     quiz=[{"q": "Che cosa succede alla resistenza di un sensore MOX quando arriva del gas infiammabile?", "options": ["Sale: il gas ostacola le cariche", "Scende: il materiale conduce meglio", "Resta uguale: cambia solo la temperatura", "Si annulla finché il gas non se ne va"], "correct": 1, "expl": "Il gas reagisce con l'ossigeno sulla superficie e libera elettroni: il materiale conduce meglio."},
+           {"q": "Perché il sensore MQ ha un riscaldatore?", "options": ["Le reazioni in superficie funzionano solo a caldo", "Il calore brucia il gas e se ne misura la fiamma", "Serve ad asciugare l'umidità che falsa la misura", "Fa da sorgente di luce per una misura ottica"], "correct": 0, "expl": "L'ossido di stagno reagisce con i gas in modo utile solo a qualche centinaio di gradi."}])
 
 card(id="co2-ndir", name="Sensore di CO₂ a infrarossi", aka="NDIR, es. MH-Z19, SCD30", area="sensori", sub="gas",
      principles=["assorbimento-ir"], related=["gas-mox", "termocoppia", "pir"],
@@ -39,10 +37,8 @@ card(id="co2-ndir", name="Sensore di CO₂ a infrarossi", aka="NDIR, es. MH-Z19,
      images=[img("Front view of a MH-Z19B Carbon Dioxyde Sensor.jpg", "Sensore MH-Z19B: dentro il contenitore dorato c'è la camera ottica"),
              img("Sensirion CO2 Humidity and Temperature Sensor - SCD30 15112.jpg", "Sensore SCD30: CO₂ a infrarossi più temperatura e umidità")],
      source={"title": "Wikipedia – Nondispersive infrared sensor", "url": "https://en.wikipedia.org/wiki/Nondispersive_infrared_sensor"},
-     quiz=[{"q": "Se nella camera aumenta la CO₂, il rilevatore riceve…", "options": ["meno luce infrarossa", "più luce infrarossa", "luce di un altro colore", "la stessa luce"], "correct": 0,
-            "expl": "La CO₂ assorbe la luce a 4,26 µm: più molecole sul percorso, meno luce arriva in fondo."},
-           {"q": "A cosa serve il filtro davanti al rilevatore?", "options": ["A far passare solo la lunghezza d'onda che la CO₂ assorbe", "A proteggere dalla polvere", "A scaldare il sensore", "A ridurre la luce del sole"], "correct": 0,
-            "expl": "Così il segnale dipende solo dalla CO₂ e non dagli altri gas."}])
+     quiz=[{"q": "Se nella camera aumenta la CO₂, il rilevatore riceve…", "options": ["meno luce infrarossa", "più luce infrarossa", "la stessa luce, ma più calda", "luce di lunghezza d'onda diversa"], "correct": 0, "expl": "La CO₂ assorbe la luce a 4,26 µm: più molecole sul percorso, meno luce arriva in fondo."},
+           {"q": "A cosa serve il filtro davanti al rilevatore?", "options": ["A bloccare la lunghezza d'onda che la CO₂ assorbe", "A fermare la polvere che sporcherebbe il rilevatore", "A distribuire la luce in tutta la camera", "A far passare solo la lunghezza d'onda che la CO₂ assorbe"], "correct": 3, "expl": "Così il segnale dipende solo dalla CO₂ e non dagli altri gas."}])
 
 card(id="barometro", name="Sensore di pressione barometrico", aka="es. BMP280, BME280", area="sensori", sub="pressione",
      principles=["deformazione"], related=["estensimetro", "accelerometro", "umidita-cap"],
@@ -61,10 +57,8 @@ card(id="barometro", name="Sensore di pressione barometrico", aka="es. BMP280, B
      diagram="barometro",
      images=[img("BMP280Sensor.jpg", "Modulo con il BMP280: il sensore è il piccolo chip metallico col forellino")],
      source={"title": "Wikipedia – Pressure sensor", "url": "https://en.wikipedia.org/wiki/Pressure_sensor"},
-     quiz=[{"q": "Salendo di quota, che cosa misura un barometro?", "options": ["Una pressione più bassa", "Una pressione più alta", "La stessa pressione", "Una temperatura più alta"], "correct": 0,
-            "expl": "C'è meno aria sopra di noi a premere: la pressione cala, circa 12 hPa ogni 100 m vicino al mare."},
-           {"q": "Che cosa c'è sotto la membrana del sensore?", "options": ["Una cavità sotto vuoto", "Acqua", "Un magnete", "Una molla"], "correct": 0,
-            "expl": "Il vuoto fa da riferimento: la membrana si piega in base alla pressione assoluta dell'aria."}])
+     quiz=[{"q": "Salendo di quota, che cosa misura un barometro?", "options": ["Una pressione più alta", "La stessa pressione, ma più variabile", "Una pressione più bassa", "Una pressione che dipende solo dal meteo"], "correct": 2, "expl": "C'è meno aria sopra di noi a premere: la pressione cala, circa 12 hPa ogni 100 m vicino al mare."},
+           {"q": "Che cosa c'è sotto la membrana del sensore?", "options": ["Una cavità sotto vuoto", "Una cavità con aria a pressione ambiente", "Uno strato di gel che trasmette la pressione", "Una molla che riporta su la membrana"], "correct": 0, "expl": "Il vuoto fa da riferimento: la membrana si piega in base alla pressione assoluta dell'aria."}])
 
 card(id="sensore-colore", name="Sensore di colore", aka="es. TCS3200, TCS34725", area="sensori", sub="colore",
      principles=["giunzione-pn"], related=["fotodiodo", "ldr", "led"],
@@ -82,10 +76,8 @@ card(id="sensore-colore", name="Sensore di colore", aka="es. TCS3200, TCS34725",
      diagram="sensore-colore",
      images=[img("TCS3200Board.png", "Modulo TCS3200 e schema del chip: matrice di fotodiodi e convertitore da corrente a frequenza", fit="contain", bg="#fff")],
      source={"title": "Wikipedia – Color filter array", "url": "https://en.wikipedia.org/wiki/Color_filter_array"},
-     quiz=[{"q": "Davanti a un oggetto giallo, quali fotodiodi danno il segnale più forte?", "options": ["Rossi e verdi", "Solo i blu", "Solo i rossi", "Tutti uguali"], "correct": 0,
-            "expl": "Il giallo riflette rosso e verde e assorbe il blu: si accendono i canali rosso e verde."},
-           {"q": "A cosa serve il LED bianco del modulo?", "options": ["A illuminare l'oggetto con tutti i colori", "A segnalare che è acceso", "A scaldare il chip", "A misurare la distanza"], "correct": 0,
-            "expl": "Il colore si vede dalla luce riflessa: serve una luce che contenga tutti i colori."}])
+     quiz=[{"q": "Davanti a un oggetto giallo, quali fotodiodi danno il segnale più forte?", "options": ["I blu e i verdi", "Solo i blu", "I rossi e i verdi", "Tutti e tre allo stesso modo"], "correct": 2, "expl": "Il giallo riflette rosso e verde e assorbe il blu: si accendono i canali rosso e verde."},
+           {"q": "A cosa serve il LED bianco del modulo?", "options": ["A tarare i fotodiodi prima di ogni misura", "A illuminare l'oggetto con tutti i colori", "A segnalare che la misura è in corso", "A scaldare i filtri colorati"], "correct": 1, "expl": "Il colore si vede dalla luce riflessa: serve una luce che contenga tutti i colori."}])
 
 card(id="umidita-terreno", name="Sensore di umidità del terreno", aka="capacitivo, es. v1.2", area="sensori", sub="umidita",
      principles=["capacita"], related=["umidita-cap", "condensatore", "estensimetro"],
@@ -102,10 +94,8 @@ card(id="umidita-terreno", name="Sensore di umidità del terreno", aka="capaciti
      uses=["Irrigazione automatica di vasi e orti", "Avvisi quando annaffiare", "Stazioni agricole"],
      diagram="umidita-terreno",
      source={"title": "Wikipedia – Soil moisture sensor", "url": "https://en.wikipedia.org/wiki/Soil_moisture_sensor"},
-     quiz=[{"q": "Perché il sensore capacitivo non si corrode come quello a forchetta?", "options": ["Le piste sono isolate e non passa corrente nel terreno", "Perché è d'oro", "Perché si usa poco", "Perché misura solo la temperatura"], "correct": 0,
-            "expl": "Il rame è coperto dalla vernice: senza corrente nel terreno non c'è la reazione che lo consuma."},
-           {"q": "Con il terreno bagnato la capacità tra le piste…", "options": ["aumenta", "diminuisce", "resta uguale", "si annulla"], "correct": 0,
-            "expl": "L'acqua ha una costante dielettrica molto alta (circa 80): più acqua, più capacità."}])
+     quiz=[{"q": "Perché il sensore capacitivo non si corrode come quello a forchetta?", "options": ["Le piste sono dorate e l'oro non si ossida", "Misura solo per pochi istanti al giorno", "Il terreno umido protegge il rame dall'aria", "Le piste sono isolate: nel terreno non passa corrente"], "correct": 3, "expl": "Il rame è coperto dalla vernice: senza corrente nel terreno non c'è la reazione che lo consuma."},
+           {"q": "Con il terreno bagnato la capacità tra le piste…", "options": ["diminuisce", "aumenta", "resta uguale", "prima aumenta, poi si azzera"], "correct": 1, "expl": "L'acqua ha una costante dielettrica molto alta (circa 80): più acqua, più capacità."}])
 
 card(id="polveri-pm", name="Sensore di polveri sottili", aka="PM2.5, es. PMS5003, SDS011", area="sensori", sub="polveri",
      principles=["diffusione-luce"], related=["lidar", "fotodiodo", "co2-ndir"],
@@ -124,7 +114,5 @@ card(id="polveri-pm", name="Sensore di polveri sottili", aka="PM2.5, es. PMS5003
      diagram="polveri-pm",
      images=[img("Komponenten des Feinstaubsensoren-Bausatzes beim Workshop auf dem 33c3 2016.jpg", "Kit per una centralina di cittadini: il sensore di polveri (la scatola nera), la scheda e il tubo di protezione")],
      source={"title": "Wikipedia – Particle counter", "url": "https://en.wikipedia.org/wiki/Particle_counter"},
-     quiz=[{"q": "Come fa il sensore a \"vedere\" una particella?", "options": ["La particella devia la luce del laser verso il fotodiodo", "La pesa su una bilancia", "La particella blocca la ventola", "Cambia la temperatura"], "correct": 0,
-            "expl": "Il fotodiodo è di lato rispetto al raggio: riceve luce solo quando una particella la devia."},
-           {"q": "Perché con la nebbia il sensore segna valori troppo alti?", "options": ["Conta anche le goccioline d'acqua", "Perché il laser si spegne", "Perché l'aria è fredda", "Perché la ventola gira piano"], "correct": 0,
-            "expl": "Le goccioline deviano la luce come i granelli di polvere: il sensore non sa distinguerle."}])
+     quiz=[{"q": "Come fa il sensore a \"vedere\" una particella?", "options": ["La particella oscura il laser e il fotodiodo vede meno luce", "La particella devia la luce del laser verso il fotodiodo", "La particella si carica e la conta un elettrodo", "La ventola rallenta quando passa una particella"], "correct": 1, "expl": "Il fotodiodo è di lato rispetto al raggio: riceve luce solo quando una particella la devia."},
+           {"q": "Perché con la nebbia il sensore segna valori troppo alti?", "options": ["L'umidità appanna il laser e la misura sale", "L'aria fredda fa girare la ventola più forte", "Conta anche le goccioline d'acqua come particelle", "Con la nebbia in aria ci sono davvero più polveri"], "correct": 2, "expl": "Le goccioline deviano la luce come i granelli di polvere: il sensore non sa distinguerle."}])

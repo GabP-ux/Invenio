@@ -19,10 +19,8 @@ card(id="regolatore-lineare", name="Regolatore lineare", aka="es. 7805, AMS1117"
      images=[img("7809 (OnSemi) 01.jpg", "Regolatore 7809 nel contenitore TO-220: il foro serve a fissare il dissipatore"),
              img("LM317 (OnSemi) 01.jpg", "LM317, regolatore lineare regolabile")],
      source={"title": "Wikipedia – Linear regulator", "url": "https://en.wikipedia.org/wiki/Linear_regulator"},
-     quiz=[{"q": "Un 7805 riceve 12 V e dà 0,5 A a 5 V. Quanto calore produce?", "options": ["3,5 W", "2,5 W", "6 W", "0,5 W"], "correct": 0,
-            "expl": "(12 − 5) V × 0,5 A = 3,5 W: tutta la tensione in più si trasforma in calore."},
-           {"q": "Perché un 7805 non funziona bene con 6 V in ingresso?", "options": ["Gli servono circa 2 V di margine sopra l'uscita", "Perché 6 V è troppo", "Perché vuole corrente alternata", "Funziona benissimo"], "correct": 0,
-            "expl": "Il transistor interno ha bisogno di un margine (dropout) di circa 2 V: con 6 V l'uscita scende sotto i 5 V."}])
+     quiz=[{"q": "Un 7805 riceve 12 V e dà 0,5 A a 5 V. Quanto calore produce?", "options": ["2,5 W", "6 W", "3,5 W", "1,5 W"], "correct": 2, "expl": "(12 − 5) V × 0,5 A = 3,5 W: tutta la tensione in più si trasforma in calore."},
+           {"q": "Perché un 7805 non funziona bene con 6 V in ingresso?", "options": ["Accetta solo ingressi sopra i 9 V", "Con meno di 7 V si scalda troppo e si spegne", "La corrente in ingresso diventa troppo alta", "Gli servono circa 2 V in più della tensione d'uscita"], "correct": 3, "expl": "Il transistor interno ha bisogno di un margine (dropout) di circa 2 V: con 6 V l'uscita scende sotto i 5 V."}])
 
 card(id="convertitore-buck", name="Convertitore step-down", aka="buck, es. LM2596, MP1584", area="convertitori", sub="dc-dc",
      principles=["commutazione", "autoinduzione"], related=["convertitore-boost", "regolatore-lineare", "induttore"],
@@ -42,10 +40,8 @@ card(id="convertitore-buck", name="Convertitore step-down", aka="buck, es. LM259
      images=[img("XL4015-based CC-CV buck converter modules 01.jpg", "Moduli step-down: la grossa bobina, i condensatori e i potenziometri di regolazione"),
              img("LM2596 buck converter module, MP1584 buck converter module, and SDB628 boost converter module.jpg", "Tre moduli comuni: due step-down (LM2596 e MP1584) e uno step-up")],
      source={"title": "Wikipedia – Buck converter", "url": "https://en.wikipedia.org/wiki/Buck_converter"},
-     quiz=[{"q": "Ingresso 12 V, interruttore chiuso per il 25 % del tempo. Quanto vale circa l'uscita?", "options": ["3 V", "9 V", "12 V", "48 V"], "correct": 0,
-            "expl": "In un buck ideale Vout = D × Vin = 0,25 × 12 = 3 V."},
-           {"q": "Perché un buck scalda molto meno di un regolatore lineare?", "options": ["L'interruttore è o tutto chiuso o tutto aperto: in entrambi i casi dissipa poco", "Perché lavora a corrente alternata", "Perché ha un dissipatore più grande", "Perché la tensione d'uscita è più alta"], "correct": 0,
-            "expl": "Chiuso ha poca tensione ai capi, aperto non ha corrente: la potenza persa (V × I) resta piccola."}])
+     quiz=[{"q": "Ingresso 12 V, interruttore chiuso per il 25 % del tempo. Quanto vale circa l'uscita?", "options": ["9 V", "3 V", "12 V", "48 V"], "correct": 1, "expl": "In un buck ideale Vout = D × Vin = 0,25 × 12 = 3 V."},
+           {"q": "Perché un buck scalda molto meno di un regolatore lineare?", "options": ["La bobina trasforma il calore in energia magnetica", "L'interruttore è sempre tutto chiuso o tutto aperto: dissipa poco", "Lavora così in fretta che il calore non fa in tempo a formarsi", "Il diodo recupera la potenza che il lineare spreca"], "correct": 1, "expl": "Chiuso ha poca tensione ai capi, aperto non ha corrente: la potenza persa (V × I) resta piccola."}])
 
 card(id="convertitore-boost", name="Convertitore step-up", aka="boost, es. MT3608", area="convertitori", sub="dc-dc",
      principles=["commutazione", "autoinduzione"], related=["convertitore-buck", "batteria-litio", "induttore"],
@@ -64,10 +60,8 @@ card(id="convertitore-boost", name="Convertitore step-up", aka="boost, es. MT360
      diagram="convertitore-boost",
      images=[img("Voltage Boost Converters.jpg", "Moduli step-up regolabili")],
      source={"title": "Wikipedia – Boost converter", "url": "https://en.wikipedia.org/wiki/Boost_converter"},
-     quiz=[{"q": "In un boost ideale con 3,7 V in ingresso e D = 0,26, l'uscita è circa…", "options": ["5 V", "2,7 V", "1 V", "14 V"], "correct": 0,
-            "expl": "Vout = 3,7 ÷ (1 − 0,26) ≈ 5 V."},
-           {"q": "Se l'uscita è più alta dell'ingresso, la corrente in uscita è…", "options": ["più bassa di quella presa dalla batteria", "più alta", "uguale", "nulla"], "correct": 0,
-            "expl": "La potenza non aumenta: V × I in uscita è al massimo uguale a quella in ingresso, quindi la corrente cala."}])
+     quiz=[{"q": "In un boost ideale con 3,7 V in ingresso e D = 0,26, l'uscita è circa…", "options": ["2,7 V", "5 V", "1 V", "14 V"], "correct": 1, "expl": "Vout = 3,7 ÷ (1 − 0,26) ≈ 5 V."},
+           {"q": "Se l'uscita è più alta dell'ingresso, la corrente in uscita è…", "options": ["più alta di quella presa dalla batteria", "uguale a quella presa dalla batteria", "decisa solo dalla bobina, non dalla batteria", "più bassa di quella presa dalla batteria"], "correct": 3, "expl": "La potenza non aumenta: V × I in uscita è al massimo uguale a quella in ingresso, quindi la corrente cala."}])
 
 card(id="ponte-raddrizzatore", name="Ponte raddrizzatore", aka="ponte di Graetz", area="semiconduttori", sub="ponti",
      principles=["diodo-pn", "capacita"], related=["diodo", "condensatore", "regolatore-lineare"],
@@ -86,10 +80,8 @@ card(id="ponte-raddrizzatore", name="Ponte raddrizzatore", aka="ponte di Graetz"
      diagram="ponte-raddrizzatore",
      images=[img("3PM4 diode bridge, IPRS Baneasa 1988 (01).jpg", "Un ponte raddrizzatore integrato: quattro diodi in un unico componente")],
      source={"title": "Wikipedia – Diode bridge", "url": "https://en.wikipedia.org/wiki/Diode_bridge"},
-     quiz=[{"q": "In un ponte raddrizzatore, quanti diodi conducono in ogni semionda?", "options": ["Due", "Uno", "Quattro", "Nessuno"], "correct": 0,
-            "expl": "In ogni semionda la corrente attraversa due diodi in serie, uno per lato del rombo."},
-           {"q": "A cosa serve il condensatore dopo il ponte?", "options": ["A riempire le valli tra le gobbe e livellare la tensione", "A cambiare la frequenza", "A raddoppiare la tensione", "A proteggere dai fulmini"], "correct": 0,
-            "expl": "Si carica sui picchi e cede carica nelle valli: la tensione resta quasi costante."}])
+     quiz=[{"q": "In un ponte raddrizzatore, quanti diodi conducono in ogni semionda?", "options": ["Uno", "Quattro", "Tre", "Due"], "correct": 3, "expl": "In ogni semionda la corrente attraversa due diodi in serie, uno per lato del rombo."},
+           {"q": "A cosa serve il condensatore dopo il ponte?", "options": ["A riempire le valli tra le gobbe, livellando la tensione", "A raddoppiare la tensione di picco in uscita", "A bloccare le semionde negative rimaste", "A portare i 50 Hz a una frequenza più alta"], "correct": 0, "expl": "Si carica sui picchi e cede carica nelle valli: la tensione resta quasi costante."}])
 
 card(id="batteria-litio", name="Batteria agli ioni di litio", aka="Li-ion, LiPo, 18650", area="batterie", sub="ricaricabili",
      principles=["pila-elettrochimica"], related=["ricarica-litio", "convertitore-boost", "pila-alcalina"],
@@ -109,10 +101,8 @@ card(id="batteria-litio", name="Batteria agli ioni di litio", aka="Li-ion, LiPo,
      images=[img("18650 and 21700 lithium ion battery cell.jpg", "Celle agli ioni di litio cilindriche: formato 18650 e 21700"),
              img("Lithium Polymer Batter.jpg", "Batteria LiPo nella sua busta piatta")],
      source={"title": "Wikipedia – Lithium-ion battery", "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"},
-     quiz=[{"q": "Mentre la batteria alimenta un circuito, dove vanno gli ioni di litio?", "options": ["Dalla grafite (−) all'ossido (+), dentro l'elettrolita", "Nel circuito esterno", "Dal + al − attraverso il filo", "Restano fermi"], "correct": 0,
-            "expl": "Gli ioni passano dentro la batteria; gli elettroni fanno il giro esterno."},
-           {"q": "Qual è la tensione di una cella Li-ion completamente carica?", "options": ["4,2 V", "1,5 V", "12 V", "3,0 V"], "correct": 0,
-            "expl": "La carica si ferma a 4,2 V per cella: oltre si rischia di danneggiarla."}])
+     quiz=[{"q": "Mentre la batteria alimenta un circuito, dove vanno gli ioni di litio?", "options": ["Dalla grafite all'ossido, attraverso l'elettrolita", "Dall'ossido alla grafite, attraverso l'elettrolita", "Dal polo − al polo +, lungo i fili del circuito", "Restano negli elettrodi: si muovono solo gli elettroni"], "correct": 0, "expl": "Gli ioni passano dentro la batteria; gli elettroni fanno il giro esterno."},
+           {"q": "Qual è la tensione di una cella Li-ion completamente carica?", "options": ["3,7 V", "3,0 V", "5,0 V", "4,2 V"], "correct": 3, "expl": "La carica si ferma a 4,2 V per cella: oltre si rischia di danneggiarla."}])
 
 card(id="ricarica-litio", name="Modulo di ricarica al litio", aka="es. TP4056", area="pmic", sub="caricabatterie",
      principles=["carica-cc-cv"], related=["batteria-litio", "usb-c", "convertitore-boost"],
@@ -131,10 +121,8 @@ card(id="ricarica-litio", name="Modulo di ricarica al litio", aka="es. TP4056", 
      diagram="ricarica-litio",
      images=[img("TP4056 board P1089956.jpg", "Modulo TP4056 con protezione DW01A: si vedono i contatti B+ e B− per la batteria")],
      source={"title": "Wikipedia – Lithium-ion battery", "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"},
-     quiz=[{"q": "Che cosa succede quando la cella raggiunge 4,2 V durante la carica?", "options": ["Il caricatore tiene ferma la tensione e la corrente cala", "La corrente aumenta", "Il caricatore si spegne subito", "La tensione continua a salire"], "correct": 0,
-            "expl": "Si passa dalla fase a corrente costante a quella a tensione costante."},
-           {"q": "Con R_PROG = 2,4 kΩ, che corrente dà un TP4056?", "options": ["0,5 A", "1 A", "2,4 A", "0,1 A"], "correct": 0,
-            "expl": "1200 ÷ 2400 = 0,5 A."}])
+     quiz=[{"q": "Che cosa succede quando la cella raggiunge 4,2 V durante la carica?", "options": ["Tiene ferma la corrente e lascia salire la tensione", "Tiene ferma la tensione e la corrente cala da sola", "Si spegne subito perché la cella è già carica", "Aumenta la corrente per finire prima la carica"], "correct": 1, "expl": "Si passa dalla fase a corrente costante a quella a tensione costante."},
+           {"q": "Con R_PROG = 2,4 kΩ, che corrente dà un TP4056?", "options": ["1 A", "0,5 A", "2 A", "0,25 A"], "correct": 1, "expl": "1200 ÷ 2400 = 0,5 A."}])
 
 card(id="cella-solare", name="Cella solare", aka="fotovoltaico", area="opto", sub="celle-solari",
      principles=["giunzione-pn"], related=["fotodiodo", "batteria-litio", "convertitore-buck"],
@@ -153,10 +141,8 @@ card(id="cella-solare", name="Cella solare", aka="fotovoltaico", area="opto", su
      diagram="cella-solare",
      images=[img("Close-up of a polycrystalline solar PV panel.jpg", "Celle policristalline in un pannello: le righe argentate raccolgono la corrente")],
      source={"title": "Wikipedia – Cella fotovoltaica", "url": "https://it.wikipedia.org/wiki/Cella_fotovoltaica"},
-     quiz=[{"q": "Che cosa aumenta soprattutto se arriva più luce su una cella solare?", "options": ["La corrente", "La tensione, in proporzione", "La resistenza", "La temperatura del carico"], "correct": 0,
-            "expl": "Più luce crea più coppie di cariche: cresce la corrente, mentre la tensione cambia poco."},
-           {"q": "Perché un pannello ha tante celle collegate in serie?", "options": ["Ogni cella dà solo circa mezzo volt", "Per farlo più bello", "Per ridurre la corrente a zero", "Perché le celle sono fragili"], "correct": 0,
-            "expl": "In serie le tensioni si sommano: 36 celle danno circa 18 V nelle condizioni di lavoro."}])
+     quiz=[{"q": "Che cosa aumenta soprattutto se arriva più luce su una cella solare?", "options": ["La tensione, in proporzione alla luce", "La corrente", "La resistenza interna della cella", "La frequenza della corrente"], "correct": 1, "expl": "Più luce crea più coppie di cariche: cresce la corrente, mentre la tensione cambia poco."},
+           {"q": "Perché un pannello ha tante celle collegate in serie?", "options": ["Ogni cella regge solo pochi milliampere", "In serie la corrente totale aumenta", "Ogni cella dà solo circa mezzo volt", "In serie una cella in ombra non blocca le altre"], "correct": 2, "expl": "In serie le tensioni si sommano: 36 celle danno circa 18 V nelle condizioni di lavoro."}])
 
 card(id="pila-alcalina", name="Pila alcalina", aka="stilo AA, ministilo AAA", area="batterie", sub="pile",
      principles=["pila-elettrochimica"], related=["batteria-litio", "regolatore-lineare", "led"],
@@ -174,7 +160,5 @@ card(id="pila-alcalina", name="Pila alcalina", aka="stilo AA, ministilo AAA", ar
      uses=["Telecomandi e orologi", "Giocattoli e torce", "Primi esperimenti con LED e motorini"],
      diagram="pila-alcalina",
      source={"title": "Wikipedia – Pila alcalina", "url": "https://it.wikipedia.org/wiki/Pila_alcalina"},
-     quiz=[{"q": "Da quale polo escono gli elettroni di una pila verso il circuito?", "options": ["Dal negativo (zinco)", "Dal positivo", "Da entrambi", "Non escono elettroni"], "correct": 0,
-            "expl": "Lo zinco si ossida e cede elettroni, che escono dal polo − e rientrano dal +."},
-           {"q": "Che tensione dà una pila alcalina nuova?", "options": ["Circa 1,5 V", "3,7 V", "9 V", "0,5 V"], "correct": 0,
-            "expl": "La coppia zinco-biossido di manganese dà circa 1,5 V."}])
+     quiz=[{"q": "Da quale polo escono gli elettroni di una pila verso il circuito?", "options": ["Dal polo positivo, il biossido di manganese", "Da entrambi i poli, a turno", "Dall'elettrolita al centro della pila", "Dal polo negativo, lo zinco"], "correct": 3, "expl": "Lo zinco si ossida e cede elettroni, che escono dal polo − e rientrano dal +."},
+           {"q": "Che tensione dà una pila alcalina nuova?", "options": ["Circa 1,2 V", "Circa 3,7 V", "Circa 9 V", "Circa 1,5 V"], "correct": 3, "expl": "La coppia zinco-biossido di manganese dà circa 1,5 V."}])

@@ -22,6 +22,7 @@ PACKS = [  # ordine dei pacchetti: id, nome mostrato
     ("fondamenti", "Fondamenti e strumenti"),
     ("cervello", "Pensare e comunicare"),
     ("semiconduttori2", "Semiconduttori e circuiti integrati"),
+    ("interfacce", "Display e audio"),
 ]
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
 
@@ -95,6 +96,16 @@ if __name__ == "__main__":
     import indice
     load_content()
     errors, unused = check(indice)
+    # qualità dei quiz: la risposta giusta non deve riconoscersi dalla forma
+    BANNED = ["non serve", "per estetica", "nessuna", "non cambia nulla", "funziona benissimo", "a niente", "si rompe", "sceglie a caso", "non si può", "niente"]
+    for c in lib.CARDS:
+        for i, q in enumerate(c["quiz"]):
+            o = q["options"]; ok = o[q["correct"]]; others = [x for k, x in enumerate(o) if k != q["correct"]]
+            if len(ok) > 1.5 * sum(map(len, others)) / len(others) and len(ok) > 12:
+                errors.append(f'quiz {c["id"]}#{i}: la risposta giusta è molto più lunga delle altre')
+            for x in others:
+                if x.strip().lower().rstrip(".") in BANNED:
+                    errors.append(f'quiz {c["id"]}#{i}: alternativa poco credibile "{x}"')
     import percorsi
     ids = {c["id"] for c in lib.CARDS}
     for pth in percorsi.paths:

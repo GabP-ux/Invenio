@@ -35,7 +35,8 @@ paths = [
          ["adc", "Come una tensione diventa un numero."],
          ["i2c", "Collegare più sensori con due fili."],
          ["microcontrollore", "Il cervello che legge tutto."],
-         ["esp32", "Mandare i dati in rete via Wi-Fi."]]},
+         ["esp32", "Mandare i dati in rete via Wi-Fi."],
+         ["epaper", "Mostrarli su uno schermo che consuma quasi niente."]]},
     {"id": "robot", "name": "Far muovere un robot", "icon": "robot", "color": "#B9A3FF",
      "goal": "Motori, driver, sensori di distanza e batteria: tutto quello che serve a un piccolo robot.",
      "steps": [
@@ -104,4 +105,17 @@ paths = [
          ["spi", "Il bus veloce per schede SD e display."],
          ["esp32", "Il dato parte via radio."],
          ["gps", "E dalla radio si ricava anche la posizione."]]},
+    {"id": "schermi-suoni", "name": "Schermi e suoni", "icon": "screen", "color": "#FF9FD0",
+     "goal": "Far vedere e sentire qualcosa: dalle cifre a LED ai display, dal DAC all'altoparlante.",
+     "steps": [
+         ["led", "Il pixel più semplice: un LED."],
+         ["sette-segmenti", "Sette LED per scrivere i numeri, accesi a turno."],
+         ["lcd", "Lettere con i cristalli liquidi e una luce dietro."],
+         ["oled", "Pixel che fanno luce da soli."],
+         ["epaper", "Un'immagine che resta senza corrente."],
+         ["led-indirizzabili", "Colori su ogni LED con un solo filo."],
+         ["microfono-mems", "Il suono che entra: da onda a segnale."],
+         ["dac", "Il numero che torna tensione."],
+         ["classe-d", "Amplificare sprecando poco."],
+         ["altoparlante", "Il suono che esce."]]},
 ]

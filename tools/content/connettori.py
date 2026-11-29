@@ -17,10 +17,8 @@ card(id="morsetto-leva", name="Morsetto a leva", aka="es. WAGO 221", area="conne
      images=[img("WAGO 221.jpg", "Morsetti a leva: la barretta di rame si vede attraverso la plastica trasparente"),
              img("WAGO 221 mechanism.png", "Un morsetto tagliato a metà: la molla d'acciaio preme il filo contro la barretta")],
      source={"title": "Wikipedia – Terminal block", "url": "https://en.wikipedia.org/wiki/Terminal_block"},
-     quiz=[{"q": "In un morsetto a leva da 3 ingressi, come sono collegati i fili?", "options": ["Tutti tra loro, tramite la barretta di rame", "Solo il primo con il secondo", "Non sono collegati: il morsetto li isola", "Dipende da come metti le leve"], "correct": 0,
-            "expl": "La barretta di rame passa sotto tutti gli ingressi: ogni filo stretto dalla molla è collegato a tutti gli altri."},
-           {"q": "Che cosa tiene fermo il filo dentro il morsetto?", "options": ["Una molla che lo preme contro il rame", "Una goccia di colla", "Una vite", "Un magnete"], "correct": 0,
-            "expl": "La leva apre e chiude una molla d'acciaio: è la pressione della molla a garantire un buon contatto."}])
+     quiz=[{"q": "In un morsetto a leva da 3 ingressi, come sono collegati i fili?", "options": ["A coppie, ognuno con quello accanto", "Tutti tra loro, tramite la barretta di rame", "Solo il primo con gli altri due", "Nessuno: ogni ingresso è isolato"], "correct": 1, "expl": "La barretta di rame passa sotto tutti gli ingressi: ogni filo stretto dalla molla è collegato a tutti gli altri."},
+           {"q": "Che cosa tiene fermo il filo dentro il morsetto?", "options": ["Una molla che lo preme contro il rame", "Una vite che lo stringe contro il rame", "La leva stessa, che fa da morsa", "Un dente di plastica che lo aggancia"], "correct": 0, "expl": "La leva apre e chiude una molla d'acciaio: è la pressione della molla a garantire un buon contatto."}])
 
 card(id="morsettiera-vite", name="Morsettiera a vite", aka="mammut, terminal block", area="connettori", sub="morsettiere",
      principles=["contatto-pressione"], related=["morsetto-leva", "crimpaggio", "header-dupont"],
@@ -38,8 +36,7 @@ card(id="morsettiera-vite", name="Morsettiera a vite", aka="mammut, terminal blo
      images=[img("Screw-type terminal block, 10mm spacing 03.jpg", "Morsettiera a vite da 10 mm di passo"),
              img("Lüsterklemme seitlich.jpg", "Una striscia di morsetti a vite (\"mammut\") vista di lato")],
      source={"title": "Wikipedia – Terminal block", "url": "https://en.wikipedia.org/wiki/Terminal_block"},
-     quiz=[{"q": "Perché stringere bene la vite migliora il collegamento?", "options": ["Più pressione crea più punti di contatto e meno resistenza", "Perché la vite conduce meglio del filo", "Perché così il filo si scalda", "Non cambia niente"], "correct": 0,
-            "expl": "Due metalli si toccano solo in piccoli punti: premendoli forte i punti aumentano e la resistenza del contatto scende."}])
+     quiz=[{"q": "Perché stringere bene la vite migliora il collegamento?", "options": ["La vite fa da secondo conduttore", "Più pressione crea più punti di contatto", "Il filo fermo si scalda di meno", "La pressione allunga il filo e ne abbassa la resistenza"], "correct": 1, "expl": "Due metalli si toccano solo in piccoli punti: premendoli forte i punti aumentano e la resistenza del contatto scende."}])
 
 card(id="crimpaggio", name="Contatto a crimpare", aka="crimp, capocorda", area="connettori", sub="terminali",
      principles=["contatto-pressione"], related=["header-dupont", "morsettiera-vite", "morsetto-leva"],
@@ -58,10 +55,8 @@ card(id="crimpaggio", name="Contatto a crimpare", aka="crimp, capocorda", area="
      images=[img("Brass crimp-terminal female spade electrical connector.jpg", "Terminale femmina a linguetta in ottone, con le alette da chiudere sul filo"),
              img("JST CZH hand crimper tool.jpg", "Crimpatrice per contatti piccoli: le matrici sagomate piegano le alette")],
      source={"title": "Wikipedia – Crimp (electrical)", "url": "https://en.wikipedia.org/wiki/Crimp_(electrical)"},
-     quiz=[{"q": "Perché un buon crimpaggio non si ossida?", "options": ["La compressione elimina gli spazi in cui entrerebbero aria e umidità", "Perché il terminale è verniciato", "Perché viene saldato", "Perché passa poca corrente"], "correct": 0,
-            "expl": "Rame e terminale vengono schiacciati insieme fino a non lasciare spazi: senza aria il metallo non si ossida."},
-           {"q": "A cosa serve la seconda coppia di alette del terminale?", "options": ["A stringere la guaina e sostenere il filo", "A far passare più corrente", "A collegare un secondo filo", "A niente: è decorativa"], "correct": 0,
-            "expl": "Le alette posteriori afferrano l'isolante: così le piegature non si scaricano sul punto in cui il rame è crimpato."}])
+     quiz=[{"q": "Perché un buon crimpaggio non si ossida?", "options": ["Il terminale è ricoperto di uno strato di stagno", "Il calore della pinza salda rame e ottone", "La compressione elimina gli spazi per aria e umidità", "La lega del terminale non si ossida mai"], "correct": 2, "expl": "Rame e terminale vengono schiacciati insieme fino a non lasciare spazi: senza aria il metallo non si ossida."},
+           {"q": "A cosa serve la seconda coppia di alette del terminale?", "options": ["Stringono l'isolante e sostengono il filo", "Raddoppiano il contatto elettrico con il rame", "Servono a collegare un secondo filo", "Fermano il terminale dentro il guscio"], "correct": 0, "expl": "Le alette posteriori afferrano l'isolante: così le piegature non si scaricano sul punto in cui il rame è crimpato."}])
 
 card(id="header-dupont", name="Pin header e cavetti Dupont", aka="jumper, strip", area="connettori", sub="rettangolari",
      principles=["contatto-pressione"], related=["breadboard", "crimpaggio", "usb-c"],
@@ -79,10 +74,8 @@ card(id="header-dupont", name="Pin header e cavetti Dupont", aka="jumper, strip"
      images=[img("Female-Female Jumper Wire.jpg", "Cavetti femmina-femmina con connettore a un piedino"),
              img("A few Jumper Wires.jpg", "Cavetti con punte rigide da infilare nella breadboard")],
      source={"title": "Wikipedia – Jump wire", "url": "https://en.wikipedia.org/wiki/Jump_wire"},
-     quiz=[{"q": "Qual è la distanza standard tra due piedini di un header?", "options": ["2,54 mm", "1 cm", "5 mm", "0,5 mm"], "correct": 0,
-            "expl": "È un decimo di pollice (0,1\"), lo stesso passo dei fori della breadboard."},
-           {"q": "Che cosa fa il contatto elettrico in un connettore femmina?", "options": ["Una lamella a molla che stringe il piedino", "Un magnete", "Una goccia di stagno", "Il piedino tocca solo il fondo"], "correct": 0,
-            "expl": "La forcella interna è più stretta del piedino: aprendosi preme sui lati e garantisce il contatto."}])
+     quiz=[{"q": "Qual è la distanza standard tra due piedini di un header?", "options": ["2,0 mm", "1,27 mm", "5,08 mm", "2,54 mm"], "correct": 3, "expl": "È un decimo di pollice (0,1\"), lo stesso passo dei fori della breadboard."},
+           {"q": "Che cosa fa il contatto elettrico in un connettore femmina?", "options": ["Una molla sul fondo che spinge contro la punta", "Un piccolo magnete che trattiene il piedino", "Una boccola rigida della misura esatta del piedino", "Una lamella a molla che stringe il piedino ai lati"], "correct": 3, "expl": "La forcella interna è più stretta del piedino: aprendosi preme sui lati e garantisce il contatto."}])
 
 card(id="usb-c", name="USB-C", aka="USB Type-C", area="connettori", sub="usb",
      principles=["partitore"], related=["jack-dc", "header-dupont", "coassiale"],
@@ -102,10 +95,8 @@ card(id="usb-c", name="USB-C", aka="USB Type-C", area="connettori", sub="usb",
      images=[img("Two USB-C connectors being held.jpg", "Due spine USB-C: sono simmetriche, entrano in entrambi i versi"),
              img("USB Female Type C Connector (46356532451).jpg", "Presa USB-C da saldare su una scheda")],
      source={"title": "Wikipedia – USB-C", "url": "https://en.wikipedia.org/wiki/USB-C"},
-     quiz=[{"q": "A cosa servono i contatti CC1 e CC2?", "options": ["A capire il verso della spina e quanta corrente è disponibile", "A portare la musica", "A misurare la temperatura", "A tenere ferma la spina"], "correct": 0,
-            "expl": "Il cavo collega uno solo dei due: il caricatore vede quale e capisce come è inserita la spina e che c'è un dispositivo."},
-           {"q": "Perché un caricatore USB-C non dà tensione a un circuito senza resistenze sui CC?", "options": ["Non vede nessun dispositivo collegato", "Perché il circuito è troppo piccolo", "Perché manca il software", "Perché la spina è al contrario"], "correct": 0,
-            "expl": "Il caricatore accende i 5 V solo quando vede le resistenze verso massa su un contatto CC."}])
+     quiz=[{"q": "A cosa servono i contatti CC1 e CC2?", "options": ["A trasferire i dati veloci dell'USB 3", "A capire il verso della spina e la corrente disponibile", "A portare l'alimentazione ai dispositivi potenti", "A collegare la calza del cavo a massa"], "correct": 1, "expl": "Il cavo collega uno solo dei due: il caricatore vede quale e capisce come è inserita la spina e che c'è un dispositivo."},
+           {"q": "Perché un caricatore USB-C non dà tensione a un circuito senza resistenze sui CC?", "options": ["Il circuito non ha chiesto i 9 V con Power Delivery", "Senza resistenze i 5 V andrebbero in cortocircuito", "Il caricatore non vede nessun dispositivo collegato", "Il cavo non ha i fili dell'alimentazione"], "correct": 2, "expl": "Il caricatore accende i 5 V solo quando vede le resistenze verso massa su un contatto CC."}])
 
 card(id="jack-dc", name="Jack di alimentazione", aka="barrel jack, 5,5 × 2,1 mm", area="connettori", sub="alimentazione",
      principles=["contatto-pressione"], related=["usb-c", "diodo", "fusibile"],
@@ -123,8 +114,7 @@ card(id="jack-dc", name="Jack di alimentazione", aka="barrel jack, 5,5 × 2,1 mm
      images=[img("Hohlstecker und Hohlbuchse 5,5x2,5.jpg", "Spina e presa 5,5 × 2,5 mm: si vede il piedino centrale della presa"),
              img("DC Barrel Power Jack Connector (SMD) (12311353693).jpg", "Presa da saldare su circuito stampato")],
      source={"title": "Wikipedia – Coaxial power connector", "url": "https://en.wikipedia.org/wiki/Coaxial_power_connector"},
-     quiz=[{"q": "In uno spinotto di alimentazione, dov'è il positivo?", "options": ["Di solito al centro, ma va controllato sul simbolo", "Sempre all'esterno", "Sempre al centro", "Su entrambi"], "correct": 0,
-            "expl": "Il centro positivo è il caso più comune, ma esistono alimentatori (per esempio per pedali) con il centro negativo."}])
+     quiz=[{"q": "In uno spinotto di alimentazione, dov'è il positivo?", "options": ["Sempre al centro: è uno standard", "Sempre all'esterno, per sicurezza", "Di solito al centro, ma si controlla il simbolo", "Dipende solo dal diametro della spina"], "correct": 2, "expl": "Il centro positivo è il caso più comune, ma esistono alimentatori (per esempio per pedali) con il centro negativo."}])
 
 card(id="coassiale", name="Cavo coassiale", aka="coax, RG-58, RG-6", area="cavi", sub="coassiali",
      principles=["schermatura"], related=["gps", "usb-c", "induttore"],
@@ -144,10 +134,8 @@ card(id="coassiale", name="Cavo coassiale", aka="coax, RG-58, RG-6", area="cavi"
      images=[img("RG-6 coaxial cable.png", "Cavo RG-6 spellato a strati: filo, isolante, calza, guaina"),
              img("Coaxial cable braided wire.jpg", "La calza di rame intrecciato che fa da schermo")],
      source={"title": "Wikipedia – Cavo coassiale", "url": "https://it.wikipedia.org/wiki/Cavo_coassiale"},
-     quiz=[{"q": "Dove torna la corrente del segnale in un cavo coassiale?", "options": ["Sulla calza intrecciata", "Nella terra", "Non torna", "Nell'isolante"], "correct": 0,
-            "expl": "Il segnale va sul filo centrale e torna sulla calza: correnti uguali e opposte che tengono il campo dentro il cavo."},
-           {"q": "Perché il coassiale disturba e viene disturbato poco?", "options": ["La calza a massa fa da schermo e il campo resta all'interno", "Perché è più spesso", "Perché la guaina è di plastica", "Perché porta poca corrente"], "correct": 0,
-            "expl": "La calza conduttiva circonda il filo: tiene dentro il campo del segnale e ferma i disturbi esterni."}])
+     quiz=[{"q": "Dove torna la corrente del segnale in un cavo coassiale?", "options": ["Nella terra dell'impianto", "Nell'isolante tra filo e calza", "Sulla calza intrecciata", "Sullo stesso filo centrale"], "correct": 2, "expl": "Il segnale va sul filo centrale e torna sulla calza: correnti uguali e opposte che tengono il campo dentro il cavo."},
+           {"q": "Perché il coassiale disturba e viene disturbato poco?", "options": ["L'isolante spesso blocca le onde che arrivano da fuori", "La guaina di plastica riflette i disturbi", "La calza a massa fa da schermo e tiene il campo dentro", "Il filo centrale è più spesso dei fili normali"], "correct": 2, "expl": "La calza conduttiva circonda il filo: tiene dentro il campo del segnale e ferma i disturbi esterni."}])
 
 card(id="breadboard", name="Breadboard", aka="basetta sperimentale", area="prototipazione", sub="breadboard",
      principles=["connessione-comune", "contatto-pressione"], related=["header-dupont", "resistore", "led"],
@@ -166,10 +154,8 @@ card(id="breadboard", name="Breadboard", aka="basetta sperimentale", area="proto
      images=[img("400 points breadboard.jpg", "Breadboard da 400 punti con le linee di alimentazione rosse e blu"),
              img("Breadboard.png", "Vista da sopra e da sotto: le strisce di metallo mostrano quali fori sono collegati", fit="contain", bg="#fff")],
      source={"title": "Wikipedia – Breadboard", "url": "https://en.wikipedia.org/wiki/Breadboard"},
-     quiz=[{"q": "Due piedini nella stessa fila corta di 5 fori sono…", "options": ["Collegati tra loro", "Isolati", "Collegati al +", "Collegati solo se premuti"], "correct": 0,
-            "expl": "Sotto ogni fila di 5 fori c'è un'unica striscia di metallo: è un solo punto del circuito."},
-           {"q": "Perché i chip si mettono a cavallo del canale centrale?", "options": ["Così i piedini dei due lati non si toccano", "Per farli raffreddare", "Perché lì c'è l'alimentazione", "Per estetica"], "correct": 0,
-            "expl": "Il canale separa le file: ogni piedino del chip finisce in una fila diversa, senza cortocircuiti."}])
+     quiz=[{"q": "Due piedini nella stessa fila corta di 5 fori sono…", "options": ["Collegati tra loro", "Isolati tra loro", "Collegati alla linea +", "Collegati solo con un ponticello"], "correct": 0, "expl": "Sotto ogni fila di 5 fori c'è un'unica striscia di metallo: è un solo punto del circuito."},
+           {"q": "Perché i chip si mettono a cavallo del canale centrale?", "options": ["Lì le strisce reggono più corrente", "Così i piedini dei due lati non si toccano", "Il canale porta l'alimentazione ai chip", "Così il chip si raffredda meglio"], "correct": 1, "expl": "Il canale separa le file: ogni piedino del chip finisce in una fila diversa, senza cortocircuiti."}])
 
 card(id="termorestringente", name="Guaina termorestringente", aka="heat shrink", area="cavi", sub="guaine",
      principles=["memoria-di-forma"], related=["crimpaggio", "memoria-forma", "fusibile"],
@@ -188,7 +174,5 @@ card(id="termorestringente", name="Guaina termorestringente", aka="heat shrink",
      images=[img("Heat-shrink tubing.jpg", "Guaine termorestringenti di diversi colori"),
              img("Heat shrink covering.JPG", "Una guaina più grande ristretta sopra un fascio di fili")],
      source={"title": "Wikipedia – Heat-shrink tubing", "url": "https://en.wikipedia.org/wiki/Heat-shrink_tubing"},
-     quiz=[{"q": "Perché la guaina si stringe quando la scaldi?", "options": ["Torna alla forma stretta in cui era stata prodotta", "Perché la plastica si scioglie", "Perché il filo si allarga", "Perché perde acqua"], "correct": 0,
-            "expl": "Il tubo è stato allargato e raffreddato: scaldandolo, la rete delle molecole torna alla forma iniziale."},
-           {"q": "Quando va infilata la guaina?", "options": ["Prima di fare la giunta", "Dopo la saldatura", "Non importa", "Solo con la colla"], "correct": 0,
-            "expl": "Una volta fatta la giunta, i connettori o i fili non passano più nel tubo."}])
+     quiz=[{"q": "Perché la guaina si stringe quando la scaldi?", "options": ["La plastica si scioglie e si incolla al filo", "Il calore fa evaporare l'aria contenuta", "Si dilata in lunghezza e così si stringe", "Torna alla forma stretta in cui era stata prodotta"], "correct": 3, "expl": "Il tubo è stato allargato e raffreddato: scaldandolo, la rete delle molecole torna alla forma iniziale."},
+           {"q": "Quando va infilata la guaina?", "options": ["Dopo la giunta, scaldandola già larga", "Dopo la giunta, tagliandola per infilarla", "Indifferente: si allarga quanto serve", "Prima di fare la giunta"], "correct": 3, "expl": "Una volta fatta la giunta, i connettori o i fili non passano più nel tubo."}])

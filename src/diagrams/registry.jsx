@@ -11,6 +11,7 @@ import * as Al from './alimentazione'
 import * as Fo from './fondamenti'
 import * as Ce from './cervello'
 import * as S2 from './semiconduttori2'
+import * as In from './interfacce'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -102,6 +103,13 @@ export const VIS = {
   'amplificatore-operazionale': vis(S2.AmplificatoreOperazionale, true),
   'timer-555': vis(S2.Timer555, true),
   'porte-logiche': vis(S2.PorteLogiche, true),
+  lcd: vis(In.Lcd, true),
+  oled: vis(In.Oled, true),
+  epaper: vis(In.Epaper, true),
+  'sette-segmenti': vis(In.SetteSegmenti, true),
+  'microfono-mems': vis(In.MicrofonoMems, true),
+  'classe-d': vis(In.ClasseD, true),
+  dac: vis(In.Dac, true),
 }
 
 export function Visual ({ k, mode }) {

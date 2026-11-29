@@ -111,6 +111,13 @@ subs = {
     "amplificatori": ("circuiti-integrati", "Amplificatori operazionali"),
     "timer": ("circuiti-integrati", "Timer e oscillatori"),
     "logica": ("circuiti-integrati", "Porte logiche"),
+    "lcd": ("display", "Display LCD a caratteri"),
+    "oled": ("display", "Display OLED"),
+    "epaper": ("display", "Display a carta elettronica"),
+    "sette-segmenti": ("display", "Display a 7 segmenti"),
+    "microfoni": ("audio", "Microfoni"),
+    "amplificatori-audio": ("circuiti-integrati", "Amplificatori audio"),
+    "dac": ("mcu", "Convertitori digitale-analogico"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -162,4 +169,7 @@ principles = [
     {"id": "effetto-zener", "name": "Rottura controllata (effetto Zener)", "text": "Un diodo polarizzato al contrario non conduce, finché la tensione non supera una soglia precisa: da lì conduce e tiene la tensione quasi ferma a quel valore.", "source": {"title": "Wikipedia – Diodo Zener", "url": "https://it.wikipedia.org/wiki/Diodo_Zener"}},
     {"id": "confronto-soglie", "name": "Comparatore", "text": "Un circuito confronta due tensioni e dice quale è più alta: la sua uscita scatta tutta in alto o tutta in basso. È il mattone di timer, allarmi e termostati.", "source": {"title": "Wikipedia – Comparatore", "url": "https://it.wikipedia.org/wiki/Comparatore"}},
     {"id": "logica-booleana", "name": "Logica booleana", "text": "Con due soli valori, vero (1) e falso (0), e poche operazioni (E, O, NON) si costruisce qualsiasi decisione: dai semafori ai processori.", "source": {"title": "Wikipedia – Porta logica", "url": "https://it.wikipedia.org/wiki/Porta_logica"}},
+    {"id": "cristalli-liquidi", "name": "Cristalli liquidi", "text": "Molecole allungate che si dispongono a elica e ruotano la polarizzazione della luce; una tensione le allinea e la rotazione sparisce. Tra due filtri polarizzatori, questo accende o spegne un pixel.", "source": {"title": "Wikipedia – Display a cristalli liquidi", "url": "https://it.wikipedia.org/wiki/Display_a_cristalli_liquidi"}},
+    {"id": "elettroforesi", "name": "Elettroforesi", "text": "Particelle cariche sospese in un liquido si spostano verso l'elettrodo di carica opposta. Tolta la tensione, restano dove sono.", "source": {"title": "Wikipedia – Carta elettronica", "url": "https://it.wikipedia.org/wiki/Carta_elettronica"}},
+    {"id": "multiplexing", "name": "Multiplexing", "text": "Più elementi condividono gli stessi fili e vengono accesi a turno, così in fretta che l'occhio li vede tutti accesi insieme.", "source": {"title": "Wikipedia – Display a sette segmenti", "url": "https://it.wikipedia.org/wiki/Display_a_sette_segmenti"}},
 ]
