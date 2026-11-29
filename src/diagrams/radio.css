@@ -1,0 +1,9 @@
+/* potenza: la batteria si svuota (tempo accelerato) e ricomincia */
+@keyframes peDrain{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.pe-drain{transform-box:view-box;animation:peDrain var(--d,4s) linear infinite}
+/* RFID: il campo del lettore pulsa */
+@keyframes rfF{0%,100%{opacity:.25}50%{opacity:.9}}
+.rf-f{animation:rfF 1.2s ease-in-out infinite}
+/* LoRa: cursore che scorre nel tempo */
+@keyframes loScan{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
+.lo-scan{animation:loScan 4s linear infinite}

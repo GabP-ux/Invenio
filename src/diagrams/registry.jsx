@@ -13,6 +13,7 @@ import * as Ce from './cervello'
 import * as S2 from './semiconduttori2'
 import * as In from './interfacce'
 import * as Sa from './sensatt2'
+import * as Ra from './radio'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -121,6 +122,14 @@ export const VIS = {
   'driver-passo-passo': vis(Sa.DriverPassoPasso, true),
   esc: vis(Sa.Esc, true),
   ventola: vis(Sa.Ventola, true),
+  'potenza-energia': vis(Ra.PotenzaEnergia, true),
+  massa: vis(Ra.Massa, true),
+  supercondensatore: vis(Ra.Supercondensatore, true),
+  'sezione-cavi': vis(Ra.SezioneCavi, true),
+  bms: vis(Ra.Bms, true),
+  'alimentatore-switching': vis(Ra.AlimentatoreSwitching, true),
+  lora: vis(Ra.Lora, true),
+  'rfid-nfc': vis(Ra.RfidNfc, true),
 }
 
 export function Visual ({ k, mode }) {

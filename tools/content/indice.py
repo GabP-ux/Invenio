@@ -124,6 +124,12 @@ subs = {
     "ricevitori-ir": ("sensori", "Sensori ottici – ricevitori per telecomandi"),
     "reed": ("interruttori", "Interruttori reed e finecorsa"),
     "ventole": ("termico", "Ventole"),
+    "supercondensatori": ("condensatori", "Supercondensatori"),
+    "fili": ("cavi", "Fili e cavi di collegamento"),
+    "protezione-batterie": ("pmic", "Protezione e gestione delle batterie (BMS)"),
+    "ac-dc": ("convertitori", "Alimentatori AC-DC"),
+    "lora": ("rf", "Moduli RF – LoRa"),
+    "rfid": ("rf", "RFID e NFC"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -182,4 +188,6 @@ principles = [
     {"id": "magnetoresistenza", "name": "Magnetoresistenza", "text": "In alcuni materiali magnetici la resistenza elettrica cambia con la direzione del campo magnetico rispetto alla corrente: si può misurare anche un campo debole come quello terrestre.", "source": {"title": "Wikipedia – Magnetoresistenza", "url": "https://it.wikipedia.org/wiki/Magnetoresistenza"}},
     {"id": "modulazione", "name": "Modulazione su portante", "text": "Il segnale viene trasportato accendendo e spegnendo un'onda veloce a frequenza fissa (la portante). Il ricevitore ascolta solo quella frequenza e ignora le altre luci o rumori.", "source": {"title": "Wikipedia – Modulazione", "url": "https://it.wikipedia.org/wiki/Modulazione"}},
     {"id": "magnetizzazione", "name": "Magnetizzazione", "text": "Un pezzo di ferro o nichel vicino a un magnete diventa a sua volta una calamita, con i suoi poli: per questo viene attratto.", "source": {"title": "Wikipedia – Magnetizzazione", "url": "https://it.wikipedia.org/wiki/Magnetizzazione"}},
+    {"id": "doppio-strato", "name": "Doppio strato elettrico", "text": "Dove un elettrodo tocca un elettrolita, gli ioni si schierano a pochi nanometri dalla superficie: è come un condensatore con le piastre vicinissime, e su una superficie enorme immagazzina tanta carica.", "source": {"title": "Wikipedia – Double layer (surface science)", "url": "https://en.wikipedia.org/wiki/Double_layer_(surface_science)"}},
+    {"id": "spettro-diffuso", "name": "Modulazione chirp", "text": "Ogni simbolo è un \"cinguettio\": un tono che sale di frequenza attraverso tutto il canale. Spalmato così, il segnale si riconosce anche quando è più debole del rumore di fondo.", "source": {"title": "Wikipedia – Chirp spread spectrum", "url": "https://en.wikipedia.org/wiki/Chirp_spread_spectrum"}},
 ]

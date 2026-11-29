@@ -10,8 +10,8 @@ Legenda: ✅ già nell'app · ⬜ da fare
 - ✅ Tensione e corrente
 - ✅ Collegamento in serie e in parallelo
 - ✅ Corrente alternata
-- ⬜ Potenza ed energia (watt e wattora)
-- ⬜ Massa e riferimento
+- ✅ Potenza ed energia (watt e wattora)
+- ✅ Massa e riferimento
 
 ## 2 · Strumenti — misurare, montare, riparare
 - ✅ Multimetro · ✅ Oscilloscopio · ✅ Saldatore · ✅ Alimentatore da banco
@@ -20,7 +20,7 @@ Legenda: ✅ già nell'app · ⬜ da fare
 ## 3 · Componenti passivi
 - ✅ Resistore · ✅ Potenziometro · ✅ Condensatore · ✅ Induttore · ✅ Quarzo · ✅ Fusibile
 - ✅ Trasformatore · ✅ Pulsante e interruttore
-- ⬜ Supercondensatore · ⬜ Ferrite e filtri
+- ✅ Supercondensatore · ⬜ Ferrite e filtri
 
 ## 4 · Semiconduttori
 - ✅ Diodo · ✅ LED · ✅ Transistor BJT · ✅ MOSFET · ✅ Ponte raddrizzatore
@@ -28,11 +28,11 @@ Legenda: ✅ già nell'app · ⬜ da fare
 
 ## 5 · Collegare
 - ✅ Morsetti a leva e a vite · ✅ Crimpaggio · ✅ Header e Dupont · ✅ USB-C · ✅ Jack DC · ✅ Coassiale · ✅ Breadboard · ✅ Guaina termorestringente
-- ⬜ Sezione dei cavi (AWG e mm²)
+- ✅ Sezione dei cavi (AWG e mm²)
 
 ## 6 · Alimentare
 - ✅ Regolatore lineare · ✅ Step-down · ✅ Step-up · ✅ Batteria al litio · ✅ Ricarica TP4056 · ✅ Cella solare · ✅ Pila alcalina
-- ⬜ Protezione batterie (BMS) · ⬜ Alimentatore switching da rete
+- ✅ Protezione batterie (BMS) · ✅ Alimentatore switching da rete
 
 ## 7 · Sentire — sensori
 - ✅ 15 sensori (distanza, movimento, Hall, temperatura, luce, forza, encoder, GPS…) · ✅ 6 sensori ambientali
@@ -46,7 +46,7 @@ Legenda: ✅ già nell'app · ⬜ da fare
 - ✅ Microcontrollore · ✅ Convertitore analogico-digitale (ADC) · ✅ PWM · ⬜ Interrupt e timer · ⬜ Memorie (flash, EEPROM) · ⬜ Computer a scheda singola (Raspberry Pi)
 
 ## 10 · Comunicare
-- ✅ Seriale UART · ✅ I²C · ✅ SPI · ✅ Wi-Fi e Bluetooth (ESP32) · ⬜ LoRa · ⬜ RFID e NFC
+- ✅ Seriale UART · ✅ I²C · ✅ SPI · ✅ Wi-Fi e Bluetooth (ESP32) · ✅ LoRa · ✅ RFID e NFC
 
 ## 11 · Mostrare e suonare — interfacce
 - ✅ LED indirizzabili (WS2812) · ✅ Display LCD · ✅ OLED · ✅ E-paper · ✅ Display a 7 segmenti · ✅ Microfono MEMS · ✅ Amplificatore audio in classe D · ✅ DAC
@@ -57,7 +57,8 @@ Legenda: ✅ già nell'app · ⬜ da fare
 3. ✅ **Semiconduttori 2**: Zener, optoaccoppiatore, amplificatore operazionale, 555, porte logiche.
 4. ✅ **Interfacce**: display, e-paper, 7 segmenti, audio (microfono, classe D, DAC).
 5. ✅ **Sensori 2 e attuatori 2**: giroscopio, magnetometro, corrente, touch, cella di carico, IR, reed, driver passo-passo, ESC, ventola.
-6. **Radio e completamenti** ← prossima: LoRa, RFID/NFC, BMS, alimentatore da rete, potenza ed energia, massa.
+6. ✅ **Radio e completamenti**: LoRa, RFID/NFC, BMS, alimentatore da rete, potenza ed energia, massa, supercondensatore, sezione dei cavi.
+7. **Ultimi tasselli** ← prossima: analizzatore logico, millefori e circuito stampato, ferrite e filtri, interrupt e timer, memorie, Raspberry Pi.
 
 Ogni scheda nuova: testo dalla voce di Wikipedia citata, foto da Wikimedia Commons controllate a occhio, 1–2 domande di quiz, uno schema di funzionamento secondo la skill `invenio-schemi`.
 
