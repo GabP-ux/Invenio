@@ -1,0 +1,7 @@
+/* memorie: gli elettroni salgono attraverso l'isolante fino al gate flottante */
+@keyframes meIn{0%{transform:translateY(26px);opacity:0}30%{opacity:1}100%{transform:translateY(0);opacity:1}}
+.me-in{animation:meIn 1.2s ease-out both}
+/* Raspberry Pi: barre di accensione (accelerate 5 volte), una volta sola */
+@keyframes rpFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rp-mcu,.rp-pi{transform-box:fill-box;transform-origin:left center;animation:rpFill linear both}
+.rp-mcu{animation-duration:.2s}.rp-pi{animation-duration:5s}

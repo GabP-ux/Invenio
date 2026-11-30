@@ -14,6 +14,7 @@ import * as S2 from './semiconduttori2'
 import * as In from './interfacce'
 import * as Sa from './sensatt2'
 import * as Ra from './radio'
+import * as Ta from './tasselli'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -130,6 +131,12 @@ export const VIS = {
   'alimentatore-switching': vis(Ra.AlimentatoreSwitching, true),
   lora: vis(Ra.Lora, true),
   'rfid-nfc': vis(Ra.RfidNfc, true),
+  'analizzatore-logico': vis(Ta.AnalizzatoreLogico, true),
+  'millefori-pcb': vis(Ta.MilleforiPcb, true),
+  ferrite: vis(Ta.Ferrite, true),
+  'interrupt-timer': vis(Ta.InterruptTimer, true),
+  memorie: vis(Ta.Memorie, true),
+  'raspberry-pi': vis(Ta.RaspberryPi, true),
 }
 
 export function Visual ({ k, mode }) {

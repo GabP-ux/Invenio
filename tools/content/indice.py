@@ -130,6 +130,10 @@ subs = {
     "ac-dc": ("convertitori", "Alimentatori AC-DC"),
     "lora": ("rf", "Moduli RF – LoRa"),
     "rfid": ("rf", "RFID e NFC"),
+    "basette": ("prototipazione", "Basette millefori e circuiti stampati"),
+    "ferriti": ("induttori", "Perline e anelli di ferrite"),
+    "memorie": ("mcu", "Memorie: flash, EEPROM e RAM"),
+    "sbc": ("mcu", "Computer a scheda singola"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -190,4 +194,6 @@ principles = [
     {"id": "magnetizzazione", "name": "Magnetizzazione", "text": "Un pezzo di ferro o nichel vicino a un magnete diventa a sua volta una calamita, con i suoi poli: per questo viene attratto.", "source": {"title": "Wikipedia – Magnetizzazione", "url": "https://it.wikipedia.org/wiki/Magnetizzazione"}},
     {"id": "doppio-strato", "name": "Doppio strato elettrico", "text": "Dove un elettrodo tocca un elettrolita, gli ioni si schierano a pochi nanometri dalla superficie: è come un condensatore con le piastre vicinissime, e su una superficie enorme immagazzina tanta carica.", "source": {"title": "Wikipedia – Double layer (surface science)", "url": "https://en.wikipedia.org/wiki/Double_layer_(surface_science)"}},
     {"id": "spettro-diffuso", "name": "Modulazione chirp", "text": "Ogni simbolo è un \"cinguettio\": un tono che sale di frequenza attraverso tutto il canale. Spalmato così, il segnale si riconosce anche quando è più debole del rumore di fondo.", "source": {"title": "Wikipedia – Chirp spread spectrum", "url": "https://en.wikipedia.org/wiki/Chirp_spread_spectrum"}},
+    {"id": "interruzione", "name": "Interruzione", "text": "Un evento (un pin che cambia, un timer che scade) ferma per un attimo il programma principale, fa eseguire una breve funzione dedicata e poi lo fa ripartire da dove era.", "source": {"title": "Wikipedia – Interrupt", "url": "https://it.wikipedia.org/wiki/Interrupt"}},
+    {"id": "gate-flottante", "name": "Gate flottante", "text": "Un transistor con un elettrodo in più, chiuso dentro un isolante: gli elettroni spinti lì dentro con una tensione alta restano intrappolati per anni anche senza corrente, e cambiano il modo in cui il transistor conduce.", "source": {"title": "Wikipedia – Floating-gate MOSFET", "url": "https://en.wikipedia.org/wiki/Floating-gate_MOSFET"}},
 ]

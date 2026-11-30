@@ -6,6 +6,8 @@ Ogni livello usa quello prima: i sensori hanno senso solo dopo resistenze e part
 
 Legenda: ✅ già nell'app · ⬜ da fare
 
+Stato: tutti gli argomenti del piano sono nell'app (116 schede). Le prossime aggiunte allargheranno il piano.
+
 ## 1 · Fondamenti — che cosa scorre nei fili
 - ✅ Tensione e corrente
 - ✅ Collegamento in serie e in parallelo
@@ -15,12 +17,12 @@ Legenda: ✅ già nell'app · ⬜ da fare
 
 ## 2 · Strumenti — misurare, montare, riparare
 - ✅ Multimetro · ✅ Oscilloscopio · ✅ Saldatore · ✅ Alimentatore da banco
-- ⬜ Analizzatore logico · ⬜ Basetta millefori e circuito stampato
+- ✅ Analizzatore logico · ✅ Basetta millefori e circuito stampato
 
 ## 3 · Componenti passivi
 - ✅ Resistore · ✅ Potenziometro · ✅ Condensatore · ✅ Induttore · ✅ Quarzo · ✅ Fusibile
 - ✅ Trasformatore · ✅ Pulsante e interruttore
-- ✅ Supercondensatore · ⬜ Ferrite e filtri
+- ✅ Supercondensatore · ✅ Ferrite e filtri
 
 ## 4 · Semiconduttori
 - ✅ Diodo · ✅ LED · ✅ Transistor BJT · ✅ MOSFET · ✅ Ponte raddrizzatore
@@ -43,7 +45,7 @@ Legenda: ✅ già nell'app · ⬜ da fare
 - ✅ Driver per passo-passo (A4988) · ✅ ESC per motori brushless · ✅ Ventola (le pompe come variante)
 
 ## 9 · Pensare — elaborazione
-- ✅ Microcontrollore · ✅ Convertitore analogico-digitale (ADC) · ✅ PWM · ⬜ Interrupt e timer · ⬜ Memorie (flash, EEPROM) · ⬜ Computer a scheda singola (Raspberry Pi)
+- ✅ Microcontrollore · ✅ Convertitore analogico-digitale (ADC) · ✅ PWM · ✅ Interrupt e timer · ✅ Memorie (flash, EEPROM) · ✅ Computer a scheda singola (Raspberry Pi)
 
 ## 10 · Comunicare
 - ✅ Seriale UART · ✅ I²C · ✅ SPI · ✅ Wi-Fi e Bluetooth (ESP32) · ✅ LoRa · ✅ RFID e NFC
@@ -58,7 +60,7 @@ Legenda: ✅ già nell'app · ⬜ da fare
 4. ✅ **Interfacce**: display, e-paper, 7 segmenti, audio (microfono, classe D, DAC).
 5. ✅ **Sensori 2 e attuatori 2**: giroscopio, magnetometro, corrente, touch, cella di carico, IR, reed, driver passo-passo, ESC, ventola.
 6. ✅ **Radio e completamenti**: LoRa, RFID/NFC, BMS, alimentatore da rete, potenza ed energia, massa, supercondensatore, sezione dei cavi.
-7. **Ultimi tasselli** ← prossima: analizzatore logico, millefori e circuito stampato, ferrite e filtri, interrupt e timer, memorie, Raspberry Pi.
+7. ✅ **Ultimi tasselli**: analizzatore logico, millefori e circuito stampato, ferrite e filtri, interrupt e timer, memorie, Raspberry Pi.
 
 Ogni scheda nuova: testo dalla voce di Wikipedia citata, foto da Wikimedia Commons controllate a occhio, 1–2 domande di quiz, uno schema di funzionamento secondo la skill `invenio-schemi`.
 
