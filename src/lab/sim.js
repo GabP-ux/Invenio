@@ -20,8 +20,8 @@ export const BATT_R = 0.1 // resistenza interna della pila
 export const LED_MAX = 0.04 // oltre 40 mA il LED si brucia
 
 // esponenziale "addomesticato": oltre una soglia cresce in modo lineare, così Newton non esplode
-const ex = (x) => x > 40 ? Math.exp(40) * (1 + x - 40) : Math.exp(x)
-const dex = (x) => x > 40 ? Math.exp(40) : Math.exp(x)
+const ex = (x) => x > 80 ? Math.exp(80) * (1 + x - 80) : Math.exp(x)
+const dex = (x) => x > 80 ? Math.exp(80) : Math.exp(x)
 
 export const pins = (p) => p.type === 'npn' ? [p.b, p.c, p.e] : [p.a, p.b]
 

@@ -5,9 +5,12 @@ import { fmtI, fmtV, fmtR, fmtP } from './explain'
 const W = (id, a, b) => ({ id, type: 'wire', a, b })
 const ok = (why) => ({ ok: true, why }); const no = (why) => ({ ok: false, why })
 
+export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure']]
+const ntc = (t) => Math.round(10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)))
+
 export const CHALLENGES = [
   {
-    id: 'led-r', title: 'Accendi il LED senza bruciarlo', card: 'led', level: 1,
+    id: 'led-r', topic: 'ohm', title: 'Accendi il LED senza bruciarlo', card: 'led', level: 1,
     goal: 'Scegli la resistenza da mettere in serie al LED rosso, con una pila da 9 V. Il LED deve stare tra 5 e 25 mA.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '3,1', '5,1'), { id: 'l', type: 'led', a: '5,1', b: '5,5' }, W('w2', '5,5', '0,5')],
     slot: { id: 's', a: '0,1', b: '3,1', choices: [['Solo un filo', { type: 'wire' }], ['47 Ω', { type: 'resistor', value: 47 }], ['470 Ω', { type: 'resistor', value: 470 }], ['47 kΩ', { type: 'resistor', value: 47000 }]] },
@@ -21,7 +24,7 @@ export const CHALLENGES = [
     learn: 'Un LED non limita da solo la corrente: oltre la sua tensione di soglia basta pochissima tensione in più per farla salire tantissimo. Per questo serve sempre una resistenza in serie.'
   },
   {
-    id: 'led-v', title: 'Regola la tensione', card: 'tensione-corrente', level: 1,
+    id: 'led-v', topic: 'ohm', title: 'Regola la tensione', card: 'tensione-corrente', level: 1,
     goal: 'La resistenza è fissa (330 Ω). Regola la tensione della pila perché nel LED passino tra 10 e 20 mA.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 3 }, { id: 'r', type: 'resistor', a: '0,1', b: '5,1', value: 330 }, { id: 'l', type: 'led', a: '5,1', b: '5,5' }, W('w', '5,5', '0,5')],
     param: { id: 'b', key: 'value', label: 'Tensione della pila', min: 0, max: 12, step: 0.5, fmt: (v) => fmtV(v) },
@@ -34,7 +37,7 @@ export const CHALLENGES = [
     learn: 'Nel LED la tensione resta quasi fissa: ogni volt in più della pila finisce sulla resistenza e aumenta la corrente di 1 V ÷ 330 Ω ≈ 3 mA.'
   },
   {
-    id: 'partitore', title: 'Da 5 V a 3,3 V', card: 'serie-parallelo', level: 2,
+    id: 'partitore', topic: 'serie', title: 'Da 5 V a 3,3 V', card: 'serie-parallelo', level: 2,
     goal: 'Il pin di un microcontrollore regge al massimo 3,3 V, ma il segnale è a 5 V. Scegli la resistenza in basso perché nel punto giallo ci siano tra 3,0 e 3,4 V.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('w1', '0,1', '3,1'), { id: 'r1', type: 'resistor', a: '3,1', b: '3,3', value: 10000 }, W('w2', '3,5', '0,5')],
     probe: '3,3',
@@ -48,7 +51,7 @@ export const CHALLENGES = [
     learn: 'Due resistenze in serie si dividono la tensione in proporzione al loro valore: quella più grande prende la fetta più grande.'
   },
   {
-    id: 'chiudi', title: 'Chiudi il circuito', card: 'tensione-corrente', level: 1,
+    id: 'chiudi', topic: 'base', title: 'Chiudi il circuito', card: 'tensione-corrente', level: 1,
     goal: 'Manca un pezzo tra la pila e la lampadina da 6 V. Quale la fa restare accesa?',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '3,1', '5,1'), { id: 'L', type: 'lamp', a: '5,1', b: '5,5', value: 6 }, W('w2', '5,5', '0,5')],
     slot: { id: 's', a: '0,1', b: '3,1', choices: [['Un filo', { type: 'wire' }], ['Interruttore aperto', { type: 'switch', on: false }], ['Condensatore', { type: 'capacitor', value: 0.001 }], ['Diodo girato', { type: 'diode', flip: true }]] },
@@ -63,7 +66,7 @@ export const CHALLENGES = [
     learn: 'La corrente scorre solo se c\'è un anello completo dal + al −, senza interruzioni né componenti che la blocchino.'
   },
   {
-    id: 'due-led', title: 'Due LED in serie', card: 'led', level: 2,
+    id: 'due-led', topic: 'serie', title: 'Due LED in serie', card: 'led', level: 2,
     goal: 'Con 5 V e due LED rossi in fila, regola la resistenza perché passino tra 10 e 20 mA.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, { id: 'r', type: 'resistor', a: '0,1', b: '5,1', value: 300 }, { id: 'l1', type: 'led', a: '5,1', b: '5,3' }, { id: 'l2', type: 'led', a: '5,3', b: '5,5' }, W('w', '5,5', '0,5')],
     param: { id: 'r', key: 'value', label: 'Resistenza', min: 10, max: 300, step: 5, fmt: (v) => fmtR(v) },
@@ -76,7 +79,7 @@ export const CHALLENGES = [
     learn: 'In serie le tensioni si sommano: due LED da 2 V ne vogliono 4. Con 5 V resta poco margine, e la corrente cambia molto anche con piccole variazioni.'
   },
   {
-    id: 'transistor', title: 'Il transistor come interruttore', card: 'bjt', level: 3,
+    id: 'transistor', topic: 'transistor', title: 'Il transistor come interruttore', card: 'bjt', level: 3,
     goal: 'Il transistor deve accendere del tutto la lampadina da 9 V, senza sprecare troppa corrente nella base (meno di 20 mA). Scegli la resistenza di base.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '0,1', '1,1'), W('w2', '1,1', '4,1'), { id: 'L', type: 'lamp', a: '4,1', b: '4,3', value: 9 }, { id: 'q', type: 'npn', b: '2,4', c: '4,3', e: '4,5' }, W('w3', '1,4', '2,4'), W('w4', '4,5', '0,5')],
     slot: { id: 's', a: '1,1', b: '1,4', choices: [['100 Ω', { type: 'resistor', value: 100 }], ['1 kΩ', { type: 'resistor', value: 1000 }], ['10 kΩ', { type: 'resistor', value: 10000 }], ['1 MΩ', { type: 'resistor', value: 1e6 }]] },
@@ -89,7 +92,7 @@ export const CHALLENGES = [
     learn: 'Una piccola corrente nella base comanda una corrente circa 100 volte più grande nel collettore. Per usarlo come interruttore si dà un po\' più di corrente di base del minimo, così è sicuramente acceso del tutto.'
   },
   {
-    id: 'rc', title: 'Un ritardo di un secondo', card: 'condensatore', level: 2,
+    id: 'rc', topic: 'condensatori', title: 'Un ritardo di un secondo', card: 'condensatore', level: 2,
     goal: 'Il condensatore da 1000 µF deve caricarsi con un tempo tipico (R × C) di circa 1 secondo. Scegli la resistenza e guarda come sale la tensione.',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '3,1', '5,1'), { id: 'c', type: 'capacitor', a: '5,1', b: '5,5', value: 0.001 }, W('w2', '5,5', '0,5')],
     probe: '5,1',
@@ -103,7 +106,7 @@ export const CHALLENGES = [
     learn: 'Più resistenza vuol dire meno corrente di carica, quindi un condensatore che si riempie più lentamente: il tempo tipico è R × C.'
   },
   {
-    id: 'lampadina', title: 'La lampadina giusta', card: 'potenza-energia', level: 1,
+    id: 'lampadina', topic: 'energia', title: 'La lampadina giusta', card: 'potenza-energia', level: 1,
     goal: 'Hai una pila da 12 V. Quale lampadina si accende bene senza bruciarsi?',
     parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 12 }, W('w1', '0,1', '5,1'), W('w2', '5,5', '0,5')],
     slot: { id: 's', a: '5,1', b: '5,5', choices: [['Da 6 V', { type: 'lamp', value: 6 }], ['Da 12 V', { type: 'lamp', value: 12 }], ['Da 24 V', { type: 'lamp', value: 24 }]] },
@@ -114,5 +117,186 @@ export const CHALLENGES = [
       return ok(`Accesa a piena potenza: ${fmtP(pw)}. La tensione della lampadina deve corrispondere a quella della pila.`)
     },
     learn: 'La potenza in una resistenza è V² ÷ R: raddoppiare la tensione quadruplica la potenza.'
+  },
+  {
+    id: 'interruttori-o', topic: 'base', title: 'Due interruttori: E oppure O?', card: 'porte-logiche', level: 2,
+    goal: 'La lampadina deve accendersi se premi l\'uno OPPURE l\'altro interruttore. Come li colleghi?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '0,1', '1,1'), W('w2', '4,1', '5,1'), { id: 'L', type: 'lamp', a: '5,1', b: '5,5', value: 6 }, W('w3', '5,5', '0,5')],
+    slot: { id: 's', area: ['1,1', '4,3'], choices: [
+      ['In serie', { parts: [{ id: 'A', type: 'switch', a: '1,1', b: '2,1', on: true }, W('sw', '2,1', '3,1'), { id: 'B', type: 'switch', a: '3,1', b: '4,1', on: true }] }],
+      ['In parallelo', { parts: [{ id: 'A', type: 'switch', a: '1,1', b: '4,1', on: true }, W('p1', '1,1', '1,3'), { id: 'B', type: 'switch', a: '1,3', b: '4,3', on: true }, W('p2', '4,3', '4,1')] }]] },
+    check: (r, P, run) => {
+      const lit = (a, b) => run(ps => ps.map(p => p.id === 'A' ? { ...p, on: a } : p.id === 'B' ? { ...p, on: b } : p)).part.L.p > 0.3
+      const t = [lit(true, false), lit(false, true), lit(false, false)]
+      if (t[0] && t[1] && !t[2]) return ok('Funziona: con un solo interruttore chiuso la corrente trova comunque una strada. In parallelo ogni interruttore è un percorso alternativo: è la logica O (OR).')
+      return no('In serie la corrente deve passare da tutti e due: si accende solo se li chiudi entrambi. Quella è la logica E (AND).')
+    },
+    learn: 'In serie servono tutti i contatti chiusi (E); in parallelo ne basta uno (O). Le porte logiche fanno la stessa cosa con i transistor.'
+  },
+  {
+    id: 'serie-r', topic: 'ohm', title: 'Combina le resistenze', card: 'serie-parallelo', level: 2,
+    goal: 'Hai solo resistenze da 220 Ω. Con 9 V il LED rosso deve stare tra 10 e 20 mA. Come le colleghi?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '0,1', '1,1'), W('w2', '4,1', '5,1'), { id: 'l', type: 'led', a: '5,1', b: '5,5' }, W('w3', '5,5', '0,5')],
+    slot: { id: 's', area: ['1,1', '4,2'], choices: [
+      ['Una sola', { parts: [{ id: 'r1', type: 'resistor', a: '1,1', b: '4,1', value: 220 }] }],
+      ['Due in serie', { parts: [{ id: 'r1', type: 'resistor', a: '1,1', b: '2,1', value: 220 }, W('m', '2,1', '3,1'), { id: 'r2', type: 'resistor', a: '3,1', b: '4,1', value: 220 }] }],
+      ['Due in parallelo', { parts: [{ id: 'r1', type: 'resistor', a: '1,1', b: '4,1', value: 220 }, W('p1', '1,1', '1,2'), { id: 'r2', type: 'resistor', a: '1,2', b: '4,2', value: 220 }, W('p2', '4,2', '4,1')] }]] },
+    check: (r, P) => {
+      const l = P.find(p => p.id === 'l'); const i = r.part.l.i
+      if (l.burnt) return no('In parallelo la resistenza totale si dimezza (110 Ω): la corrente raddoppia e il LED si brucia.')
+      if (i > 0.02) return no(`${fmtI(i)}: con una sola resistenza da 220 Ω la corrente è troppa, (9 − 2) ÷ 220 ≈ 32 mA.`)
+      if (i < 0.01) return no(`${fmtI(i)}: troppo poca.`)
+      return ok(`${fmtI(i)}. In serie le resistenze si sommano: 220 + 220 = 440 Ω, e (9 − 2) ÷ 440 ≈ 16 mA.`)
+    },
+    learn: 'In serie le resistenze si sommano; in parallelo la resistenza totale è più piccola della più piccola delle due (due uguali: metà).'
+  },
+  {
+    id: 'potenza-r', topic: 'energia', title: 'La resistenza non deve scaldare', card: 'resistore', level: 2,
+    goal: 'Un LED rosso su 12 V, con una resistenza comune da 0,25 W. Scegli il valore: LED tra 10 e 20 mA e resistenza sotto 0,25 W.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 12 }, W('w1', '3,1', '5,1'), { id: 'l', type: 'led', a: '5,1', b: '5,5' }, W('w2', '5,5', '0,5')],
+    slot: { id: 's', a: '0,1', b: '3,1', choices: [['220 Ω', { type: 'resistor', value: 220 }], ['330 Ω', { type: 'resistor', value: 330 }], ['680 Ω', { type: 'resistor', value: 680 }], ['2,2 kΩ', { type: 'resistor', value: 2200 }]] },
+    check: (r, P) => {
+      const l = P.find(p => p.id === 'l'); const i = r.part.l.i; const pr = r.part.s.p
+      if (l.burnt) return no('Con 220 Ω passano circa 45 mA: il LED si brucia.')
+      if (pr > 0.25) return no(`La resistenza dissipa ${fmtP(pr)}: più dei 0,25 W che regge. P = R × I².`)
+      if (i < 0.01) return no(`${fmtI(i)}: il LED è troppo debole.`)
+      return ok(`LED a ${fmtI(i)}, resistenza a ${fmtP(pr)}: entrambi nei limiti. Con 12 V quasi tutta la tensione (10 V) finisce sulla resistenza, ed è lei a scaldare.`)
+    },
+    learn: 'La potenza nella resistenza è V × I: con tensioni alte e LED a bassa tensione, la resistenza scalda più del LED.'
+  },
+  {
+    id: 'diodo-led', topic: 'ohm', title: 'Un diodo in più', card: 'diodo', level: 2,
+    goal: 'In serie al LED rosso c\'è un diodo al silicio, e la pila è da 5 V. Scegli la resistenza per avere tra 10 e 20 mA.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, { id: 'd', type: 'diode', a: '3,1', b: '5,1' }, { id: 'l', type: 'led', a: '5,1', b: '5,5' }, W('w', '5,5', '0,5')],
+    slot: { id: 's', a: '0,1', b: '3,1', choices: [['47 Ω', { type: 'resistor', value: 47 }], ['120 Ω', { type: 'resistor', value: 120 }], ['470 Ω', { type: 'resistor', value: 470 }]] },
+    check: (r, P) => {
+      const l = P.find(p => p.id === 'l'); const i = r.part.l.i
+      if (l.burnt) return no('Con 47 Ω la corrente supera i 40 mA: il LED si brucia.')
+      if (i < 0.01) return no(`${fmtI(i)}: troppo poca. Ricorda che il diodo si prende già circa 0,7 V.`)
+      return ok(`${fmtI(i)}. Il conto: (5 − 0,7 − 2) ÷ 0,019 A ≈ 120 Ω. Il diodo “mangia” ${fmtV(r.part.d.v)}.`)
+    },
+    learn: 'Le cadute di tensione in serie si sommano: pila = diodo + LED + resistenza.'
+  },
+  {
+    id: 'led-parallelo', topic: 'serie', title: 'Due LED di colore diverso', card: 'led', level: 3,
+    goal: 'Un LED rosso e uno blu, collegati in parallelo a 5 V. Devono accendersi entrambi (almeno 5 mA ciascuno).',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('w1', '0,1', '1,1'), { id: 'lr', type: 'led', a: '4,1', b: '4,5', color: 'rosso' }, { id: 'lb', type: 'led', a: '5,1', b: '5,5', color: 'blu' }, W('w2', '4,5', '5,5'), W('w3', '4,5', '0,5')],
+    slot: { id: 's', area: ['1,0', '5,1'], choices: [
+      ['Una resistenza in comune', { parts: [{ id: 'r', type: 'resistor', a: '1,1', b: '4,1', value: 150 }, W('c', '4,1', '5,1')] }],
+      ['Una resistenza per LED', { parts: [{ id: 'r', type: 'resistor', a: '1,1', b: '4,1', value: 150 }, W('c1', '1,1', '1,0'), W('c2', '1,0', '3,0'), { id: 'r2', type: 'resistor', a: '3,0', b: '5,0', value: 150 }, W('c3', '5,0', '5,1')] }]] },
+    check: (r) => {
+      const ir = r.part.lr.i; const ib = r.part.lb.i
+      if (ib < 0.005) return no(`Il rosso prende ${fmtI(ir)} e il blu solo ${fmtI(ib)}. In parallelo hanno la stessa tensione: il rosso si accende già a circa 2 V e la “blocca” lì, il blu ne vorrebbe circa 3.`)
+      return ok(`Rosso ${fmtI(ir)}, blu ${fmtI(ib)}: con una resistenza ciascuno ogni LED prende la sua tensione.`)
+    },
+    learn: 'Mai mettere LED in parallelo con una sola resistenza: quello con la soglia più bassa si prende tutta la corrente.'
+  },
+  {
+    id: 'lampade', topic: 'serie', title: 'Due lampadine: serie o parallelo?', card: 'serie-parallelo', level: 1,
+    goal: 'Due lampadine da 6 V su una pila da 6 V. Devono essere accese entrambe al massimo.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '0,1', '2,1'), W('w2', '2,5', '0,5')],
+    slot: { id: 's', area: ['2,1', '4,5'], choices: [
+      ['In serie', { parts: [{ id: 'L1', type: 'lamp', a: '2,1', b: '4,1', value: 6 }, { id: 'L2', type: 'lamp', a: '4,1', b: '4,5', value: 6 }, W('x', '4,5', '2,5')] }],
+      ['In parallelo', { parts: [{ id: 'L1', type: 'lamp', a: '2,1', b: '2,5', value: 6 }, W('y1', '2,1', '4,1'), { id: 'L2', type: 'lamp', a: '4,1', b: '4,5', value: 6 }, W('y2', '4,5', '2,5')] }]] },
+    check: (r) => {
+      const p1 = r.part.L1.p; const p2 = r.part.L2.p
+      if (p1 < 0.4 || p2 < 0.4) return no(`In serie si dividono i 6 V: 3 V ciascuna, e la potenza scende a un quarto (${fmtP(p1)} invece di 0,6 W).`)
+      return ok(`Entrambe a ${fmtP(p1)}: in parallelo ognuna riceve tutti i 6 V. La pila però eroga il doppio della corrente.`)
+    },
+    learn: 'In parallelo ogni ramo ha la tensione piena; in serie la tensione si divide. Per questo le luci di casa sono in parallelo.'
+  },
+  {
+    id: 'pile-led-blu', topic: 'energia', title: 'Quante pile per il LED blu?', card: 'pila-alcalina', level: 2,
+    goal: 'Il LED blu, con la sua resistenza da 100 Ω, deve stare tra 5 e 25 mA. Hai pile da 1,5 V: come le metti?',
+    parts: [W('w1', '0,1', '2,1'), { id: 'r', type: 'resistor', a: '2,1', b: '5,1', value: 100 }, { id: 'l', type: 'led', a: '5,1', b: '5,5', color: 'blu' }, W('w2', '5,5', '0,5')],
+    slot: { id: 's', area: ['0,1', '1,5'], choices: [
+      ['Una pila', { parts: [{ id: 'b1', type: 'battery', a: '0,1', b: '0,5', value: 1.5 }] }],
+      ['Due in parallelo', { parts: [{ id: 'b1', type: 'battery', a: '0,1', b: '0,5', value: 1.5 }, { id: 'b2', type: 'battery', a: '1,1', b: '1,5', value: 1.5 }, W('q1', '0,1', '1,1'), W('q2', '0,5', '1,5')] }],
+      ['Due in serie', { parts: [{ id: 'b1', type: 'battery', a: '0,1', b: '0,3', value: 1.5 }, { id: 'b2', type: 'battery', a: '0,3', b: '0,5', value: 1.5 }] }],
+      ['Tre in serie', { parts: [{ id: 'b1', type: 'battery', a: '0,1', b: '0,2', value: 1.5 }, { id: 'b2', type: 'battery', a: '0,2', b: '0,3', value: 1.5 }, { id: 'b3', type: 'battery', a: '0,3', b: '0,5', value: 1.5 }] }]] },
+    check: (r, P) => {
+      const i = r.part.l.i; const n = P.filter(p => p.type === 'battery').length; const ser = P.some(p => p.type === 'battery' && p.b === '0,3')
+      if (i >= 0.005 && i <= 0.025) return ok(`${fmtI(i)}. Tre pile in serie danno 4,5 V: il LED blu ne vuole circa 3, gli altri 1,5 V vanno sulla resistenza.`)
+      if (n === 2 && !ser) return no('In parallelo la tensione resta 1,5 V: aumenta solo l\'energia disponibile, cioè quanto dura.')
+      return no(`${fmtI(i)}: la tensione non basta. Un LED blu si accende solo sopra circa 2,7–3 V.`)
+    },
+    learn: 'Pile in serie: le tensioni si sommano. Pile in parallelo: stessa tensione, ma durano di più.'
+  },
+  {
+    id: 'motore-verso', topic: 'motori', title: 'Cambia il verso del motore', card: 'motore-dc', level: 1,
+    goal: 'Con la pila montata con il + in alto il motore gira in un verso. Che cosa fai per farlo girare nel verso opposto?',
+    parts: [W('w1', '0,1', '5,1'), { id: 'm', type: 'motor', a: '5,1', b: '5,5' }, W('w2', '5,5', '0,5')],
+    slot: { id: 's', area: ['0,1', '0,5'], choices: [['Pila con il + in alto', { parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }] }], ['Pila girata', { parts: [{ id: 'b', type: 'battery', a: '0,5', b: '0,1', value: 6 }] }], ['Pila più potente, stesso verso', { parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 12 }] }]] },
+    check: (r) => r.part.m.i < -0.05 ? ok('Girando la pila la corrente nel motore va al contrario: la forza sui fili della bobina si inverte e il motore gira nell\'altro verso.') : no('La corrente nel motore va ancora nello stesso verso: cambia la velocità, non il verso.'),
+    learn: 'In un motore a spazzole il verso di rotazione dipende dal verso della corrente. È il principio del ponte H.'
+  },
+  {
+    id: 'ponte-h', topic: 'motori', title: 'Avanti e indietro con quattro interruttori', card: 'driver-ponte-h', level: 3,
+    goal: 'Un ponte H fatto con quattro interruttori. Quali chiudi per far girare il motore al contrario (corrente da destra a sinistra)?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('t', '0,1', '1,1'), W('t2', '1,1', '5,1'), W('d', '0,5', '1,5'), W('d2', '1,5', '5,5'),
+      { id: 'S1', type: 'switch', a: '1,1', b: '1,3', on: false }, { id: 'S2', type: 'switch', a: '1,3', b: '1,5', on: false }, { id: 'S3', type: 'switch', a: '5,1', b: '5,3', on: false }, { id: 'S4', type: 'switch', a: '5,3', b: '5,5', on: false }, { id: 'm', type: 'motor', a: '1,3', b: '5,3' }],
+    choiceOnly: true,
+    slot: { id: 's', choices: [['S1 e S4', { patch: { S1: { on: true }, S4: { on: true } } }], ['S3 e S2', { patch: { S3: { on: true }, S2: { on: true } } }], ['S1 e S2', { patch: { S1: { on: true }, S2: { on: true } } }], ['Tutti chiusi', { patch: { S1: { on: true }, S2: { on: true }, S3: { on: true }, S4: { on: true } } }]] },
+    check: (r) => {
+      if (r.part.b.i > 2) return no('Cortocircuito! Chiudendo i due interruttori dello stesso lato colleghi il + direttamente al −. Nei driver veri è l\'errore da evitare a ogni costo.')
+      if (r.part.m.i > 0.05) return no('Il motore gira, ma nel verso “avanti”: la corrente lo attraversa da sinistra a destra.')
+      return ok('La corrente entra dal lato destro (S3), attraversa il motore verso sinistra ed esce da S2: il motore gira al contrario.')
+    },
+    learn: 'Un ponte H sceglie da che lato entra la corrente nel motore chiudendo gli interruttori in diagonale. Mai chiudere i due dello stesso lato.'
+  },
+  {
+    id: 'pin-motore', topic: 'transistor', title: 'Un pin da 3,3 V comanda un motore', card: 'bjt', level: 3,
+    goal: 'Il pin del microcontrollore dà 3,3 V e al massimo 20 mA. Il motore (6 V) assorbe circa 300 mA. Scegli la resistenza di base perché il transistor lo accenda del tutto senza superare il limite del pin.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '0,1', '4,1'), { id: 'm', type: 'motor', a: '4,1', b: '4,3' }, { id: 'q', type: 'npn', b: '3,4', c: '4,3', e: '4,5' }, W('w2', '4,5', '0,5'), { id: 'pin', type: 'battery', a: '1,3', b: '1,5', value: 3.3 }, W('w3', '1,5', '0,5'), W('w4', '2,4', '3,4')],
+    slot: { id: 's', a: '1,3', b: '2,4', choices: [['100 Ω', { type: 'resistor', value: 100 }], ['470 Ω', { type: 'resistor', value: 470 }], ['4,7 kΩ', { type: 'resistor', value: 4700 }]] },
+    check: (r) => {
+      const q = r.part.q
+      if (q.ib > 0.02) return no(`Il pin dovrebbe dare ${fmtI(q.ib)}: oltre i 20 mA che regge.`)
+      if (q.vce > 0.3) return no(`Con ${fmtI(q.ib)} in base il transistor lascia passare al massimo circa 100 volte tanto: ${fmtI(q.ic)}, meno dei 300 mA del motore.`)
+      return ok(`Base: ${fmtI(q.ib)} (sotto i 20 mA del pin), motore: ${fmtI(q.ic)}. Il conto: (3,3 − 0,7) ÷ 470 ≈ 5,5 mA, e 5,5 mA × 100 = 550 mA disponibili.`)
+    },
+    learn: 'I pin dei microcontrollori danno pochi milliampere: per i carichi grandi si usa un transistor, che amplifica la corrente circa 100 volte.'
+  },
+  {
+    id: 'partitore-carico', topic: 'serie', title: 'Il partitore sotto carico', card: 'serie-parallelo', level: 3,
+    goal: 'Un partitore da 9 V deve dare circa 4,5 V (tra 4,0 e 4,6) a un carico da 1 kΩ. Quali resistenze usi?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '0,1', '2,1'), W('w2', '2,5', '0,5'), { id: 'load', type: 'resistor', a: '2,3', b: '5,3', value: 1000 }, W('w3', '5,3', '5,5'), W('w4', '5,5', '2,5')],
+    probe: '2,3',
+    slot: { id: 's', area: ['2,1', '2,5'], choices: [
+      ['10 kΩ e 10 kΩ', { parts: [{ id: 'r1', type: 'resistor', a: '2,1', b: '2,3', value: 10000 }, { id: 'r2', type: 'resistor', a: '2,3', b: '2,5', value: 10000 }] }],
+      ['1 kΩ e 1 kΩ', { parts: [{ id: 'r1', type: 'resistor', a: '2,1', b: '2,3', value: 1000 }, { id: 'r2', type: 'resistor', a: '2,3', b: '2,5', value: 1000 }] }],
+      ['100 Ω e 100 Ω', { parts: [{ id: 'r1', type: 'resistor', a: '2,1', b: '2,3', value: 100 }, { id: 'r2', type: 'resistor', a: '2,3', b: '2,5', value: 100 }] }]] },
+    check: (r) => {
+      const v = r.v['2,3']
+      if (v < 4) return no(`Solo ${fmtV(v)}: il carico da 1 kΩ si mette in parallelo alla resistenza in basso e abbassa la tensione. Il partitore deve avere resistenze molto più piccole del carico.`)
+      return ok(`${fmtV(v)}. Funziona, ma il partitore spreca molta corrente (${fmtI(r.part.r1.i)}). Per alimentare un carico si usa un regolatore, non un partitore.`)
+    },
+    learn: 'Un partitore funziona bene solo se ciò che collega in uscita assorbe pochissima corrente, per esempio l\'ingresso di un ADC.'
+  },
+  {
+    id: 'shunt', topic: 'misure', title: 'Uno shunt per misurare la corrente', card: 'sensore-corrente', level: 2,
+    goal: 'Vuoi misurare la corrente della lampadina con una resistenza in serie (shunt), senza cambiarne la luce. Quale scegli?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '0,1', '5,1'), { id: 'L', type: 'lamp', a: '5,1', b: '5,3', value: 6 }, W('w2', '3,5', '0,5')],
+    probe: '5,3',
+    slot: { id: 's', a: '5,3', b: '3,5', choices: [['0,1 Ω', { type: 'resistor', value: 0.1 }], ['10 Ω', { type: 'resistor', value: 10 }], ['100 Ω', { type: 'resistor', value: 100 }]] },
+    check: (r, P) => {
+      const pw = r.part.L.p; const v = r.part.s.v
+      if (pw < 0.55) return no(`La lampadina scende a ${fmtP(pw)}: lo shunt ruba troppa tensione (${fmtV(v)}).`)
+      return ok(`Sullo shunt cadono ${fmtV(v)}: pochi millivolt, che un chip come l'INA219 misura. I = V ÷ R = ${fmtI(r.part.s.i)}, e la lampadina quasi non se ne accorge.`)
+    },
+    learn: 'Uno shunt deve essere piccolo, così toglie poca tensione al carico; la sua piccola tensione si amplifica per misurarla.'
+  },
+  {
+    id: 'ntc', topic: 'misure', title: 'A che temperatura scatta?', card: 'ntc', level: 3,
+    goal: 'Un termistore NTC da 10 kΩ in un partitore con una resistenza da 10 kΩ, a 5 V. Trova la temperatura a cui il punto giallo vale 2,5 V.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('w1', '0,1', '3,1'), { id: 'r1', type: 'resistor', a: '3,1', b: '3,3', value: 10000 }, { id: 'ntc', type: 'resistor', a: '3,3', b: '3,5', value: ntc(5) }, W('w2', '3,5', '0,5')],
+    probe: '3,3',
+    param: { id: 'ntc', key: 'value', label: 'Temperatura del termistore', min: 0, max: 50, step: 1, init: 5, map: (t) => ({ value: ntc(t) }), fmt: (t) => t + ' °C (NTC ' + fmtR(ntc(t)) + ')' },
+    check: (r) => {
+      const v = r.v['3,3']
+      if (Math.abs(v - 2.5) > 0.12) return no(`Nel punto ci sono ${fmtV(v)}. ${v > 2.5 ? 'Il termistore è ancora troppo “resistente”: scaldalo.' : 'Hai scaldato troppo: la sua resistenza è scesa sotto i 10 kΩ.'}`)
+      return ok(`${fmtV(v)}: succede a 25 °C, la temperatura a cui l'NTC vale proprio 10 kΩ, come l'altra resistenza.`)
+    },
+    learn: 'Un NTC abbassa la sua resistenza quando si scalda: in un partitore la tensione del punto centrale diventa una misura di temperatura.'
   }
 ]

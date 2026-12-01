@@ -228,3 +228,8 @@ button.chip{cursor:pointer;font:inherit}
 .lab-main>*{flex-shrink:0}
 .lab-tools{flex-wrap:nowrap!important}
 .lab-tools .chip{flex-shrink:0}
+.lab-wrap{position:relative}
+.lab-board.zoomable{aspect-ratio:336/392;touch-action:none;cursor:default}
+.lab-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.lab-zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(20,24,33,.9);color:var(--text);font-size:18px;cursor:pointer}
+.lab-zoom button:focus-visible{outline:2px solid var(--accent)}

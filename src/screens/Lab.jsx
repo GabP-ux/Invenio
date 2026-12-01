@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { Board, valueLabel } from '../lab/Board'
 import { solve, settle, LED_MAX, LAMP } from '../lab/sim'
 import { partState, circuitNotes, NAMES, fmtV, fmtI, fmtP, fmtR } from '../lab/explain'
-import { CHALLENGES } from '../lab/challenges'
+import { CHALLENGES, TOPICS } from '../lab/challenges'
 import { Back } from '../components/ui'
 import { route } from '../router'
 import { byId } from '../data'
@@ -79,35 +79,55 @@ function Inspector ({ p, res, set, remove }) {
 
 function Bench () {
   const [parts, setPartsRaw] = useState(() => loadJ(LKEY, EXAMPLES.LED))
+  const hist = useRef([])
+  // setParts salva sul telefono; commit tiene anche la storia per "Annulla"
   const setParts = (f) => setPartsRaw(ps => { const n = typeof f === 'function' ? f(ps) : f; saveJ(LKEY, n); return n })
+  const commit = (f) => setPartsRaw(ps => { hist.current = [...hist.current.slice(-40), ps]; const n = typeof f === 'function' ? f(ps) : f; saveJ(LKEY, n); return n })
+  const undo = () => { const h = hist.current; if (!h.length) return; const last = h[h.length - 1]; hist.current = h.slice(0, -1); setParts(last); setSel(null) }
   const [tool, setTool] = useState(null); const [pend, setPend] = useState([])
   const [sel, setSel] = useState(null); const [probe, setProbe] = useState(null)
   const res = useSim(parts, setParts)
   const need = tool === 'npn' ? 3 : 2
+  const place = (n) => {
+    const t = tool || 'wire'
+    const p = t === 'npn' ? { id: uid(), type: 'npn', b: n[0], c: n[1], e: n[2] } : { id: uid(), type: t, a: n[0], b: n[1], ...(DEF[t] || {}) }
+    commit(ps => [...ps, p]); setPend([]); setSel(t === 'wire' ? null : p.id); setProbe(null)
+    if (t !== 'wire') setTool(null)
+  }
   const onPoint = (k) => {
     if (!tool) { setProbe(k); setSel(null); return }
     if (pend.includes(k)) return
     const n = [...pend, k]
     if (n.length < need) { setPend(n); return }
-    const p = tool === 'npn' ? { id: uid(), type: 'npn', b: n[0], c: n[1], e: n[2] } : { id: uid(), type: tool, a: n[0], b: n[1], ...(DEF[tool] || {}) }
-    setParts(ps => [...ps, p]); setPend([]); setSel(p.id); setTool(null)
+    place(n)
+  }
+  const onLine = (a, b) => {
+    if (tool === 'npn') { const n = [...pend, a, b].slice(-3); if (n.length < 3) { setPend(n); return } place(n); return }
+    place([a, b])
   }
   const sp = parts.find(p => p.id === sel)
-  const hint = !tool ? 'Tocca un componente per vederne i valori, un punto per misurarne la tensione.'
+  const hint = !tool ? (sp ? 'Selezionato: trascina un suo capo libero (cerchio blu) per allungarlo, o il componente per spostarlo. Tocca il vuoto per deselezionare.' : 'Trascina da un punto a un altro per stendere un filo. Trascina un componente per spostarlo. Tocca un punto per misurarne la tensione.')
     : tool === 'npn' ? ['Tocca il punto della base (B)', 'Ora il collettore (C)', 'Ora l\'emettitore (E)'][pend.length]
-      : pend.length ? 'Ora tocca il secondo punto' : `Tocca il primo punto della ${NAMES[tool].toLowerCase()}${tool === 'battery' ? ' (sarà il +)' : tool === 'led' || tool === 'diode' ? ' (sarà l\'anodo, +)' : ''}`
+      : pend.length ? 'Ora tocca il secondo punto' : `Trascina dal primo al secondo punto (o tocca i due punti) per la ${NAMES[tool].toLowerCase()}${tool === 'battery' ? ': il primo è il +' : tool === 'led' || tool === 'diode' ? ': il primo è l\'anodo (+)' : ''}`
   const notes = res ? circuitNotes(parts, res) : []
   return (
     <main class="scroll hide-sb lab-main">
       <div class="chips lab-tools">{TOOLS.map(([t, l]) => <button key={t} class={'chip' + (tool === t ? ' on' : '')} aria-pressed={tool === t} onClick={() => { setTool(tool === t ? null : t); setPend([]); setSel(null) }}>{l}</button>)}</div>
       <div class="mono muted lab-hint">{hint}</div>
-      <Board parts={parts} res={res} sel={sel} pending={pend} probe={probe} onPoint={onPoint} onPart={(id) => { setSel(id === sel ? null : id); setProbe(null) }} />
+      <Board parts={parts} res={res} sel={sel} pending={pend} probe={probe} cols={12} rows={14} zoom view0={{ x: 0, y: 0, w: 336 }}
+        onPoint={onPoint} onLine={onLine}
+        onPart={(id) => { setSel(id && id !== sel ? id : null); setProbe(null) }}
+        onMove={(id, o) => commit(ps => ps.map(p => p.id === id ? { ...p, ...o } : p))} />
+      <div style="display:flex;gap:8px">
+        <button class="btn small" disabled={!hist.current.length} onClick={undo}>Annulla</button>
+        {sp && <button class="btn small" onClick={() => { commit(ps => ps.filter(p => p.id !== sp.id)); setSel(null) }}>Rimuovi {NAMES[sp.type].toLowerCase()}</button>}
+      </div>
       {probe && res?.v[probe] !== undefined && !sel && <Note tone="ok">Nel punto ci sono {fmtV(res.v[probe])} rispetto al − della pila (la massa).</Note>}
-      {sp && <Inspector p={sp} res={res} set={(o) => setParts(ps => ps.map(p => p.id === sp.id ? { ...p, ...o } : p))} remove={() => { setParts(ps => ps.filter(p => p.id !== sp.id)); setSel(null) }} />}
+      {sp && <Inspector p={sp} res={res} set={(o) => commit(ps => ps.map(p => p.id === sp.id ? { ...p, ...o } : p))} remove={() => { commit(ps => ps.filter(p => p.id !== sp.id)); setSel(null) }} />}
       <div style="display:flex;flex-direction:column;gap:6px">{notes.map((n, j) => <Note key={j} tone={n.tone}>{n.text}</Note>)}</div>
       <div class="section-title" style="margin:6px 0 0">Esempi da cui partire</div>
-      <div class="chips">{Object.keys(EXAMPLES).map(k => <button key={k} class="chip" onClick={() => { setParts(EXAMPLES[k].map(p => ({ ...p }))); setSel(null); setProbe(null) }}>{k}</button>)}
-        <button class="chip" onClick={() => { setParts([]); setSel(null); setProbe(null) }}>Svuota il banco</button></div>
+      <div class="chips">{Object.keys(EXAMPLES).map(k => <button key={k} class="chip" onClick={() => { commit(EXAMPLES[k].map(p => ({ ...p }))); setSel(null); setProbe(null) }}>{k}</button>)}
+        <button class="chip" onClick={() => { commit([]); setSel(null); setProbe(null) }}>Svuota il banco</button></div>
     </main>
   )
 }
@@ -116,25 +136,42 @@ function ChallengeList () {
   const done = loadJ(SKEY, {})
   return (
     <main class="scroll hide-sb lab-main">
-      <div class="mono muted" style="font-size:10.5px;letter-spacing:.5px">COMPLETA IL CIRCUITO · {Object.keys(done).length} DI {CHALLENGES.length} RISOLTE</div>
-      {CHALLENGES.map(c => <a key={c.id} class="card mode-tile" href={'#/lab/sfida/' + c.id}>
-        <span class="mode-ico" style={done[c.id] ? 'background:#1B2E22' : ''}><span class="mono" style={{ color: done[c.id] ? '#7FD08A' : '#8FA8FF', fontSize: '10px', letterSpacing: '1px' }}>{done[c.id] ? '✓' : '●'.repeat(c.level)}</span></span>
-        <span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1"><b style="font-size:15px">{c.title}</b><span style="font-size:12.5px;color:var(--text-2);line-height:1.35">{c.goal}</span></span>
-      </a>)}
+      <div class="mono muted" style="font-size:10.5px;letter-spacing:.5px">COMPLETA IL CIRCUITO · {Object.keys(done).filter(k => CHALLENGES.some(c => c.id === k)).length} DI {CHALLENGES.length} RISOLTE · ● FACILE ●●● DIFFICILE</div>
+      {TOPICS.map(([t, name]) => {
+        const list = CHALLENGES.filter(c => c.topic === t); if (!list.length) return null
+        return <section key={t} style="display:flex;flex-direction:column;gap:8px">
+          <div class="section-title" style="margin:8px 0 0">{name}</div>
+          {list.map(c => <a key={c.id} class="card mode-tile" href={'#/lab/sfida/' + c.id}>
+            <span class="mode-ico" style={done[c.id] ? 'background:#1B2E22' : ''}><span class="mono" style={{ color: done[c.id] ? '#7FD08A' : '#8FA8FF', fontSize: done[c.id] ? '16px' : '9px', letterSpacing: '1px' }}>{done[c.id] ? '✓' : '●'.repeat(c.level)}</span></span>
+            <span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1"><b style="font-size:15px">{c.title}</b><span style="font-size:12.5px;color:var(--text-2);line-height:1.35">{c.goal}</span></span>
+          </a>)}
+        </section>
+      })}
     </main>
   )
+}
+
+// circuito di una sfida con la scelta fatta: un pezzo nello spazio vuoto, un gruppo di pezzi, o interruttori da regolare
+export function buildParts (c, choice, pv) {
+  let ps = c.parts.map(p => ({ ...p }))
+  if (c.param) ps = ps.map(p => p.id === c.param.id ? { ...p, ...(c.param.map ? c.param.map(pv) : { [c.param.key]: pv }) } : p)
+  if (c.slot && choice !== null && choice !== undefined) {
+    const s = c.slot.choices[choice][1]
+    if (s.parts) ps.push(...s.parts.map(p => ({ ...p })))
+    else if (s.patch) ps = ps.map(p => s.patch[p.id] ? { ...p, ...s.patch[p.id] } : p)
+    else ps.push({ ...s, id: c.slot.id, a: s.flip ? c.slot.b : c.slot.a, b: s.flip ? c.slot.a : c.slot.b, flip: undefined })
+  }
+  return ps
 }
 
 function Challenge ({ id }) {
   const c = CHALLENGES.find(x => x.id === id)
   const [choice, setChoice] = useState(null)
-  const [pv, setPv] = useState(() => c?.param ? c.parts.find(p => p.id === c.param.id)[c.param.key] : null)
+  const [pv, setPv] = useState(() => c?.param ? (c.param.init ?? c.parts.find(p => p.id === c.param.id)[c.param.key]) : null)
   const [verdict, setVerdict] = useState(null)
   const build = () => {
     let ps = c.parts.map(p => ({ ...p }))
-    if (c.param) ps = ps.map(p => p.id === c.param.id ? { ...p, [c.param.key]: pv } : p)
-    if (c.slot && choice !== null) { const s = c.slot.choices[choice][1]; ps.push({ ...s, id: c.slot.id, a: s.flip ? c.slot.b : c.slot.a, b: s.flip ? c.slot.a : c.slot.b, flip: undefined }) }
-    return ps
+    return buildParts(c, choice, pv)
   }
   const [parts, setParts] = useState(build)
   useEffect(() => { if (c) { setParts(build()); setVerdict(null) } }, [id, choice, pv])
@@ -146,7 +183,7 @@ function Challenge ({ id }) {
     let r = settle(ps, c.settle || 0)
     const burn = ps.filter(p => (p.type === 'led' && Math.abs(r.part[p.id].i) > LED_MAX) || (p.type === 'lamp' && r.part[p.id].p > 2.5 * LAMP.p))
     if (burn.length) { ps = ps.map(p => burn.includes(p) ? { ...p, burnt: true } : p); r = settle(ps, c.settle || 0) }
-    const v = c.check(r, ps); setVerdict(v)
+    const v = c.check(r, ps, (f) => settle(f(ps.map(p => ({ ...p }))), c.settle || 0)); setVerdict(v)
     if (v.ok) { const d = loadJ(SKEY, {}); d[c.id] = Date.now(); saveJ(SKEY, d) }
   }
   const ix = CHALLENGES.indexOf(c); const next = CHALLENGES[ix + 1]
@@ -155,7 +192,7 @@ function Challenge ({ id }) {
   return (
     <main class="scroll hide-sb lab-main">
       <div><b style="font-size:17px">{c.title}</b><p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-2)">{c.goal}</p></div>
-      <Board parts={parts} res={ready ? res : null} probe={c.probe} slot={c.slot && choice === null ? c.slot : null} label={c.title} />
+      <Board parts={parts} res={ready ? res : null} probe={c.probe} slot={c.slot && choice === null && (c.slot.a || c.slot.area) ? c.slot : null} label={c.title} />
       {c.slot && <div class="lab-choices">{c.slot.choices.map(([l], j) => <button key={l} class={'chip' + (choice === j ? ' on' : '')} aria-pressed={choice === j} onClick={() => setChoice(j)}>{l}</button>)}</div>}
       {c.param && <label class="lab-range">{c.param.label} <b class="mono">{c.param.fmt(pv)}</b><input type="range" min={c.param.min} max={c.param.max} step={c.param.step} value={pv} onInput={e => setPv(+e.currentTarget.value)} /></label>}
       {ready && !verdict && notes.slice(0, 2).map((n, j) => <Note key={j} tone={n.tone}>{n.text}</Note>)}

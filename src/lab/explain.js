@@ -2,7 +2,7 @@
 import { LED_COLORS, LAMP, LED_MAX, MOTOR_R } from './sim'
 
 const it = (v, d = 2) => (+v.toFixed(d)).toLocaleString('it-IT', { maximumFractionDigits: d })
-export const fmtV = (v) => Math.abs(v) < 0.01 ? '0 V' : it(v, Math.abs(v) < 1 ? 2 : 1) + ' V'
+export const fmtV = (v) => Math.abs(v) < 0.0005 ? '0 V' : Math.abs(v) < 0.1 ? it(v * 1000, 0) + ' mV' : it(v, Math.abs(v) < 1 ? 2 : 1) + ' V'
 export const fmtI = (i) => { const a = Math.abs(i); return a < 1e-6 ? '0 mA' : a < 1e-3 ? it(a * 1e6, 0) + ' µA' : a < 1 ? it(a * 1e3, a < 0.01 ? 1 : 0) + ' mA' : it(a, 2) + ' A' }
 export const fmtP = (p) => p < 0.001 ? it(p * 1e3, 2) + ' mW' : p < 1 ? it(p * 1e3, 0) + ' mW' : it(p, 2) + ' W'
 export const fmtR = (r) => r >= 1e6 ? it(r / 1e6, 1) + ' MΩ' : r >= 1000 ? it(r / 1000, 1) + ' kΩ' : it(r, 0) + ' Ω'
