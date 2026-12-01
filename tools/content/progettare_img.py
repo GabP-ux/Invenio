@@ -10,4 +10,6 @@ IMAGES = {
     "ricerca-guasti": [img("PCBite handsfree oscilloscope probes measuring a circuit board.jpg", "Sonde dell'oscilloscopio fissate su una scheda: si segue il segnale punto per punto"),
                        img("Electronics workbench.jpg", "Un banco da lavoro di elettronica con strumenti di misura e saldatore")],
     "marcatura-ce": [img("CE marking.jpeg", "Il marchio CE con la griglia delle proporzioni ufficiali", fit="contain", bg="#fff")],
+    "emc": [img("Testing Juice's RIME antenna in the Hertz facility ESA24856935.jpg", "Una camera anecoica: le piramidi di schiuma assorbono le onde radio, così si misura solo ciò che emette l'oggetto in prova (qui l'antenna di una sonda spaziale)")],
+    "layout-pcb": [img("KiCad Pcbnew.png", "Il disegno di un circuito stampato nel programma libero KiCad: ogni colore è uno strato di rame", fit="contain", bg="#fff")],
 }

@@ -93,6 +93,7 @@ card(id="umidita-terreno", name="Sensore di umidità del terreno", aka="capaciti
      note="Il valore dipende dal tipo di terra e da quanto è pressata intorno alla forcella: si calibra con terra asciutta e appena annaffiata. La parte con l'elettronica non va interrata.",
      uses=["Irrigazione automatica di vasi e orti", "Avvisi quando annaffiare", "Stazioni agricole"],
      diagram="umidita-terreno",
+     images=[img("Soil moisture sensor.JPG", "Un misuratore di umidità del terreno da giardinaggio: la sonda metallica si infila nella terra")],
      source={"title": "Wikipedia – Soil moisture sensor", "url": "https://en.wikipedia.org/wiki/Soil_moisture_sensor"},
      quiz=[{"q": "Perché il sensore capacitivo non si corrode come quello a forchetta?", "options": ["Le piste sono dorate e l'oro non si ossida", "Misura solo per pochi istanti al giorno", "Il terreno umido protegge il rame dall'aria", "Le piste sono isolate: nel terreno non passa corrente"], "correct": 3, "expl": "Il rame è coperto dalla vernice: senza corrente nel terreno non c'è la reazione che lo consuma."},
            {"q": "Con il terreno bagnato la capacità tra le piste…", "options": ["diminuisce", "aumenta", "resta uguale", "prima aumenta, poi si azzera"], "correct": 1, "expl": "L'acqua ha una costante dielettrica molto alta (circa 80): più acqua, più capacità."}])

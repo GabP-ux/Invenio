@@ -159,6 +159,7 @@ card(id="pila-alcalina", name="Pila alcalina", aka="stilo AA, ministilo AAA", ar
      note="Le alcaline non si ricaricano: possono perdere un liquido corrosivo. Togli le pile dagli oggetti che non usi per molto tempo.",
      uses=["Telecomandi e orologi", "Giocattoli e torce", "Primi esperimenti con LED e motorini"],
      diagram="pila-alcalina",
+     images=[img("Panasonic Power Alkaline- AA Batery.jpg", "Una pila alcalina stilo (AA, sigla LR6) da 1,5 V")],
      source={"title": "Wikipedia – Pila alcalina", "url": "https://it.wikipedia.org/wiki/Pila_alcalina"},
      quiz=[{"q": "Da quale polo escono gli elettroni di una pila verso il circuito?", "options": ["Dal polo positivo, il biossido di manganese", "Da entrambi i poli, a turno", "Dall'elettrolita al centro della pila", "Dal polo negativo, lo zinco"], "correct": 3, "expl": "Lo zinco si ossida e cede elettroni, che escono dal polo − e rientrano dal +."},
            {"q": "Che tensione dà una pila alcalina nuova?", "options": ["Circa 1,2 V", "Circa 3,7 V", "Circa 9 V", "Circa 1,5 V"], "correct": 3, "expl": "La coppia zinco-biossido di manganese dà circa 1,5 V."}])

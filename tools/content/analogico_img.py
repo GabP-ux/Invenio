@@ -8,4 +8,5 @@ IMAGES = {
     "trigger-schmitt": [img("Tevion MD 85925 - HC14-4530.jpg", "Il chip 74HC14: sei invertitori con trigger di Schmitt")],
     "amplificatore-strumentazione": [img("AD520J.jpg", "Un vecchio amplificatore per strumentazione AD520J")],
     "rumore": [img("White-noise-zoom-animation.gif", "Rumore bianco: valori casuali, a qualsiasi scala lo guardi", fit="contain", bg="#fff")],
+    "decibel": [img("Sound level meter, DVM85.jpg", "Un fonometro: misura il livello del suono e lo mostra direttamente in decibel")],
 }

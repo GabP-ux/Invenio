@@ -9,4 +9,5 @@ IMAGES = {
     "inverter": [img("Inverter CJC01.jpg", "Un inverter portatile: da 12 V della batteria dell'auto a tensione di rete")],
     "pid": [img("Industrial PID controllers - front display.jpg", "Tre regolatori PID industriali per la temperatura"),
             img("PID Compensation Animated.gif", "Come cambia la risposta regolando i tre termini del PID", fit="contain", bg="#fff")],
+    "buck-boost": [img("LM2596 buck converter module, MP1584 buck converter module, and SDB628 boost converter module.jpg", "Piccoli moduli convertitori: due abbassano la tensione (buck), uno la alza (boost); un buck-boost sa fare entrambe le cose")],
 }
