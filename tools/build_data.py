@@ -26,6 +26,7 @@ PACKS = [  # ordine dei pacchetti: id, nome mostrato
     ("sensori2", "Sensori e attuatori 2"),
     ("radio", "Radio e completamenti"),
     ("tasselli", "Ultimi tasselli"),
+    ("analogico", "Segnali analogici"),
 ]
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
 

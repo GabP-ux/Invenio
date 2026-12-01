@@ -100,8 +100,10 @@ paths = [
      "goal": "Amplificare, confrontare, contare il tempo e prendere decisioni con i bit.",
      "steps": [
          ["zener", "Una tensione di riferimento fissa."],
+         ["amplificatore-strumentazione", "Amplificare solo la differenza, senza i disturbi."],
          ["amplificatore-operazionale", "Amplificare e confrontare segnali."],
          ["timer-555", "Il chip che conta il tempo e fa lampeggiare."],
+         ["trigger-schmitt", "Due soglie per pulire un segnale sporco."],
          ["porte-logiche", "AND, OR, NOT: decisioni con i bit."],
          ["optoaccoppiatore", "Passare un segnale senza collegamento elettrico."],
          ["ferrite", "Tenere fuori i disturbi ad alta frequenza."],
@@ -158,4 +160,16 @@ paths = [
          ["ricevitore-ir", "Il vecchio telecomando come comando a distanza."],
          ["fsr", "Sentire quanto premi."],
          ["cella-carico", "Pesare con precisione."]]},
+    {"id": "audio", "name": "Suono ed elettronica audio", "icon": "note", "color": "#B9A3FF",
+     "goal": "Dal microfono all'altoparlante: misurare, amplificare, filtrare e ascoltare un segnale (con gli schemi che suonano).",
+     "steps": [
+         ["decibel", "L'unità per misurare suoni, guadagni e attenuazioni."],
+         ["microfono-mems", "Il suono diventa tensione."],
+         ["rumore", "Il fruscio di fondo e il rapporto segnale/rumore."],
+         ["impedenza", "La \"resistenza\" che cambia con la frequenza."],
+         ["amplificatore-ec", "Un transistor che ingrandisce il segnale."],
+         ["filtro-rc", "Separare i bassi dagli acuti."],
+         ["risonanza-lc", "Scegliere una sola frequenza."],
+         ["classe-d", "Amplificare la potenza per l'altoparlante."],
+         ["altoparlante", "La tensione torna suono."]]},
 ]

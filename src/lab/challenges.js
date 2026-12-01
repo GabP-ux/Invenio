@@ -1,11 +1,11 @@
 // Sfide "Completa il circuito": manca un componente da scegliere, oppure c'è un valore da regolare.
 // Il circuito si simula dal vivo; "Verifica" controlla l'obiettivo e spiega il perché.
-import { fmtI, fmtV, fmtR, fmtP } from './explain'
+import { fmtI, fmtV, fmtR, fmtP, fmtHz } from './explain'
 
 const W = (id, a, b) => ({ id, type: 'wire', a, b })
 const ok = (why) => ({ ok: true, why }); const no = (why) => ({ ok: false, why })
 
-export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure']]
+export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono']]
 const ntc = (t) => Math.round(10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)))
 
 export const CHALLENGES = [
@@ -298,5 +298,80 @@ export const CHALLENGES = [
       return ok(`${fmtV(v)}: succede a 25 °C, la temperatura a cui l'NTC vale proprio 10 kΩ, come l'altra resistenza.`)
     },
     learn: 'Un NTC abbassa la sua resistenza quando si scalda: in un partitore la tensione del punto centrale diventa una misura di temperatura.'
+  },
+  {
+    id: 'passa-basso', topic: 'segnali', title: 'Un filtro per il subwoofer', card: 'filtro-rc', level: 2,
+    goal: 'Il subwoofer deve ricevere i bassi (50 Hz) e non gli acuti (1000 Hz). Con una resistenza da 1 kΩ, scegli il condensatore: a 50 Hz deve passare più del 70%, a 1000 Hz meno del 30%.',
+    parts: [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 1, f: 50, wave: 'sine' }, { id: 'r', type: 'resistor', a: '0,1', b: '3,1', value: 1000 }, W('w', '3,5', '0,5')],
+    probe: '3,1',
+    slot: { id: 's', a: '3,1', b: '3,5', choices: [['100 nF', { type: 'capacitor', value: 1e-7 }], ['1 µF', { type: 'capacitor', value: 1e-6 }], ['10 µF', { type: 'capacitor', value: 1e-5 }]] },
+    check: (r, P, run, meas) => {
+      const a50 = meas('3,1', { g: { f: 50 } }).amp; const a1k = meas('3,1', { g: { f: 1000 } }).amp
+      const t = `A 50 Hz passa il ${Math.round(a50 * 100)}%, a 1000 Hz il ${Math.round(a1k * 100)}%.`
+      if (a1k > 0.3) return no(t + ' Il condensatore è troppo piccolo: taglia solo frequenze più alte.')
+      if (a50 < 0.7) return no(t + ' Il condensatore è troppo grande: taglia anche i bassi.')
+      return ok(t + ' Frequenza di taglio: 1 ÷ (2π × 1 kΩ × 1 µF) ≈ 160 Hz, tra i bassi e gli acuti.')
+    },
+    learn: 'Il condensatore ha un\'impedenza che cala con la frequenza: gli acuti trovano una strada facile verso massa, i bassi no. Prova “Ascolta” con un\'onda quadra.'
+  },
+  {
+    id: 'accoppiamento', topic: 'segnali', title: 'Togli la continua', card: 'condensatore', level: 2,
+    goal: 'Il segnale oscilla attorno a 2,5 V, ma l\'ingresso dopo vuole un segnale attorno allo zero. Che cosa metti in mezzo? L\'oscillazione deve restare quasi intera.',
+    parts: [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 1, f: 1000, wave: 'sine', offset: 2.5 }, { id: 'load', type: 'resistor', a: '3,1', b: '3,5', value: 10000 }, W('w', '3,5', '0,5')],
+    probe: '3,1',
+    slot: { id: 's', a: '0,1', b: '3,1', choices: [['Un filo', { type: 'wire' }], ['Condensatore da 1 µF', { type: 'capacitor', value: 1e-6 }], ['Condensatore da 10 pF', { type: 'capacitor', value: 1e-11 }]] },
+    check: (r, P, run, meas) => {
+      const m = meas('3,1')
+      if (Math.abs(m.mean) > 0.1) return no(`L'uscita oscilla ancora attorno a ${fmtV(m.mean)}: il filo lascia passare anche la continua.`)
+      if (m.amp < 0.9) return no(`La continua è sparita, ma passa solo il ${Math.round(m.amp * 100)}% dell'oscillazione: un condensatore così piccolo ha un'impedenza enorme anche a 1 kHz.`)
+      return ok(`Oscillazione al ${Math.round(m.amp * 100)}%, attorno a zero. Il condensatore blocca la continua e lascia passare ciò che cambia.`)
+    },
+    learn: 'Un condensatore in serie (di accoppiamento) non lascia passare la corrente continua, ma lascia passare i segnali che cambiano abbastanza in fretta.'
+  },
+  {
+    id: 'risonanza', topic: 'segnali', title: 'Sintonizza a 1000 Hz', card: 'risonanza-lc', level: 3,
+    goal: 'Bobina da 10 mH, generatore a 1000 Hz. Scegli il condensatore perché il circuito risuoni: sulla resistenza deve arrivare più del 70% del segnale.',
+    parts: [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 1, f: 1000, wave: 'sine' }, { id: 'L', type: 'inductor', a: '0,1', b: '3,1', value: 0.01 }, { id: 'r', type: 'resistor', a: '5,1', b: '5,5', value: 10 }, W('w', '5,5', '0,5')],
+    probe: '5,1', wsettle: 40, wsteps: 400,
+    slot: { id: 's', a: '3,1', b: '5,1', choices: [['0,25 µF', { type: 'capacitor', value: 2.5e-7 }], ['2,5 µF', { type: 'capacitor', value: 2.53e-6 }], ['25 µF', { type: 'capacitor', value: 2.5e-5 }]] },
+    check: (r, P, run, meas) => {
+      const a = meas('5,1').amp
+      if (a < 0.7) return no(`Arriva solo il ${Math.round(a * 100)}%: a 1000 Hz bobina e condensatore non si compensano. Frequenza di risonanza: 1 ÷ (2π × √(L × C)).`)
+      return ok(`Arriva il ${Math.round(a * 100)}%. Con 2,5 µF la risonanza cade a 1 ÷ (2π × √(0,01 × 0,0000025)) ≈ 1000 Hz: l'impedenza della bobina e quella del condensatore si annullano.`)
+    },
+    learn: 'A una sola frequenza la bobina e il condensatore si compensano: è così che una radio sceglie una stazione.'
+  },
+  {
+    id: 'amplificatore', topic: 'segnali', title: 'Quanto amplifica il transistor?', card: 'amplificatore-ec', level: 3,
+    goal: 'Un amplificatore a emettitore comune: segnale da 50 mV in ingresso. Scegli la resistenza di collettore per un guadagno tra 3 e 6, senza che l\'uscita si schiacci.',
+    parts: [{ id: 'b', type: 'battery', a: '5,0', b: '5,5', value: 9 }, W('t1', '5,0', '4,0'), W('t2', '4,0', '3,0'), { id: 'r1', type: 'resistor', a: '3,0', b: '3,2', value: 47000 }, { id: 'r2', type: 'resistor', a: '3,2', b: '3,5', value: 10000 },
+      { id: 'q', type: 'npn', b: '3,2', c: '4,1', e: '4,3' }, { id: 're', type: 'resistor', a: '4,3', b: '4,5', value: 1000 }, { id: 'g', type: 'gen', a: '0,2', b: '0,5', value: 0.05, f: 1000, wave: 'sine' }, { id: 'ci', type: 'capacitor', a: '0,2', b: '3,2', value: 1e-5 },
+      W('m1', '0,5', '3,5'), W('m2', '3,5', '4,5'), W('m3', '4,5', '5,5')],
+    probe: '4,1',
+    slot: { id: 's', a: '4,0', b: '4,1', choices: [['1 kΩ', { type: 'resistor', value: 1000 }], ['4,7 kΩ', { type: 'resistor', value: 4700 }], ['22 kΩ', { type: 'resistor', value: 22000 }]] },
+    check: (r, P, run, meas) => {
+      const m = meas('4,1'); const gain = m.amp / 0.05
+      if (m.mean < 1.5) return no(`Guadagno ${gain.toFixed(1).replace('.', ',')}: con 22 kΩ il transistor è saturo, il collettore sta a ${fmtV(m.mean)} e il segnale non ha spazio per muoversi.`)
+      if (gain < 3) return no(`Guadagno ${gain.toFixed(1).replace('.', ',')}: con Rc uguale a Re il guadagno è circa 1.`)
+      return ok(`Guadagno ${gain.toFixed(1).replace('.', ',')}, circa Rc ÷ Re = 4,7. Il collettore sta a ${fmtV(m.mean)}, quasi a metà dei 9 V: c'è spazio per oscillare su e giù.`)
+    },
+    learn: 'In questo amplificatore il guadagno è circa Rc ÷ Re, e l\'uscita è capovolta. Il punto di lavoro deve stare a metà, così il segnale non sbatte contro i limiti.'
+  },
+  {
+    id: 'distorsore', topic: 'segnali', title: 'Un distorsore per chitarra', card: 'diodo', level: 2,
+    goal: 'Vuoi “schiacciare” il segnale allo stesso modo sopra e sotto, come in un pedale distorsore: deve restare tra −1 e +1 V. Che cosa metti verso massa?',
+    parts: [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 3, f: 220, wave: 'sine' }, { id: 'r', type: 'resistor', a: '0,1', b: '3,1', value: 1000 }, W('w', '3,5', '0,5')],
+    probe: '3,1',
+    slot: { id: 's', area: ['3,1', '4,5'], choices: [
+      ['Niente', { parts: [] }],
+      ['Un diodo', { parts: [{ id: 'd1', type: 'diode', a: '3,1', b: '3,5' }] }],
+      ['Due diodi opposti', { parts: [{ id: 'd1', type: 'diode', a: '3,1', b: '3,5' }, W('x1', '3,1', '4,1'), { id: 'd2', type: 'diode', a: '4,5', b: '4,1' }, W('x2', '4,5', '3,5')] }]] },
+    check: (r, P, run, meas) => {
+      const m = meas('3,1')
+      if (m.max > 1 && m.min < -1) return no(`L'onda va da ${fmtV(m.min)} a ${fmtV(m.max)}: senza diodi non viene tagliata.`)
+      if (m.max > 1 || m.min < -1) return no(`Un diodo solo taglia da una parte sola (da ${fmtV(m.min)} a ${fmtV(m.max)}): il suono è distorto in modo asimmetrico.`)
+      return ok(`L'onda resta tra ${fmtV(m.min)} e ${fmtV(m.max)}: ogni diodo conduce oltre circa 0,6–0,7 V, uno per le punte positive e uno per le negative. Ascolta la differenza!`)
+    },
+    learn: 'Tagliare le punte dell\'onda aggiunge nuove armoniche: è il suono della distorsione. Molti pedali per chitarra usano proprio due diodi verso massa.'
   }
 ]

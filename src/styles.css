@@ -233,3 +233,4 @@ button.chip{cursor:pointer;font:inherit}
 .lab-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
 .lab-zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(20,24,33,.9);color:var(--text);font-size:18px;cursor:pointer}
 .lab-zoom button:focus-visible{outline:2px solid var(--accent)}
+.lab-scope{width:100%;height:auto;background:#0B0E14;border:1px solid var(--line);border-radius:12px}

@@ -8,7 +8,10 @@ export const fmtP = (p) => p < 0.001 ? it(p * 1e3, 2) + ' mW' : p < 1 ? it(p * 1
 export const fmtR = (r) => r >= 1e6 ? it(r / 1e6, 1) + ' MΩ' : r >= 1000 ? it(r / 1000, 1) + ' kΩ' : it(r, 0) + ' Ω'
 export const fmtC = (c) => c >= 1e-3 ? it(c * 1e6, 0) + ' µF' : c >= 1e-6 ? it(c * 1e6, 0) + ' µF' : it(c * 1e9, 0) + ' nF'
 
-export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN' }
+export const fmtHz = (f) => f >= 1000 ? it(f / 1000, 1) + ' kHz' : it(f, f < 10 ? 1 : 0) + ' Hz'
+export const fmtL = (l) => l >= 1 ? it(l, 1) + ' H' : it(l * 1000, 1) + ' mH'
+export const WAVES = { sine: 'sinusoide', square: 'quadra', triangle: 'triangolo', saw: 'dente di sega' }
+export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN', gen: 'Generatore di segnali', inductor: 'Bobina', speaker: 'Altoparlante' }
 
 // Stato di un singolo componente: { tone: 'ok'|'off'|'warn'|'bad', title, text }
 export function partState (p, r) {
@@ -48,6 +51,12 @@ export function partState (p, r) {
       const ch = I > 1e-5
       return { tone: ch ? 'warn' : 'ok', title: ch ? 'Si sta caricando' : `Carico a ${fmtV(Math.abs(x.v))}`, text: ch ? `Passano ancora ${fmtI(I)}: mentre la tensione sale, la corrente cala. Tempo tipico: R × C.` : 'Una volta carico non lascia più passare la corrente continua.' }
     }
+    case 'gen':
+      return { tone: 'ok', title: `${WAVES[p.wave || 'sine']}, ${fmtHz(p.f || 1)}`, text: `Produce una tensione che cambia nel tempo: ${fmtV(p.value ?? 1)} di ampiezza${p.offset ? ` attorno a ${fmtV(p.offset)}` : ' attorno allo zero'}. Guarda le forme d'onda nell'oscilloscopio qui sotto.` }
+    case 'inductor':
+      return { tone: 'ok', title: fmtL(p.value), text: 'Si oppone ai cambiamenti di corrente. In continua è quasi un filo; a una frequenza f la sua impedenza è 2π × f × L, quindi cresce con la frequenza.' }
+    case 'speaker':
+      return { tone: I > 0.005 ? 'ok' : 'off', title: I > 0.005 ? 'Suona' : 'Muto', text: 'Una bobina da 8 Ω su una membrana: la corrente che cambia la fa vibrare. Tocca “Ascolta” per sentire che cosa arriva.' }
     case 'npn': {
       if (x.ib < 1e-6) return { tone: 'off', title: 'Spento', text: `Alla base arrivano ${fmtI(x.ib)}: senza corrente di base il transistor non conduce tra collettore ed emettitore.` }
       if (x.vce < 0.3) return { tone: 'ok', title: 'Acceso del tutto', text: `Base: ${fmtI(x.ib)}; collettore: ${fmtI(x.ic)}. Tra collettore ed emettitore restano solo ${fmtV(x.vce)}: fa da interruttore chiuso (saturazione).` }
@@ -60,10 +69,10 @@ export function partState (p, r) {
 // Messaggi generali sul circuito
 export function circuitNotes (parts, r) {
   const notes = []
-  const batts = parts.filter(p => p.type === 'battery')
-  if (!batts.length) return [{ tone: 'off', text: 'Aggiungi una pila: senza qualcosa che “spinga” le cariche, la corrente non scorre.' }]
+  const batts = parts.filter(p => p.type === 'battery' || p.type === 'gen')
+  if (!batts.length) return [{ tone: 'off', text: 'Aggiungi una pila o un generatore: senza qualcosa che “spinga” le cariche, la corrente non scorre.' }]
   const total = batts.reduce((s, b) => s + Math.abs(r.part[b.id]?.i || 0), 0)
-  if (total < 1e-6) {
+  if (total < 1e-6 && !parts.some(p => p.type === 'gen')) {
     const sw = parts.find(p => p.type === 'switch' && !p.on)
     const rev = parts.find(p => (p.type === 'led' || p.type === 'diode') && r.part[p.id]?.v < -0.3)
     notes.push({ tone: 'off', text: sw ? 'L\'interruttore è aperto: il percorso è interrotto.' : rev ? `Il ${NAMES[rev.type]} è montato al contrario e blocca la corrente.` : 'Il circuito è aperto: la corrente deve poter fare un giro completo dal + al − della pila.' })

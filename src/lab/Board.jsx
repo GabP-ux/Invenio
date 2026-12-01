@@ -5,7 +5,7 @@
 import { useRef, useState } from 'preact/hooks'
 import { K } from '../diagrams/kit'
 import { LED_COLORS, LAMP, pins } from './sim'
-import { fmtR, fmtC, fmtV } from './explain'
+import { fmtR, fmtC, fmtV, fmtHz, fmtL, WAVES } from './explain'
 
 const S = 56; const O = 28
 export const pt = (k) => { const [c, r] = k.split(',').map(Number); return [O + c * S, O + r * S] }
@@ -26,6 +26,9 @@ export const valueLabel = (p) => {
     case 'lamp': return (p.value || LAMP.v) + ' V'
     case 'led': return p.color || 'rosso'
     case 'switch': return p.on ? 'chiuso' : 'aperto'
+    case 'gen': return `${fmtHz(p.f || 1)} · ${fmtV(p.value ?? 1)}`
+    case 'inductor': return fmtL(p.value)
+    case 'speaker': return '8 Ω'
     default: return ''
   }
 }
@@ -58,6 +61,9 @@ function Body ({ p, x }) {
     case 'motor': return <g><circle r="12" fill="#1A1F2B" {...st} />
       <g class={I > 0.05 ? (x.i > 0 ? 'k-spin' : 'k-spin-rev') : ''} style={{ '--dur': Math.max(0.15, 0.06 / I) + 's', transformOrigin: 'center', transformBox: 'fill-box' }}><path d="M0 -8 V8 M-8 0 H8" stroke={K.cur} stroke-width="1.4" /></g>
       <text x="0" y="22" text-anchor="middle" fill={K.text} font-size="8" style={T}>M</text></g>
+    case 'gen': return <g><circle r="13" fill="#1A1F2B" {...st} /><path d={p.wave === 'square' ? 'M-8 4 V-4 H0 V4 H8 V-4' : p.wave === 'triangle' ? 'M-8 3 L-4 -4 L0 3 L4 -4 L8 3' : p.wave === 'saw' ? 'M-8 4 L0 -4 V4 L8 -4' : 'M-8 0 C-6 -8 -2 -8 0 0 C2 8 6 8 8 0'} fill="none" stroke={K.light2} stroke-width="1.6" /><text x="-17" y="-9" fill={K.plus} font-size="11" style={T}>+</text></g>
+    case 'inductor': return <path d="M-15 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0" fill="none" stroke={K.ink} stroke-width="1.8" transform="translate(0 2)" />
+    case 'speaker': { const a = Math.min(1, I / 0.1); return <g><path d="M-10 -6 H-3 V6 H-10 Z" fill="#1A1F2B" {...st} /><path d="M-3 -6 L7 -13 V13 L-3 6" fill="#1A1F2B" {...st} />{a > 0.02 && <path class="k-blink" d="M11 -8 Q15 0 11 8 M14 -12 Q20 0 14 12" fill="none" stroke={K.sound} stroke-width="1.4" opacity={0.4 + 0.6 * a} style={{ '--dur': '.6s' }} />}</g> }
     case 'switch': return <g><circle cx="-12" r="2.5" fill={K.ink} /><circle cx="12" r="2.5" fill={K.ink} />
       <path d={p.on ? 'M-12 0 L12 0' : 'M-12 0 L10 -11'} stroke={K.ink} stroke-width="2.2" stroke-linecap="round" class="k-ease" /></g>
     default: return null
@@ -86,8 +92,10 @@ function Part ({ p, x, sel, ghost, W, H }) {
   // l'etichetta va dal lato del banco, così non esce dal bordo
   let lx = mx + nx * 22; let ly = my + ny * 22
   if (lx < 22 || lx > W - 22 || ly < 10 || ly > H - 6) { lx = mx - nx * 22; ly = my - ny * 22 }
+  // sui componenti verticali l'etichetta parte di lato, così non copre il simbolo
+  const vert = Math.abs(nx) > 0.7; const side = lx > mx ? 1 : -1
   // la corrente dentro la pila va dal − al +: il valore riportato è quella erogata dal +
-  const fi = x ? (p.type === 'battery' ? -x.i : x.i) : 0
+  const fi = x ? (p.type === 'battery' || p.type === 'gen' ? -x.i : x.i) : 0
   return <g opacity={ghost ? 0.55 : 1}>
     <g transform={`translate(${mx} ${my}) rotate(${ang})`}>
       {sel && <rect x={-L / 2 - 4} y="-16" width={L + 8} height="32" rx="10" fill={K.el} opacity=".14" />}
@@ -96,7 +104,7 @@ function Part ({ p, x, sel, ghost, W, H }) {
       <Body p={p} x={x} />
     </g>
     {x && <Flow x1={x1} y1={y1} x2={x2} y2={y2} i={fi} />}
-    {lbl && <text x={lx} y={ly + 3} text-anchor="middle" fill={K.text} font-size="10" style={T}>{lbl}</text>}
+    {lbl && <text x={vert ? mx + side * 18 : lx} y={ly + 3} text-anchor={vert ? (side > 0 ? 'start' : 'end') : 'middle'} fill={K.text} font-size="10" style={T}>{lbl}</text>}
     {sel && [[x1, y1], [x2, y2]].map(([X, Y], j) => <circle key={j} cx={X} cy={Y} r="9" fill="none" stroke={K.el} stroke-width="2" />)}
   </g>
 }

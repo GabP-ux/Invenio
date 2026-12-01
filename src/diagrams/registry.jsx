@@ -15,6 +15,7 @@ import * as In from './interfacce'
 import * as Sa from './sensatt2'
 import * as Ra from './radio'
 import * as Ta from './tasselli'
+import * as An from './analogico'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -137,6 +138,14 @@ export const VIS = {
   'interrupt-timer': vis(Ta.InterruptTimer, true),
   memorie: vis(Ta.Memorie, true),
   'raspberry-pi': vis(Ta.RaspberryPi, true),
+  decibel: vis(An.Decibel, true),
+  impedenza: vis(An.Impedenza, true),
+  'filtro-rc': vis(An.FiltroRc, true),
+  'risonanza-lc': vis(An.RisonanzaLc, true),
+  'trigger-schmitt': vis(An.TriggerSchmitt, true),
+  'amplificatore-ec': vis(An.AmplificatoreEc, true),
+  'amplificatore-strumentazione': vis(An.AmplificatoreStrumentazione, true),
+  rumore: vis(An.Rumore, true),
 }
 
 export function Visual ({ k, mode }) {

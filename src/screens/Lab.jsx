@@ -1,9 +1,10 @@
 // Laboratorio: un banco virtuale dove collegare componenti e vedere che cosa succede (e perché),
 // più le sfide "Completa il circuito".
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { Board, valueLabel } from '../lab/Board'
-import { solve, settle, LED_MAX, LAMP } from '../lab/sim'
-import { partState, circuitNotes, NAMES, fmtV, fmtI, fmtP, fmtR } from '../lab/explain'
+import { solve, settle, waves, ampOf, renderAudio, dcop, LED_MAX, LAMP } from '../lab/sim'
+import { playSamples } from '../lab/audio'
+import { partState, circuitNotes, NAMES, fmtV, fmtI, fmtP, fmtR, fmtHz, WAVES } from '../lab/explain'
 import { CHALLENGES, TOPICS } from '../lab/challenges'
 import { Back } from '../components/ui'
 import { route } from '../router'
@@ -14,8 +15,8 @@ const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d 
 const saveJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
 const uid = () => 'p' + Math.random().toString(36).slice(2, 8)
 
-const TOOLS = [['wire', 'Filo'], ['battery', 'Pila'], ['resistor', 'Resistenza'], ['led', 'LED'], ['diode', 'Diodo'], ['lamp', 'Lampadina'], ['motor', 'Motore'], ['switch', 'Interruttore'], ['capacitor', 'Condensatore'], ['npn', 'Transistor']]
-const DEF = { battery: { value: 9 }, resistor: { value: 470 }, led: { color: 'rosso' }, lamp: { value: 6 }, capacitor: { value: 0.001 }, switch: { on: true } }
+const TOOLS = [['wire', 'Filo'], ['battery', 'Pila'], ['resistor', 'Resistenza'], ['led', 'LED'], ['diode', 'Diodo'], ['lamp', 'Lampadina'], ['motor', 'Motore'], ['switch', 'Interruttore'], ['capacitor', 'Condensatore'], ['inductor', 'Bobina'], ['npn', 'Transistor'], ['gen', 'Generatore'], ['speaker', 'Altoparlante']]
+const DEF = { battery: { value: 9 }, resistor: { value: 470 }, led: { color: 'rosso' }, lamp: { value: 6 }, capacitor: { value: 0.001 }, switch: { on: true }, gen: { value: 2, f: 440, wave: 'sine', offset: 0 }, inductor: { value: 0.01 } }
 const RVALS = [10, 47, 100, 220, 330, 470, 1000, 2200, 4700, 10000, 22000, 47000, 100000, 1e6]
 const TONE = { ok: '#7FD08A', warn: '#F0B44C', bad: '#F28C6B', off: '#8C96AA' }
 
@@ -25,26 +26,79 @@ const EXAMPLES = {
   'Partitore': [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('0,1', '3,1'), { id: 'r1', type: 'resistor', a: '3,1', b: '3,3', value: 10000 }, { id: 'r2', type: 'resistor', a: '3,3', b: '3,5', value: 20000 }, W('3,5', '0,5')],
   'Transistor': [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('0,1', '1,1'), W('1,1', '4,1'), { id: 'L', type: 'lamp', a: '4,1', b: '4,3', value: 9 }, { id: 'rb', type: 'resistor', a: '1,1', b: '1,3', value: 4700 }, { id: 'sw', type: 'switch', a: '1,3', b: '1,4', on: true }, W('1,4', '2,4'), { id: 'q', type: 'npn', b: '2,4', c: '4,3', e: '4,5' }, W('4,5', '0,5')],
   'Condensatore': [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, { id: 'sw', type: 'switch', a: '0,1', b: '2,1', on: false }, { id: 'r', type: 'resistor', a: '2,1', b: '5,1', value: 1000 }, { id: 'c', type: 'capacitor', a: '5,1', b: '5,5', value: 0.001 }, W('5,5', '0,5')],
+  'Filtro e suono': [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 2, f: 440, wave: 'square', offset: 0 }, { id: 'r', type: 'resistor', a: '0,1', b: '4,1', value: 1000 }, { id: 'c', type: 'capacitor', a: '4,1', b: '4,5', value: 0.000001 }, W('4,5', '0,5')],
+  'Distorsione': [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 3, f: 220, wave: 'sine', offset: 0 }, { id: 'r', type: 'resistor', a: '0,1', b: '3,1', value: 1000 }, { id: 'd1', type: 'diode', a: '3,1', b: '3,5' }, { id: 'd2', type: 'diode', a: '4,5', b: '4,1' }, W('3,1', '4,1'), W('3,5', '4,5'), W('3,5', '0,5')],
   'Motore': [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, { id: 'sw', type: 'switch', a: '0,1', b: '5,1', on: true }, { id: 'm', type: 'motor', a: '5,1', b: '5,5' }, W('5,5', '0,5')]
 }
 
 // simulazione dal vivo: con i condensatori avanza nel tempo; LED e lampadine troppo sollecitati si bruciano
 function useSim (parts, setParts, resetKey) {
   const [res, setRes] = useState(null)
-  const prev = useRef({})
-  useEffect(() => { prev.current = {} }, [resetKey])
+  const prev = useRef({}); const time = useRef(0)
+  useEffect(() => { prev.current = {}; time.current = 0 }, [resetKey])
+  const sig = parts.map(p => p.type + p.value + (p.a || p.b)).join()
+  useEffect(() => { if (parts.some(p => p.type === 'gen')) prev.current = {} }, [sig])
   useEffect(() => {
+    const g = parts.find(p => p.type === 'gen')
+    // con il generatore il tempo scorre al rallentatore: un periodo ogni 2 secondi
+    const dt = g ? 1 / ((g.f || 1) * 40) : 0.05
+    // con un segnale si parte già dal punto di lavoro (condensatori carichi), come in un circuito acceso da tempo
+    if (g && !prev.current.v) prev.current = dcop(parts)
     const step = () => {
-      const r = solve(parts, prev.current, 0.05); prev.current = r; setRes(r)
+      time.current += dt
+      const r = solve(parts, prev.current, dt, { t: time.current }); prev.current = r; setRes(r)
       const burn = parts.filter(p => !p.burnt && r.part[p.id] && ((p.type === 'led' && Math.abs(r.part[p.id].i) > LED_MAX) || (p.type === 'lamp' && r.part[p.id].p > 2.5 * LAMP.p)))
       if (burn.length) setParts(ps => ps.map(p => burn.some(b => b.id === p.id) ? { ...p, burnt: true } : p))
     }
     step()
-    if (!parts.some(p => p.type === 'capacitor')) return
+    if (!parts.some(p => p.type === 'capacitor' || p.type === 'inductor' || p.type === 'gen')) return
     const t = setInterval(step, 50)
     return () => clearInterval(t)
   }, [parts, resetKey])
   return res
+}
+
+// Oscilloscopio a due canali e ascolto: CH1 è l'uscita del generatore, CH2 il punto scelto
+export function Scope ({ parts, ch2, label2 }) {
+  const g = parts.find(p => p.type === 'gen')
+  const [msg, setMsg] = useState(null)
+  const sig = JSON.stringify(parts.map(p => ({ ...p, burnt: undefined }))) + ch2
+  const w = useMemo(() => g ? waves(parts, [g.a, ch2].filter(Boolean), { periods: 2, settle: 10, steps: 160 }) : null, [sig])
+  if (!g || !w) return null
+  const c1 = w.ch[g.a]; const c2 = ch2 && ch2 !== g.a ? w.ch[ch2] : null
+  const all = [...c1, ...(c2 || [])]; let lo = Math.min(...all, 0); let hi = Math.max(...all, 0)
+  const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad
+  const X = (k) => 8 + k / (c1.length - 1) * 304; const Y = (v) => 10 + (hi - v) / (hi - lo) * 120
+  const path = (a) => a.map((v, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')
+  const a1 = ampOf(c1); const a2 = c2 && ampOf(c2)
+  const db = a2 && a1.amp > 1e-6 ? 20 * Math.log10(Math.max(1e-6, a2.amp) / a1.amp) : null
+  const listen = (k) => {
+    if (g.f < 20 || g.f > 8000) { setMsg('Per sentirlo scegli una frequenza tra 20 Hz e 8 kHz: sotto i 20 Hz l\'orecchio non sente.'); return }
+    setMsg('Preparo il suono…')
+    setTimeout(() => { const b = renderAudio(parts, k, 0.9); setMsg(b && playSamples(b) ? null : 'L\'audio non è disponibile su questo dispositivo.') }, 20)
+  }
+  return (
+    <div class="card lab-insp">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">Oscilloscopio</b><span class="mono muted" style="font-size:11px">2 periodi · {fmtHz(g.f)}</span></div>
+      <svg viewBox="0 0 320 140" class="lab-scope" role="img" aria-label="forme d'onda">
+        {[0, 1, 2, 3, 4].map(k => <path key={k} d={`M${8 + k * 76} 10 V130`} stroke="#1E2430" />)}
+        <path d={`M8 ${Y(0)} H312`} stroke="#3A4252" stroke-dasharray="3 3" />
+        <path d={path(c1)} fill="none" stroke="#FFD27A" stroke-width="1.8" />
+        {c2 && <path d={path(c2)} fill="none" stroke="#8FA8FF" stroke-width="2" />}
+      </svg>
+      <div class="sim-read" style={{ gridTemplateColumns: c2 ? '1fr 1fr 1fr' : '1fr' }}>
+        <div><small style="color:#FFD27A">CH1 generatore</small><b>{fmtV(a1.amp)}</b></div>
+        {c2 && <div><small style="color:#8FA8FF">CH2 {label2 || 'punto scelto'}</small><b>{fmtV(a2.amp)}</b></div>}
+        {c2 && <div><small>CH2 rispetto a CH1</small><b>{db === null ? '—' : (db > 0 ? '+' : '') + db.toFixed(1).replace('.', ',') + ' dB'}</b></div>}
+      </div>
+      {!c2 && <span class="muted" style="font-size:12.5px">Tocca un punto del circuito per vederne la forma d'onda sul secondo canale.</span>}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" onClick={() => listen(g.a)}>Ascolta il generatore</button>
+        {c2 && <button class="btn small primary" onClick={() => listen(ch2)}>Ascolta CH2</button>}
+      </div>
+      {msg && <span class="muted" style="font-size:12.5px">{msg}</span>}
+    </div>
+  )
 }
 
 const Note = ({ tone, children }) => <div class="lab-note" style={{ borderColor: TONE[tone] + '66' }}><span class="dot" style={{ background: TONE[tone] }} /><span>{children}</span></div>
@@ -67,6 +121,13 @@ function Inspector ({ p, res, set, remove }) {
       {p.type === 'capacitor' && chips([[0.00001, '10 µF'], [0.0001, '100 µF'], [0.001, '1000 µF']], p.value, v => set({ value: v }))}
       {p.type === 'lamp' && chips([[3, '3 V'], [6, '6 V'], [9, '9 V'], [12, '12 V'], [24, '24 V']], p.value, v => set({ value: v }))}
       {p.type === 'led' && chips([['rosso', 'Rosso'], ['verde', 'Verde'], ['blu', 'Blu']], p.color || 'rosso', v => set({ color: v }))}
+      {p.type === 'inductor' && chips([[0.001, '1 mH'], [0.01, '10 mH'], [0.1, '100 mH'], [1, '1 H']], p.value, v => set({ value: v }))}
+      {p.type === 'gen' && <>
+        {chips(Object.entries(WAVES), p.wave || 'sine', v => set({ wave: v }))}
+        {chips([1, 5, 50, 220, 440, 1000, 5000].map(f => [f, fmtHz(f)]), p.f, v => set({ f: v }))}
+        <label class="lab-range">Ampiezza <b class="mono">{fmtV(p.value)}</b><input type="range" min="0" max="10" step="0.1" value={p.value} onInput={e => set({ value: +e.currentTarget.value })} /></label>
+        <label class="lab-range">Spostamento (offset) <b class="mono">{fmtV(p.offset || 0)}</b><input type="range" min="-5" max="5" step="0.5" value={p.offset || 0} onInput={e => set({ offset: +e.currentTarget.value })} /></label>
+      </>}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         {p.type === 'switch' && <button class="btn small primary" onClick={() => set({ on: !p.on })}>{p.on ? 'Apri' : 'Chiudi'}</button>}
         {p.type !== 'npn' && p.type !== 'wire' && <button class="btn small" onClick={() => set({ a: p.b, b: p.a })}>Gira</button>}
@@ -106,6 +167,7 @@ function Bench () {
     place([a, b])
   }
   const sp = parts.find(p => p.id === sel)
+  const gen = parts.find(p => p.type === 'gen')
   const hint = !tool ? (sp ? 'Selezionato: trascina un suo capo libero (cerchio blu) per allungarlo, o il componente per spostarlo. Tocca il vuoto per deselezionare.' : 'Trascina da un punto a un altro per stendere un filo. Trascina un componente per spostarlo. Tocca un punto per misurarne la tensione.')
     : tool === 'npn' ? ['Tocca il punto della base (B)', 'Ora il collettore (C)', 'Ora l\'emettitore (E)'][pend.length]
       : pend.length ? 'Ora tocca il secondo punto' : `Trascina dal primo al secondo punto (o tocca i due punti) per la ${NAMES[tool].toLowerCase()}${tool === 'battery' ? ': il primo è il +' : tool === 'led' || tool === 'diode' ? ': il primo è l\'anodo (+)' : ''}`
@@ -113,7 +175,7 @@ function Bench () {
   return (
     <main class="scroll hide-sb lab-main">
       <div class="chips lab-tools">{TOOLS.map(([t, l]) => <button key={t} class={'chip' + (tool === t ? ' on' : '')} aria-pressed={tool === t} onClick={() => { setTool(tool === t ? null : t); setPend([]); setSel(null) }}>{l}</button>)}</div>
-      <div class="mono muted lab-hint">{hint}</div>
+      <div class="mono muted lab-hint">{hint}{gen && !tool ? ' · Animazione rallentata: un periodo ogni 2 secondi.' : ''}</div>
       <Board parts={parts} res={res} sel={sel} pending={pend} probe={probe} cols={12} rows={14} zoom view0={{ x: 0, y: 0, w: 336 }}
         onPoint={onPoint} onLine={onLine}
         onPart={(id) => { setSel(id && id !== sel ? id : null); setProbe(null) }}
@@ -124,6 +186,7 @@ function Bench () {
       </div>
       {probe && res?.v[probe] !== undefined && !sel && <Note tone="ok">Nel punto ci sono {fmtV(res.v[probe])} rispetto al − della pila (la massa).</Note>}
       {sp && <Inspector p={sp} res={res} set={(o) => commit(ps => ps.map(p => p.id === sp.id ? { ...p, ...o } : p))} remove={() => { commit(ps => ps.filter(p => p.id !== sp.id)); setSel(null) }} />}
+      {parts.some(p => p.type === 'gen') && <Scope parts={parts} ch2={probe || parts.find(p => p.type === 'speaker')?.a} label2={probe ? 'punto scelto' : 'altoparlante'} />}
       <div style="display:flex;flex-direction:column;gap:6px">{notes.map((n, j) => <Note key={j} tone={n.tone}>{n.text}</Note>)}</div>
       <div class="section-title" style="margin:6px 0 0">Esempi da cui partire</div>
       <div class="chips">{Object.keys(EXAMPLES).map(k => <button key={k} class="chip" onClick={() => { commit(EXAMPLES[k].map(p => ({ ...p }))); setSel(null); setProbe(null) }}>{k}</button>)}
@@ -183,7 +246,8 @@ function Challenge ({ id }) {
     let r = settle(ps, c.settle || 0)
     const burn = ps.filter(p => (p.type === 'led' && Math.abs(r.part[p.id].i) > LED_MAX) || (p.type === 'lamp' && r.part[p.id].p > 2.5 * LAMP.p))
     if (burn.length) { ps = ps.map(p => burn.includes(p) ? { ...p, burnt: true } : p); r = settle(ps, c.settle || 0) }
-    const v = c.check(r, ps, (f) => settle(f(ps.map(p => ({ ...p }))), c.settle || 0)); setVerdict(v)
+    const meas = (k, patch = {}) => ampOf(waves(ps.map(p => patch[p.id] ? { ...p, ...patch[p.id] } : p), [k], { periods: 2, settle: c.wsettle || 10, steps: c.wsteps || 160 }).ch[k])
+    const v = c.check(r, ps, (f) => settle(f(ps.map(p => ({ ...p }))), c.settle || 0), meas); setVerdict(v)
     if (v.ok) { const d = loadJ(SKEY, {}); d[c.id] = Date.now(); saveJ(SKEY, d) }
   }
   const ix = CHALLENGES.indexOf(c); const next = CHALLENGES[ix + 1]
@@ -193,6 +257,7 @@ function Challenge ({ id }) {
     <main class="scroll hide-sb lab-main">
       <div><b style="font-size:17px">{c.title}</b><p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-2)">{c.goal}</p></div>
       <Board parts={parts} res={ready ? res : null} probe={c.probe} slot={c.slot && choice === null && (c.slot.a || c.slot.area) ? c.slot : null} label={c.title} />
+      {ready && parts.some(p => p.type === 'gen') && <Scope parts={parts} ch2={c.probe} label2="uscita" />}
       {c.slot && <div class="lab-choices">{c.slot.choices.map(([l], j) => <button key={l} class={'chip' + (choice === j ? ' on' : '')} aria-pressed={choice === j} onClick={() => setChoice(j)}>{l}</button>)}</div>}
       {c.param && <label class="lab-range">{c.param.label} <b class="mono">{c.param.fmt(pv)}</b><input type="range" min={c.param.min} max={c.param.max} step={c.param.step} value={pv} onInput={e => setPv(+e.currentTarget.value)} /></label>}
       {ready && !verdict && notes.slice(0, 2).map((n, j) => <Note key={j} tone={n.tone}>{n.text}</Note>)}

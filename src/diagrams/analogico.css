@@ -1,0 +1,5 @@
+/* risonanza LC: l'energia passa dal condensatore alla bobina e ritorna (in controfase) */
+@keyframes lcE{0%,100%{transform:scaleX(var(--a))}50%{transform:scaleX(0)}}
+@keyframes lcM{0%,100%{transform:scaleX(0)}50%{transform:scaleX(var(--a))}}
+.lc-e{transform-box:view-box;animation:lcE 2s ease-in-out infinite}
+.lc-m{transform-box:view-box;animation:lcM 2s ease-in-out infinite}

@@ -27,13 +27,14 @@ areas = [
     {"id": "interfacce", "name": "Interfacce e protocolli di comunicazione", "color": "#A9B8FF", "pack": "cervello"},
     {"id": "display", "name": "Display e LED indirizzabili", "color": "#FF9FD0", "pack": "cervello"},
     {"id": "circuiti-integrati", "name": "Circuiti integrati: amplificatori, timer e logica", "color": "#C3A6FF", "pack": "semiconduttori2"},
+    {"id": "filtri", "name": "Filtri", "color": "#7FD3E8", "pack": "analogico"},
 ]
 
 # Percorso: i livelli in ordine logico (vedi docs/percorso.md). Ogni area appartiene a un livello.
 levels = [
     {"id": "l1", "name": "Fondamenti", "desc": "Che cosa scorre nei fili", "areas": ["fondamenti"]},
     {"id": "l2", "name": "Strumenti", "desc": "Misurare, montare, riparare", "areas": ["strumenti"]},
-    {"id": "l3", "name": "Componenti passivi", "desc": "I mattoni di ogni circuito", "areas": ["resistori", "potenziometri", "condensatori", "induttori", "trasformatori", "cristalli", "protezione", "interruttori"]},
+    {"id": "l3", "name": "Componenti passivi", "desc": "I mattoni di ogni circuito", "areas": ["resistori", "potenziometri", "condensatori", "induttori", "trasformatori", "cristalli", "protezione", "interruttori", "filtri"]},
     {"id": "l4", "name": "Semiconduttori", "desc": "Valvole e rubinetti della corrente", "areas": ["semiconduttori", "opto", "circuiti-integrati"]},
     {"id": "l5", "name": "Collegare", "desc": "Fili, connettori e basette", "areas": ["connettori", "cavi", "prototipazione"]},
     {"id": "l6", "name": "Alimentare", "desc": "Batterie, regolatori, convertitori", "areas": ["pmic", "convertitori", "batterie"]},
@@ -134,6 +135,7 @@ subs = {
     "ferriti": ("induttori", "Perline e anelli di ferrite"),
     "memorie": ("mcu", "Memorie: flash, EEPROM e RAM"),
     "sbc": ("mcu", "Computer a scheda singola"),
+    "filtri-passivi": ("filtri", "Filtri passivi RC e LC"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -196,4 +198,10 @@ principles = [
     {"id": "spettro-diffuso", "name": "Modulazione chirp", "text": "Ogni simbolo è un \"cinguettio\": un tono che sale di frequenza attraverso tutto il canale. Spalmato così, il segnale si riconosce anche quando è più debole del rumore di fondo.", "source": {"title": "Wikipedia – Chirp spread spectrum", "url": "https://en.wikipedia.org/wiki/Chirp_spread_spectrum"}},
     {"id": "interruzione", "name": "Interruzione", "text": "Un evento (un pin che cambia, un timer che scade) ferma per un attimo il programma principale, fa eseguire una breve funzione dedicata e poi lo fa ripartire da dove era.", "source": {"title": "Wikipedia – Interrupt", "url": "https://it.wikipedia.org/wiki/Interrupt"}},
     {"id": "gate-flottante", "name": "Gate flottante", "text": "Un transistor con un elettrodo in più, chiuso dentro un isolante: gli elettroni spinti lì dentro con una tensione alta restano intrappolati per anni anche senza corrente, e cambiano il modo in cui il transistor conduce.", "source": {"title": "Wikipedia – Floating-gate MOSFET", "url": "https://en.wikipedia.org/wiki/Floating-gate_MOSFET"}},
+    {"id": "reattanza", "name": "Reattanza", "text": "Condensatori e bobine si oppongono alla corrente alternata in un modo che dipende dalla frequenza: il condensatore sempre meno quando la frequenza sale, la bobina sempre di più.", "source": {"title": "Wikipedia – Reattanza", "url": "https://it.wikipedia.org/wiki/Reattanza"}},
+    {"id": "risonanza", "name": "Risonanza", "text": "Un sistema che può immagazzinare energia in due forme e passarla dall'una all'altra oscilla a una sua frequenza preferita: spinto proprio a quella frequenza, risponde moltissimo.", "source": {"title": "Wikipedia – Risonanza (fisica)", "url": "https://it.wikipedia.org/wiki/Risonanza_(fisica)"}},
+    {"id": "isteresi", "name": "Isteresi", "text": "Un sistema che scatta a una soglia per salire e a un'altra, più bassa, per scendere: nella fascia tra le due ricorda lo stato precedente e non tremola.", "source": {"title": "Wikipedia – Isteresi", "url": "https://it.wikipedia.org/wiki/Isteresi"}},
+    {"id": "scala-logaritmica", "name": "Scala logaritmica", "text": "Si misura quante volte una grandezza è più grande di un'altra, invece della differenza: ogni passo della scala moltiplica per lo stesso fattore. Anche l'orecchio percepisce così i suoni.", "source": {"title": "Wikipedia – Scala logaritmica", "url": "https://it.wikipedia.org/wiki/Scala_logaritmica"}},
+    {"id": "modo-comune", "name": "Reiezione del modo comune", "text": "Misurando la differenza tra due fili, tutto ciò che arriva uguale su entrambi (come i disturbi della rete elettrica) si cancella.", "source": {"title": "Wikipedia – Common-mode rejection ratio", "url": "https://en.wikipedia.org/wiki/Common-mode_rejection_ratio"}},
+    {"id": "rumore-termico", "name": "Rumore termico", "text": "Gli elettroni in un conduttore si agitano di continuo per via del calore: ne nasce una piccola tensione casuale, presente in ogni circuito, che si somma ai segnali.", "source": {"title": "Wikipedia – Rumore termico", "url": "https://it.wikipedia.org/wiki/Rumore_termico"}},
 ]

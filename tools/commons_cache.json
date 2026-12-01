@@ -71,6 +71,10 @@
   "artist": "Kushagra Keshari",
   "license": "CC BY-SA 4.0"
  },
+ "AD520J.jpg": {
+  "artist": "Mister rf",
+  "license": "CC BY-SA 4.0"
+ },
  "ATMEGA328P-PU.jpg": {
   "artist": "oomlout",
   "license": "CC BY-SA 2.0"
@@ -114,6 +118,10 @@
  "Bench power supply.jpg": {
   "artist": "Derrick Parker",
   "license": "CC0"
+ },
+ "Benchtop LCR meter with attached fixture.JPG": {
+  "artist": "CookMeSomeKai",
+  "license": "CC BY-SA 3.0"
  },
  "Brass crimp-terminal female spade electrical connector.jpg": {
   "artist": "Suyash Dwivedi",
@@ -293,6 +301,10 @@
  },
  "I2C analyze.jpg": {
   "artist": "Martinfred",
+  "license": "CC BY-SA 4.0"
+ },
+ "Ingresso-Uscita filtro RC.jpg": {
+  "artist": "Giacomo Alessandroni",
   "license": "CC BY-SA 4.0"
  },
  "Interrupteur reed.jpg": {
@@ -539,6 +551,10 @@
   "artist": "ToT89",
   "license": "CC BY-SA 4.0"
  },
+ "Sound level meter, DVM85.jpg": {
+  "artist": "Jin Zan",
+  "license": "CC BY-SA 4.0"
+ },
  "SparkFun ACS712 HallSensor 08882-01.jpg": {
   "artist": "SparkFun",
   "license": "CC BY 2.0"
@@ -587,6 +603,10 @@
   "artist": "Scwerllguy",
   "license": "CC BY-SA 3.0"
  },
+ "Tevion MD 85925 - HC14-4530.jpg": {
+  "artist": "Raimond Spekking",
+  "license": "CC BY-SA 4.0"
+ },
  "TexasInstruments 7400 chip, view and element placement.jpg": {
   "artist": "Audrius Meskauskas",
   "license": "CC BY-SA 3.0"
@@ -598,6 +618,14 @@
  "Toroidal inductor.jpg": {
   "artist": "Peripitus",
   "license": "CC BY-SA 4.0"
+ },
+ "Tuned circuit animation 3.gif": {
+  "artist": "Chetvorno",
+  "license": "CC0"
+ },
+ "Tuned circuit of shortwave radio transmitter from 1938.jpg": {
+  "artist": "Original image",
+  "license": "pubblico dominio"
  },
  "Two USB-C connectors being held.jpg": {
   "artist": "Logant547",
@@ -637,6 +665,10 @@
  },
  "Weinmann WM 94051 - board 1 - Microchip 24C02CI-1915.jpg": {
   "artist": "Raimond Spekking",
+  "license": "CC BY-SA 4.0"
+ },
+ "White-noise-zoom-animation.gif": {
+  "artist": "Geek3",
   "license": "CC BY-SA 4.0"
  },
  "XL4015-based CC-CV buck converter modules 01.jpg": {

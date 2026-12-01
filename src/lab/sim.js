@@ -18,6 +18,15 @@ export const LAMP = { v: 6, p: 0.6 } // lampadina da 0,6 W; value = tensione nom
 export const MOTOR_R = 20
 export const BATT_R = 0.1 // resistenza interna della pila
 export const LED_MAX = 0.04 // oltre 40 mA il LED si brucia
+export const GEN_R = 1 // resistenza interna del generatore di segnali
+export const SPEAKER_R = 8
+
+// forma d'onda del generatore: valore istantaneo della tensione (offset + ampiezza × forma)
+export function genV (p, t) {
+  const ph = ((t * (p.f || 1)) % 1 + 1) % 1
+  const w = p.wave === 'square' ? (ph < 0.5 ? 1 : -1) : p.wave === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : p.wave === 'saw' ? 2 * ph - 1 : Math.sin(2 * Math.PI * ph)
+  return (p.offset || 0) + (p.value ?? 1) * w
+}
 
 // esponenziale "addomesticato": oltre una soglia cresce in modo lineare, così Newton non esplode
 const ex = (x) => x > 80 ? Math.exp(80) * (1 + x - 80) : Math.exp(x)
@@ -34,7 +43,10 @@ function bipole (p, vab, ctx) {
     case 'lamp': { const G = p.burnt ? GMIN : LAMP.p / ((p.value || LAMP.v) ** 2); return [vab * G, G] }
     case 'motor': return [vab / MOTOR_R, 1 / MOTOR_R]
     case 'battery': return [(vab - p.value) / BATT_R, 1 / BATT_R]
-    case 'capacitor': { const G = p.value / ctx.dt; return [G * (vab - (ctx.cap[p.id] || 0)), G] }
+    case 'gen': { const e = ctx.dc ? (p.offset || 0) : genV(p, ctx.t); return [(vab - e) / GEN_R, 1 / GEN_R] }
+    case 'speaker': return [vab / SPEAKER_R, 1 / SPEAKER_R]
+    case 'capacitor': { if (ctx.dc) return [vab * GMIN, GMIN]; const G = p.value / ctx.dt; return [G * (vab - (ctx.cap[p.id] || 0)), G] }
+    case 'inductor': { if (ctx.dc) return [vab * 1e3, 1e3]; const G = ctx.dt / p.value; return [G * vab + (ctx.ind[p.id] || 0), G] }
     case 'led':
     case 'diode': {
       if (p.burnt) return [vab * GMIN, GMIN]
@@ -80,17 +92,17 @@ function gauss (A, b) {
 }
 
 // Risolve il circuito. prev: { v: {nodo: volt}, cap: {id: tensione precedente} }, dt in secondi.
-export function solve (parts, prev = {}, dt = 0.02) {
+export function solve (parts, prev = {}, dt = 0.02, opt = {}) {
   const nodes = []; const seen = new Set()
   for (const p of parts) for (const k of pins(p)) if (k && !seen.has(k)) { seen.add(k); nodes.push(k) }
-  const batt = parts.find(p => p.type === 'battery')
+  const batt = parts.find(p => p.type === 'battery') || parts.find(p => p.type === 'gen')
   const ground = batt ? batt.b : nodes[0]
   const free = nodes.filter(k => k !== ground)
   const ix = Object.fromEntries(free.map((k, i) => [k, i]))
   const n = free.length
   const v = free.map(k => prev.v?.[k] ?? 0)
   const V = (k) => k === ground ? 0 : v[ix[k]]
-  const ctx = { dt, cap: prev.cap || {} }
+  const ctx = { dt, cap: prev.cap || {}, ind: prev.ind || {}, t: opt.t || 0, dc: !!opt.dc }
   let converged = false
   for (let it = 0; it < 300 && n; it++) {
     const J = Array.from({ length: n }, () => new Array(n).fill(0)); const F = new Array(n).fill(0)
@@ -119,7 +131,7 @@ export function solve (parts, prev = {}, dt = 0.02) {
     if (mx < 1e-7) { converged = true; break }
   }
   const volts = { [ground]: 0 }; free.forEach((k, i) => { volts[k] = v[i] })
-  const res = { v: volts, ground, converged, part: {}, cap: {} }
+  const res = { v: volts, ground, converged, part: {}, cap: {}, ind: {}, t: ctx.t }
   for (const p of parts) {
     if (p.type === 'npn') {
       const vbe = volts[p.b] - volts[p.e]; const vbc = volts[p.b] - volts[p.c]
@@ -130,7 +142,8 @@ export function solve (parts, prev = {}, dt = 0.02) {
       const [i] = bipole(p, vab, ctx)
       res.part[p.id] = { i, v: vab, p: Math.abs(i * vab) }
       if (p.type === 'capacitor') res.cap[p.id] = vab
-      if (p.type === 'battery') res.part[p.id] = { i: -i, v: vab, p: Math.abs(i * vab) } // corrente erogata dal +
+      if (p.type === 'inductor') res.ind[p.id] = i
+      if (p.type === 'battery' || p.type === 'gen') res.part[p.id] = { i: -i, v: vab, p: Math.abs(i * vab) } // corrente erogata dal +
     }
   }
   return res
@@ -141,4 +154,46 @@ export function settle (parts, seconds = 0) {
   let r = solve(parts, {}, 0.02)
   for (let t = 0; t < seconds; t += 0.02) r = solve(parts, r, 0.02)
   return r
+}
+
+// Punto di lavoro in continua: condensatori aperti, bobine come fili, generatore al suo valore medio.
+// Serve come partenza "a regime" per le simulazioni nel tempo.
+export function dcop (parts) {
+  const r = solve(parts, {}, 1, { dc: true })
+  for (const p of parts) {
+    if (p.type === 'capacitor') r.cap[p.id] = r.v[p.a] - r.v[p.b]
+    if (p.type === 'inductor') r.ind[p.id] = r.part[p.id].i
+  }
+  return r
+}
+
+// Forme d'onda a regime: parte dal punto di lavoro, lascia assestare per qualche periodo
+// e registra gli ultimi. probes: nodi di cui leggere la tensione (rispetto alla massa).
+export function waves (parts, probes, { periods = 2, settle = 8, steps = 160, f } = {}) {
+  const g = parts.find(p => p.type === 'gen'); const fr = f || g?.f || 1
+  const dt = 1 / (fr * steps)
+  let r = dcop(parts); let t = 0
+  const out = { t: [], ch: Object.fromEntries(probes.map(k => [k, []])), dt }
+  const total = (settle + periods) * steps
+  for (let k = 0; k < total; k++) {
+    t += dt; r = solve(parts, r, dt, { t })
+    if (k >= settle * steps) { out.t.push(t); for (const pk of probes) out.ch[pk].push(r.v[pk] ?? 0) }
+  }
+  out.last = r
+  return out
+}
+export const ampOf = (a) => { let mn = Infinity; let mx = -Infinity; let s = 0; for (const x of a) { mn = Math.min(mn, x); mx = Math.max(mx, x); s += x } return { min: mn, max: mx, pp: mx - mn, amp: (mx - mn) / 2, mean: s / (a.length || 1) } }
+
+// Suono: simula il circuito alla frequenza di campionamento audio e restituisce i campioni
+// della tensione nel punto scelto, senza la parte continua, scalati rispetto all'ampiezza del generatore.
+export function renderAudio (parts, probe, seconds = 0.8, sr = 44100, refV = null) {
+  const g = parts.find(p => p.type === 'gen'); if (!g) return null
+  const dt = 1 / sr; const n = Math.floor(seconds * sr); const pre = Math.floor(0.05 * sr)
+  let r = dcop(parts); let t = 0
+  const buf = new Float32Array(n)
+  for (let k = 0; k < n + pre; k++) { t += dt; r = solve(parts, r, dt, { t }); if (k >= pre) buf[k - pre] = r.v[probe] ?? 0 }
+  let m = 0; for (const x of buf) m += x; m /= n
+  const ref = refV || Math.max(0.05, Math.abs(g.value ?? 1))
+  for (let k = 0; k < n; k++) { const fade = Math.min(1, k / 800, (n - k) / 800); buf[k] = Math.max(-1, Math.min(1, (buf[k] - m) / ref * 0.35)) * fade }
+  return buf
 }
