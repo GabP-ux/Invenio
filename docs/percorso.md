@@ -64,6 +64,19 @@ Stato: tutti gli argomenti del piano sono nell'app (116 schede). Le prossime agg
 
 Ogni scheda nuova: testo dalla voce di Wikipedia citata, foto da Wikimedia Commons controllate a occhio, 1–2 domande di quiz, uno schema di funzionamento secondo la skill `invenio-schemi`.
 
+## Piano avanzato (proposta) · 48 argomenti in 6 ondate
+Ogni ondata ha 8 schede e si appoggia su quelle già presenti.
+
+8. **Segnali analogici**: decibel · impedenza · filtro RC (passa-basso e passa-alto) · circuito LC e risonanza · trigger di Schmitt · amplificatore a transistor (emettitore comune) · amplificatore per strumentazione · rumore e rapporto segnale/rumore.
+9. **Potenza e controllo**: gate driver · IGBT · triac e dimmer · relè a stato solido · convertitore buck-boost · inverter · controllo PID · controllo vettoriale dei brushless (FOC).
+10. **Bus e protocolli**: CAN bus · RS-485 e Modbus · 1-Wire · USB (come funziona il protocollo) · I²S audio · Ethernet · Bluetooth Low Energy · MQTT e Internet delle cose.
+11. **Firmware ed elaborazione**: macchine a stati · DMA · RTOS · watchdog · bootloader e aggiornamento del firmware · modalità a basso consumo · DSP e FFT · FPGA.
+12. **Sensori e misure avanzate**: ponte di Wheatstone · anello di corrente 4–20 mA · amplificatore per termocoppia · termocamera (microbolometro) · radar a onde millimetriche · battito cardiaco ottico (PPG) · encoder assoluto · spettrometro miniaturizzato.
+13. **Progettare bene**: protezione dalle scariche (ESD e diodi TVS) · compatibilità elettromagnetica · disegno del circuito stampato (piani di massa) · dissipatori e calcolo termico · tolleranze e declassamento · simulazione SPICE · collaudo e ricerca guasti · marcatura CE e RoHS.
+
+## Laboratorio
+Nei quiz c'è un banco virtuale (`src/lab/`): un simulatore di circuiti (analisi nodale con il metodo di Newton, condensatori nel tempo) con pila, resistenza, LED, diodo, lampadina, motore, interruttore, condensatore e transistor NPN. Ogni componente spiega il suo stato con i numeri, e LED e lampadine sovraccarichi si bruciano. Le sfide "Completa il circuito" (`src/lab/challenges.js`) chiedono di scegliere il pezzo mancante o regolare un valore; ogni sfida si verifica provando tutte le scelte nel simulatore.
+
 ## Percorsi tematici
 Oltre al feed, l'app propone percorsi con un obiettivo concreto (definiti in `tools/content/percorsi.py`): Il tuo primo circuito · Accendere e regolare la luce · Stazione meteo connessa · Far muovere un robot · Un progetto a batteria · Il banco da lavoro · Magneti, bobine e motori · Segnali e logica · Dal sensore al telefono · Schermi e suoni · Un drone che sta in aria · Toccare, pesare, comandare. Ogni passo è una scheda con una riga che spiega perché viene lì; il passo si completa con la spunta "studiato". Quando arrivano schede nuove, si aggiungono ai percorsi adatti o se ne crea uno nuovo.
 

@@ -211,3 +211,20 @@ button.chip{cursor:pointer;font:inherit}
 .path-nav{padding:12px;border-radius:16px;display:flex;flex-direction:column;gap:10px;border-color:var(--pc)}
 .seg-mini{flex:1;max-width:210px}
 .seg-mini button{min-height:34px;font-size:13px;padding:0 8px}
+/* Laboratorio */
+.lab-main{padding:4px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.lab-board{width:100%;height:auto;display:block;background:#0E1117;border:1px solid var(--line);border-radius:18px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.lab-tools{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.lab-tools::-webkit-scrollbar{display:none}
+.lab-chips,.lab-choices{display:flex;flex-wrap:wrap;gap:6px}
+.lab-choices .chip{font-size:13px;padding:8px 12px}
+.chip.on{border-color:var(--accent);background:rgba(143,168,255,.14);color:var(--accent-2)}
+.lab-hint{font-size:11px;min-height:15px}
+.lab-note{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--text-2);background:#11151D;border:1px solid;border-radius:12px;padding:9px 11px}
+.lab-note .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.lab-insp{display:flex;flex-direction:column;gap:10px;padding:14px}
+.lab-range{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#C9CED8}
+.lab-tile{border-color:#FFD27A44}
+.lab-main>*{flex-shrink:0}
+.lab-tools{flex-wrap:nowrap!important}
+.lab-tools .chip{flex-shrink:0}

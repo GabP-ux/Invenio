@@ -11,6 +11,7 @@ import { Quiz } from './screens/Quiz'
 import { Saved } from './screens/Saved'
 import { Settings } from './screens/Settings'
 import { PathPage } from './screens/Paths'
+import { Lab } from './screens/Lab'
 import { state } from './store'
 import { effect } from '@preact/signals'
 
@@ -18,7 +19,7 @@ function App () {
   if (loadError.value) return <div class="shell"><div class="empty">{loadError.value}<div style="margin-top:16px"><button class="btn primary" onClick={() => location.reload()}>Riprova</button></div></div></div>
   if (!index.value || !ready.value) return <div class="shell"><div class="empty mono">invenio…</div></div>
   const { name, params } = current.value
-  const tab = name === 't' || name === 'percorso' ? 'feed' : name
+  const tab = name === 't' || name === 'percorso' ? 'feed' : name === 'lab' ? 'quiz' : name
   let screen
   if (name === 't') screen = <Detail id={params[0]} path={params[1]} />
   else if (name === 'mappa') screen = <MapScreen focus={params[0]} />
@@ -26,6 +27,7 @@ function App () {
   else if (name === 'salvati') screen = <Saved />
   else if (name === 'impostazioni') screen = <Settings />
   else if (name === 'percorso') screen = <PathPage id={params[0]} />
+  else if (name === 'lab') screen = <Lab sub={params[0]} id={params[1]} />
   else screen = <Feed />
   return <div class="shell">{screen}<Nav current={tab} /></div>
 }

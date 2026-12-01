@@ -55,7 +55,7 @@ export const resetProgress = (alsoSaved) => {
     s.seen = {}; s.studied = {}; s.quiz = {}
     if (alsoSaved) { s.saved = {}; s.folders = [] }
   })
-  try { sessionStorage.removeItem('invenio-quiz-session'); localStorage.removeItem('invenio-lampo-best') } catch (e) {}
+  try { sessionStorage.removeItem('invenio-quiz-session'); localStorage.removeItem('invenio-lampo-best'); localStorage.removeItem('invenio-lab-sfide') } catch (e) {}
 }
 
 export const isSaved = (id) => !!state.value.saved[id]

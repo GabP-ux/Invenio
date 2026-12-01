@@ -94,6 +94,14 @@ function Home () {
   const areas = (index.value?.areas || []).map(a => ({ a, n: cardQs(seen.filter(c => c.area === a.id)).length })).filter(x => x.n)
   return (
     <main class="scroll hide-sb" style="padding:4px 16px 20px;display:flex;flex-direction:column;gap:10px">
+      <a class="card mode-tile lab-tile" href="#/lab">
+        <span class="mode-ico" style="background:#2A2414"><Ico d="M9 3v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8M7 14h10" c="#FFD27A" /></span>
+        <span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1">
+          <b style="font-size:15px">Laboratorio</b>
+          <span style="font-size:12.5px;color:var(--text-2);line-height:1.35">Collega pile, resistenze, LED e transistor e guarda che cosa succede, e perché. Con le sfide “Completa il circuito”.</span>
+        </span>
+        <span class="mono" style="font-size:10.5px;white-space:nowrap;align-self:flex-start;color:#FFD27A">NUOVO</span>
+      </a>
       <div class="mono muted" style="font-size:10.5px;letter-spacing:.5px">SCEGLI UNA MODALITÀ · SOLO SULLE {seen.length} SCHEDE CHE HAI VISTO</div>
       {Object.entries(MODES).map(([id, m]) => {
         const n = available(id); const off = id === 'ripasso' ? cardQs(seen).length === 0 : n === 0
@@ -227,7 +235,7 @@ export function Quiz () {
       <h1 style="margin:0;font-family:var(--display);font-size:22px;font-weight:600">Quiz</h1>
     </header>
   )
-  if (!seenCount) return <div class="screen">{header}<div class="empty">Non hai ancora visto nessuna scheda.<br />Scorri il feed: le domande arrivano solo su ciò che conosci.<div style="margin-top:16px"><a class="btn primary" href="#/feed">Vai al feed</a></div></div></div>
+  if (!seenCount) return <div class="screen">{header}<div class="empty">Non hai ancora visto nessuna scheda.<br />Scorri il feed: le domande arrivano solo su ciò che conosci.<div style="margin-top:16px;display:flex;gap:8px;justify-content:center"><a class="btn primary" href="#/feed">Vai al feed</a><a class="btn" href="#/lab">Apri il Laboratorio</a></div></div></div>
   return (
     <div class="screen">
       {header}
