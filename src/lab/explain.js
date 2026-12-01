@@ -1,5 +1,5 @@
 // Il "perché": legge il risultato della simulazione e lo racconta in parole semplici.
-import { LED_COLORS, LAMP, LED_MAX, MOTOR_R } from './sim'
+import { LED_COLORS, LAMP, LED_MAX, MOTOR_R, MOS } from './sim'
 
 const it = (v, d = 2) => (+v.toFixed(d)).toLocaleString('it-IT', { maximumFractionDigits: d })
 export const fmtV = (v) => Math.abs(v) < 0.0005 ? '0 V' : Math.abs(v) < 0.1 ? it(v * 1000, 0) + ' mV' : it(v, Math.abs(v) < 1 ? 2 : 1) + ' V'
@@ -11,7 +11,7 @@ export const fmtC = (c) => c >= 1e-3 ? it(c * 1e6, 0) + ' µF' : c >= 1e-6 ? it(
 export const fmtHz = (f) => f >= 1000 ? it(f / 1000, 1) + ' kHz' : it(f, f < 10 ? 1 : 0) + ' Hz'
 export const fmtL = (l) => l >= 1 ? it(l, 1) + ' H' : it(l * 1000, 1) + ' mH'
 export const WAVES = { sine: 'sinusoide', square: 'quadra', triangle: 'triangolo', saw: 'dente di sega' }
-export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN', gen: 'Generatore di segnali', inductor: 'Bobina', speaker: 'Altoparlante' }
+export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN', gen: 'Generatore di segnali', nmos: 'MOSFET', inductor: 'Bobina', speaker: 'Altoparlante' }
 
 // Stato di un singolo componente: { tone: 'ok'|'off'|'warn'|'bad', title, text }
 export function partState (p, r) {
@@ -57,6 +57,12 @@ export function partState (p, r) {
       return { tone: 'ok', title: fmtL(p.value), text: 'Si oppone ai cambiamenti di corrente. In continua è quasi un filo; a una frequenza f la sua impedenza è 2π × f × L, quindi cresce con la frequenza.' }
     case 'speaker':
       return { tone: I > 0.005 ? 'ok' : 'off', title: I > 0.005 ? 'Suona' : 'Muto', text: 'Una bobina da 8 Ω su una membrana: la corrente che cambia la fa vibrare. Tocca “Ascolta” per sentire che cosa arriva.' }
+    case 'nmos': {
+      const m = MOS[p.model || 'logic']
+      if (x.vgs < m.vth) return { tone: 'off', title: 'Spento', text: `Tra gate e source ci sono ${fmtV(x.vgs)}: sotto la soglia di circa ${it(m.vth, 1)} V il canale non si forma. Il gate non assorbe corrente: conta solo la tensione.` }
+      if (x.vds < 0.3) return { tone: 'ok', title: 'Acceso', text: `Con ${fmtV(x.vgs)} sul gate il canale è aperto del tutto: passano ${fmtI(x.id)} e tra drain e source restano ${fmtV(x.vds)}, scalda ${fmtP(x.p)}.` }
+      return { tone: x.p > 0.5 ? 'bad' : 'warn', title: 'A metà', text: `Il gate (${fmtV(x.vgs)}) è appena sopra la soglia: il MOSFET lascia passare ${fmtI(x.id)} ma con ${fmtV(x.vds)} ai capi, e scalda ${fmtP(x.p)}. Serve più tensione sul gate o un MOSFET logic level.` }
+    }
     case 'npn': {
       if (x.ib < 1e-6) return { tone: 'off', title: 'Spento', text: `Alla base arrivano ${fmtI(x.ib)}: senza corrente di base il transistor non conduce tra collettore ed emettitore.` }
       if (x.vce < 0.3) return { tone: 'ok', title: 'Acceso del tutto', text: `Base: ${fmtI(x.ib)}; collettore: ${fmtI(x.ic)}. Tra collettore ed emettitore restano solo ${fmtV(x.vce)}: fa da interruttore chiuso (saturazione).` }

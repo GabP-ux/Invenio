@@ -10,7 +10,7 @@ import { fmtR, fmtC, fmtV, fmtHz, fmtL, WAVES } from './explain'
 const S = 56; const O = 28
 export const pt = (k) => { const [c, r] = k.split(',').map(Number); return [O + c * S, O + r * S] }
 export const key = (c, r) => c + ',' + r
-export const pinKeys = (p) => p.type === 'npn' ? ['b', 'c', 'e'] : ['a', 'b']
+export const pinKeys = (p) => p.type === 'npn' ? ['b', 'c', 'e'] : p.type === 'nmos' ? ['g', 'd', 's'] : ['a', 'b']
 const T = { fontFamily: 'JetBrains Mono, monospace' }
 const AR = 392 / 336 // proporzioni della finestra quando si può fare lo zoom
 
@@ -71,15 +71,17 @@ function Body ({ p, x }) {
 }
 
 function Part ({ p, x, sel, ghost, W, H }) {
-  if (p.type === 'npn') {
-    const P = [pt(p.b), pt(p.c), pt(p.e)]
+  if (p.type === 'npn' || p.type === 'nmos') {
+    const mos = p.type === 'nmos'
+    const P = mos ? [pt(p.g), pt(p.d), pt(p.s)] : [pt(p.b), pt(p.c), pt(p.e)]
     const cx = (P[0][0] + P[1][0] + P[2][0]) / 3; const cy = (P[0][1] + P[1][1] + P[2][1]) / 3
     return <g opacity={ghost ? 0.55 : 1}>
       {P.map(([X, Y], j) => <path key={j} d={`M${X} ${Y} L${cx} ${cy}`} stroke={K.wire} stroke-width="1.8" />)}
-      {x && <g><Flow x1={P[0][0]} y1={P[0][1]} x2={cx} y2={cy} i={x.ib} /><Flow x1={P[1][0]} y1={P[1][1]} x2={cx} y2={cy} i={x.ic} /><Flow x1={cx} y1={cy} x2={P[2][0]} y2={P[2][1]} i={x.ie} /></g>}
+      {x && !mos && <g><Flow x1={P[0][0]} y1={P[0][1]} x2={cx} y2={cy} i={x.ib} /><Flow x1={P[1][0]} y1={P[1][1]} x2={cx} y2={cy} i={x.ic} /><Flow x1={cx} y1={cy} x2={P[2][0]} y2={P[2][1]} i={x.ie} /></g>}
+      {x && mos && <g><Flow x1={P[1][0]} y1={P[1][1]} x2={cx} y2={cy} i={x.id} /><Flow x1={cx} y1={cy} x2={P[2][0]} y2={P[2][1]} i={x.id} /></g>}
       <circle cx={cx} cy={cy} r="14" fill="#1A1F2B" stroke={sel ? K.el : K.ink} stroke-width={sel ? 2.4 : 1.6} />
-      <text x={cx} y={cy + 3} text-anchor="middle" fill={K.ink} font-size="8" style={T}>NPN</text>
-      {[['B', 0], ['C', 1], ['E', 2]].map(([l, j]) => { const [X, Y] = P[j]; const dx = X - cx; const dy = Y - cy; const d = Math.hypot(dx, dy) || 1; return <text key={l} x={cx + dx / d * 24} y={cy + dy / d * 24 + 3} text-anchor="middle" fill={K.cur} font-size="9" style={T}>{l}</text> })}
+      <text x={cx} y={cy + 3} text-anchor="middle" fill={K.ink} font-size="8" style={T}>{mos ? 'MOS' : 'NPN'}</text>
+      {(mos ? [['G', 0], ['D', 1], ['S', 2]] : [['B', 0], ['C', 1], ['E', 2]]).map(([l, j]) => { const [X, Y] = P[j]; const dx = X - cx; const dy = Y - cy; const d = Math.hypot(dx, dy) || 1; return <text key={l} x={cx + dx / d * 24} y={cy + dy / d * 24 + 3} text-anchor="middle" fill={K.cur} font-size="9" style={T}>{l}</text> })}
       {sel && P.map(([X, Y], j) => <circle key={'h' + j} cx={X} cy={Y} r="8" fill="none" stroke={K.el} stroke-width="2" />)}
     </g>
   }
@@ -93,7 +95,7 @@ function Part ({ p, x, sel, ghost, W, H }) {
   let lx = mx + nx * 22; let ly = my + ny * 22
   if (lx < 22 || lx > W - 22 || ly < 10 || ly > H - 6) { lx = mx - nx * 22; ly = my - ny * 22 }
   // sui componenti verticali l'etichetta parte di lato, così non copre il simbolo
-  const vert = Math.abs(nx) > 0.7; const side = lx > mx ? 1 : -1
+  const vert = Math.abs(nx) > 0.7; const side = vert ? (mx < W / 2 ? 1 : -1) : (lx > mx ? 1 : -1)
   // la corrente dentro la pila va dal − al +: il valore riportato è quella erogata dal +
   const fi = x ? (p.type === 'battery' || p.type === 'gen' ? -x.i : x.i) : 0
   return <g opacity={ghost ? 0.55 : 1}>
@@ -134,7 +136,7 @@ export function Board ({ parts, res, sel, pending = [], probe, slot, onPoint, on
     let bp = null; let bpd = 1e9
     for (const p of parts) {
       let d
-      if (p.type === 'npn') { const P3 = [pt(p.b), pt(p.c), pt(p.e)]; d = Math.hypot((P3[0][0] + P3[1][0] + P3[2][0]) / 3 - q.x, (P3[0][1] + P3[1][1] + P3[2][1]) / 3 - q.y) - 6 } else {
+      if (p.type === 'npn' || p.type === 'nmos') { const P3 = pinKeys(p).map(k => pt(p[k])); d = Math.hypot((P3[0][0] + P3[1][0] + P3[2][0]) / 3 - q.x, (P3[0][1] + P3[1][1] + P3[2][1]) / 3 - q.y) - 6 } else {
         const [x1, y1] = pt(p.a); const [x2, y2] = pt(p.b); const dx = x2 - x1; const dy = y2 - y1
         const t = Math.max(0, Math.min(1, ((q.x - x1) * dx + (q.y - y1) * dy) / (dx * dx + dy * dy || 1)))
         d = Math.hypot(x1 + t * dx - q.x, y1 + t * dy - q.y) + (t < 0.2 || t > 0.8 ? 8 : 0)

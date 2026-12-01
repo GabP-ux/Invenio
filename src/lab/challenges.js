@@ -5,7 +5,7 @@ import { fmtI, fmtV, fmtR, fmtP, fmtHz } from './explain'
 const W = (id, a, b) => ({ id, type: 'wire', a, b })
 const ok = (why) => ({ ok: true, why }); const no = (why) => ({ ok: false, why })
 
-export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono']]
+export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono'], ['potenza', 'Potenza e MOSFET']]
 const ntc = (t) => Math.round(10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)))
 
 export const CHALLENGES = [
@@ -373,5 +373,47 @@ export const CHALLENGES = [
       return ok(`L'onda resta tra ${fmtV(m.min)} e ${fmtV(m.max)}: ogni diodo conduce oltre circa 0,6–0,7 V, uno per le punte positive e uno per le negative. Ascolta la differenza!`)
     },
     learn: 'Tagliare le punte dell\'onda aggiunge nuove armoniche: è il suono della distorsione. Molti pedali per chitarra usano proprio due diodi verso massa.'
+  },
+  {
+    id: 'mosfet-pin', topic: 'potenza', title: 'Quale MOSFET per un pin da 3,3 V?', card: 'gate-driver', level: 2,
+    goal: 'Il pin del microcontrollore dà 3,3 V al gate. Il MOSFET deve far girare il motore (circa 300 mA) scaldando meno di mezzo watt. Quale scegli?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 6 }, W('w1', '0,1', '4,1'), { id: 'm', type: 'motor', a: '4,1', b: '4,3' }, { id: 'q', type: 'nmos', g: '2,4', d: '4,3', s: '4,5', model: 'std' }, W('w2', '4,5', '0,5'), { id: 'pin', type: 'battery', a: '1,3', b: '1,5', value: 3.3 }, W('w3', '1,5', '0,5'), { id: 'rg', type: 'resistor', a: '1,3', b: '2,4', value: 100 }],
+    slot: { id: 's', choices: [['Standard (soglia 4 V)', { patch: { q: { model: 'std' } } }], ['Logic level (soglia 1,5 V)', { patch: { q: { model: 'logic' } } }]] },
+    check: (r) => {
+      const q = r.part.q; const im = r.part.m.i
+      if (im < 0.25) return no(`Il motore riceve ${fmtI(im)}: con 3,3 V il gate non arriva alla soglia di un MOSFET standard, che si accende bene solo con circa 10 V.`)
+      return ok(`Il motore riceve ${fmtI(im)} e il MOSFET scalda solo ${fmtP(q.p)}: un MOSFET logic level è pensato per accendersi del tutto con 3,3–5 V sul gate.`)
+    },
+    learn: 'Il gate di un MOSFET non assorbe corrente in continua: conta la tensione. Sotto la soglia è spento, poco sopra è "a metà" e scalda, ben sopra è un interruttore chiuso.'
+  },
+  {
+    id: 'ricircolo', topic: 'potenza', title: 'Il diodo che protegge il MOSFET', card: 'rele', level: 3,
+    goal: 'Il MOSFET accende e spegne la bobina di un relè 10 volte al secondo. Al momento dello spegnimento il drain non deve superare 30 V. Che cosa metti accanto alla bobina?',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 12 }, W('w1', '0,1', '3,1'), { id: 'L', type: 'inductor', a: '3,1', b: '3,2', value: 0.1 }, { id: 'rl', type: 'resistor', a: '3,2', b: '3,3', value: 50 }, { id: 'q', type: 'nmos', g: '1,3', d: '3,3', s: '3,5', model: 'logic' }, { id: 'g', type: 'gen', a: '1,3', b: '1,5', value: 2.5, offset: 2.5, f: 10, wave: 'square' }, W('w2', '0,5', '1,5'), W('w3', '1,5', '3,5')],
+    probe: '3,3', wsettle: 2, wsteps: 400,
+    slot: { id: 's', area: ['3,1', '4,3'], choices: [
+      ['Niente', { parts: [] }],
+      ['Diodo con il catodo verso il +', { parts: [W('x1', '3,1', '4,1'), { id: 'd', type: 'diode', a: '4,3', b: '4,1' }, W('x2', '3,3', '4,3')] }],
+      ['Diodo con l\'anodo verso il +', { parts: [W('x1', '3,1', '4,1'), { id: 'd', type: 'diode', a: '4,1', b: '4,3' }, W('x2', '3,3', '4,3')] }]] },
+    check: (r, P, run, meas) => {
+      const m = meas('3,3')
+      if (m.min > 5) return no('Il diodo girato conduce appena il MOSFET si accende: crea un cortocircuito tra + e MOSFET, e la bobina non si attiva.')
+      if (m.max > 30) return no(`Allo spegnimento il drain sale a oltre ${Math.round(m.max)} V: la bobina non vuole che la corrente si fermi di colpo e alza la tensione finché non trova una strada. Nella realtà il MOSFET si rompe.`)
+      return ok(`Il drain arriva al massimo a ${fmtV(m.max)}: allo spegnimento la corrente della bobina gira nel diodo e si spegne piano, invece di creare un picco.`)
+    },
+    learn: 'Ogni carico induttivo (relè, motori, solenoidi) va spento con un diodo di ricircolo in parallelo, montato al contrario rispetto all\'alimentazione.'
+  },
+  {
+    id: 'buck', topic: 'potenza', title: 'Da 12 V a 5 V con un buck', card: 'convertitore-buck', level: 2,
+    goal: 'L\'interruttore del convertitore si apre e si chiude 50 000 volte al secondo tra 0 e 12 V; bobina e condensatore fanno la media. Regola il duty cycle perché l\'uscita stia tra 4,7 e 5,3 V.',
+    parts: [{ id: 'g', type: 'gen', a: '0,1', b: '0,5', value: 6, offset: 6, f: 50000, wave: 'square', duty: 0.3 }, { id: 'L', type: 'inductor', a: '0,1', b: '3,1', value: 1e-4 }, { id: 'c', type: 'capacitor', a: '3,1', b: '3,5', value: 1e-4 }, W('w1', '3,1', '5,1'), { id: 'load', type: 'resistor', a: '5,1', b: '5,5', value: 10 }, W('w2', '5,5', '3,5'), W('w3', '3,5', '0,5')],
+    probe: '3,1', wsettle: 600, wsteps: 60,
+    param: { id: 'g', key: 'duty', label: 'Duty cycle (tempo acceso)', min: 0.1, max: 0.9, step: 0.02, init: 0.3, fmt: (d) => Math.round(d * 100) + '%' },
+    check: (r, P, run, meas) => {
+      const m = meas('3,1'); const d = P.find(p => p.id === 'g').duty
+      if (m.mean < 4.7 || m.mean > 5.3) return no(`L'uscita è a ${fmtV(m.mean)}: in un buck vale circa duty × 12 V. Per 5 V serve circa il 42%, un po' di più per le perdite.`)
+      return ok(`${fmtV(m.mean)} con il ${Math.round(d * 100)}%: 12 V × ${Math.round(d * 100)}% ≈ ${fmtV(12 * d)}, meno le perdite. L'ondulazione residua è di soli ${Math.round(m.pp * 1000)} mV.`)
+    },
+    learn: 'Un buck non brucia la tensione in più come un regolatore lineare: la “fa a fette” e la media con bobina e condensatore, sprecando pochissimo.'
   }
 ]

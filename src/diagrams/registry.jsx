@@ -16,6 +16,7 @@ import * as Sa from './sensatt2'
 import * as Ra from './radio'
 import * as Ta from './tasselli'
 import * as An from './analogico'
+import * as Po from './potenza'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -146,6 +147,14 @@ export const VIS = {
   'amplificatore-ec': vis(An.AmplificatoreEc, true),
   'amplificatore-strumentazione': vis(An.AmplificatoreStrumentazione, true),
   rumore: vis(An.Rumore, true),
+  'gate-driver': vis(Po.GateDriver, true),
+  igbt: vis(Po.Igbt, true),
+  triac: vis(Po.Triac, true),
+  ssr: vis(Po.Ssr, true),
+  'buck-boost': vis(Po.BuckBoost, true),
+  inverter: vis(Po.Inverter, true),
+  pid: vis(Po.Pid, true),
+  foc: vis(Po.Foc, true),
 }
 
 export function Visual ({ k, mode }) {

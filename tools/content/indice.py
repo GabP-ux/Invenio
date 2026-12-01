@@ -136,6 +136,12 @@ subs = {
     "memorie": ("mcu", "Memorie: flash, EEPROM e RAM"),
     "sbc": ("mcu", "Computer a scheda singola"),
     "filtri-passivi": ("filtri", "Filtri passivi RC e LC"),
+    "gate-driver": ("pmic", "Gate driver"),
+    "igbt": ("semiconduttori", "Transistor IGBT"),
+    "tiristori": ("semiconduttori", "Tiristori: SCR e TRIAC"),
+    "ssr": ("interruttori", "Relè a stato solido"),
+    "inverter": ("convertitori", "Inverter DC-AC"),
+    "controllo": ("mcu", "Algoritmi di controllo"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -204,4 +210,6 @@ principles = [
     {"id": "scala-logaritmica", "name": "Scala logaritmica", "text": "Si misura quante volte una grandezza è più grande di un'altra, invece della differenza: ogni passo della scala moltiplica per lo stesso fattore. Anche l'orecchio percepisce così i suoni.", "source": {"title": "Wikipedia – Scala logaritmica", "url": "https://it.wikipedia.org/wiki/Scala_logaritmica"}},
     {"id": "modo-comune", "name": "Reiezione del modo comune", "text": "Misurando la differenza tra due fili, tutto ciò che arriva uguale su entrambi (come i disturbi della rete elettrica) si cancella.", "source": {"title": "Wikipedia – Common-mode rejection ratio", "url": "https://en.wikipedia.org/wiki/Common-mode_rejection_ratio"}},
     {"id": "rumore-termico", "name": "Rumore termico", "text": "Gli elettroni in un conduttore si agitano di continuo per via del calore: ne nasce una piccola tensione casuale, presente in ogni circuito, che si somma ai segnali.", "source": {"title": "Wikipedia – Rumore termico", "url": "https://it.wikipedia.org/wiki/Rumore_termico"}},
+    {"id": "taglio-di-fase", "name": "Controllo a taglio di fase", "text": "Invece di abbassare la tensione alternata, si decide in quale punto di ogni semionda accendere l'interruttore: più tardi si accende, meno energia arriva al carico.", "source": {"title": "Wikipedia – Phase-fired controller", "url": "https://en.wikipedia.org/wiki/Phase-fired_controller"}},
+    {"id": "campo-rotante", "name": "Campo magnetico rotante", "text": "Tre bobine disposte a 120° e alimentate con tre correnti sfasate creano un campo magnetico che gira in tondo: un magnete o un rotore lo inseguono.", "source": {"title": "Wikipedia – Campo magnetico rotante", "url": "https://it.wikipedia.org/wiki/Campo_magnetico_rotante"}},
 ]

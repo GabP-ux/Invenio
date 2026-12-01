@@ -24,7 +24,7 @@ export const SPEAKER_R = 8
 // forma d'onda del generatore: valore istantaneo della tensione (offset + ampiezza × forma)
 export function genV (p, t) {
   const ph = ((t * (p.f || 1)) % 1 + 1) % 1
-  const w = p.wave === 'square' ? (ph < 0.5 ? 1 : -1) : p.wave === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : p.wave === 'saw' ? 2 * ph - 1 : Math.sin(2 * Math.PI * ph)
+  const w = p.wave === 'square' ? (ph < (p.duty ?? 0.5) ? 1 : -1) : p.wave === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : p.wave === 'saw' ? 2 * ph - 1 : Math.sin(2 * Math.PI * ph)
   return (p.offset || 0) + (p.value ?? 1) * w
 }
 
@@ -32,7 +32,23 @@ export function genV (p, t) {
 const ex = (x) => x > 80 ? Math.exp(80) * (1 + x - 80) : Math.exp(x)
 const dex = (x) => x > 80 ? Math.exp(80) : Math.exp(x)
 
-export const pins = (p) => p.type === 'npn' ? [p.b, p.c, p.e] : [p.a, p.b]
+export const pins = (p) => p.type === 'npn' ? [p.b, p.c, p.e] : p.type === 'nmos' ? [p.g, p.d, p.s] : [p.a, p.b]
+// MOSFET a canale N (modello quadratico semplice): 'logic' si accende già con 3,3 V, 'std' vuole circa 10 V
+export const MOS = { logic: { vth: 1.5, k: 4, name: 'logic level (soglia 1,5 V)' }, std: { vth: 4, k: 4, name: 'standard (soglia 4 V)' } }
+const LAMBDA = 0.01
+function mos0 (vgs, vds, m) {
+  // soglia "ammorbidita" per aiutare la convergenza: sotto soglia la corrente scende in fretta ma con continuità
+  const n = 0.05; const z = (vgs - m.vth) / n
+  const vov = z > 30 ? vgs - m.vth : n * Math.log1p(Math.exp(z)); const dv = z > 30 ? 1 : 1 / (1 + Math.exp(-z))
+  if (vds < vov) return { id: m.k * (vov * vds - vds * vds / 2), gm: m.k * vds * dv, gds: m.k * (vov - vds) + 1e-9 }
+  return { id: m.k / 2 * vov * vov * (1 + LAMBDA * vds), gm: m.k * vov * (1 + LAMBDA * vds) * dv, gds: m.k / 2 * vov * vov * LAMBDA + 1e-9 }
+}
+// corrente da drain a source, con le derivate rispetto a vgs e vds (anche con vds negativa)
+function mosfet (vgs, vds, m) {
+  if (vds >= 0) return mos0(vgs, vds, m)
+  const r = mos0(vgs - vds, -vds, m)
+  return { id: -r.id, gm: -r.gm, gds: r.gm + r.gds }
+}
 
 // corrente da a verso b dentro un bipolo e sua derivata rispetto a vab
 function bipole (p, vab, ctx) {
@@ -109,7 +125,13 @@ export function solve (parts, prev = {}, dt = 0.02, opt = {}) {
     const addF = (k, val) => { if (k !== ground) F[ix[k]] += val }
     const addJ = (k, j, val) => { if (k !== ground && j !== ground) J[ix[k]][ix[j]] += val }
     for (const p of parts) {
-      if (p.type === 'npn') {
+      if (p.type === 'nmos') {
+        const t = mosfet(V(p.g) - V(p.s), V(p.d) - V(p.s), MOS[p.model || 'logic'])
+        addF(p.d, t.id); addF(p.s, -t.id)
+        const dd = [[p.g, t.gm], [p.d, t.gds], [p.s, -t.gm - t.gds]]
+        for (const [k, g] of dd) { addJ(p.d, k, g); addJ(p.s, k, -g) }
+        addF(p.g, GMIN * (V(p.g) - V(p.s))); addJ(p.g, p.g, GMIN); addJ(p.g, p.s, -GMIN); addJ(p.s, p.s, GMIN); addJ(p.s, p.g, -GMIN)
+      } else if (p.type === 'npn') {
         const vbe = V(p.b) - V(p.e); const vbc = V(p.b) - V(p.c)
         const t = npn(vbe, vbc)
         // derivata di vbe: +B −E ; di vbc: +B −C
@@ -133,7 +155,11 @@ export function solve (parts, prev = {}, dt = 0.02, opt = {}) {
   const volts = { [ground]: 0 }; free.forEach((k, i) => { volts[k] = v[i] })
   const res = { v: volts, ground, converged, part: {}, cap: {}, ind: {}, t: ctx.t }
   for (const p of parts) {
-    if (p.type === 'npn') {
+    if (p.type === 'nmos') {
+      const vgs = volts[p.g] - volts[p.s]; const vds = volts[p.d] - volts[p.s]
+      const t = mosfet(vgs, vds, MOS[p.model || 'logic'])
+      res.part[p.id] = { id: t.id, vgs, vds, p: Math.abs(t.id * vds) }
+    } else if (p.type === 'npn') {
       const vbe = volts[p.b] - volts[p.e]; const vbc = volts[p.b] - volts[p.c]
       const t = npn(vbe, vbc)
       res.part[p.id] = { ib: t.ib, ic: t.ic, ie: t.ib + t.ic, vbe, vce: volts[p.c] - volts[p.e], p: t.ic * (volts[p.c] - volts[p.e]) + t.ib * vbe }

@@ -15,7 +15,7 @@ const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d 
 const saveJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
 const uid = () => 'p' + Math.random().toString(36).slice(2, 8)
 
-const TOOLS = [['wire', 'Filo'], ['battery', 'Pila'], ['resistor', 'Resistenza'], ['led', 'LED'], ['diode', 'Diodo'], ['lamp', 'Lampadina'], ['motor', 'Motore'], ['switch', 'Interruttore'], ['capacitor', 'Condensatore'], ['inductor', 'Bobina'], ['npn', 'Transistor'], ['gen', 'Generatore'], ['speaker', 'Altoparlante']]
+const TOOLS = [['wire', 'Filo'], ['battery', 'Pila'], ['resistor', 'Resistenza'], ['led', 'LED'], ['diode', 'Diodo'], ['lamp', 'Lampadina'], ['motor', 'Motore'], ['switch', 'Interruttore'], ['capacitor', 'Condensatore'], ['inductor', 'Bobina'], ['npn', 'Transistor'], ['nmos', 'MOSFET'], ['gen', 'Generatore'], ['speaker', 'Altoparlante']]
 const DEF = { battery: { value: 9 }, resistor: { value: 470 }, led: { color: 'rosso' }, lamp: { value: 6 }, capacitor: { value: 0.001 }, switch: { on: true }, gen: { value: 2, f: 440, wave: 'sine', offset: 0 }, inductor: { value: 0.01 } }
 const RVALS = [10, 47, 100, 220, 330, 470, 1000, 2200, 4700, 10000, 22000, 47000, 100000, 1e6]
 const TONE = { ok: '#7FD08A', warn: '#F0B44C', bad: '#F28C6B', off: '#8C96AA' }
@@ -59,11 +59,11 @@ function useSim (parts, setParts, resetKey) {
 }
 
 // Oscilloscopio a due canali e ascolto: CH1 è l'uscita del generatore, CH2 il punto scelto
-export function Scope ({ parts, ch2, label2 }) {
+export function Scope ({ parts, ch2, label2, settle = 10, steps = 160 }) {
   const g = parts.find(p => p.type === 'gen')
   const [msg, setMsg] = useState(null)
   const sig = JSON.stringify(parts.map(p => ({ ...p, burnt: undefined }))) + ch2
-  const w = useMemo(() => g ? waves(parts, [g.a, ch2].filter(Boolean), { periods: 2, settle: 10, steps: 160 }) : null, [sig])
+  const w = useMemo(() => g ? waves(parts, [g.a, ch2].filter(Boolean), { periods: 2, settle, steps }) : null, [sig])
   if (!g || !w) return null
   const c1 = w.ch[g.a]; const c2 = ch2 && ch2 !== g.a ? w.ch[ch2] : null
   const all = [...c1, ...(c2 || [])]; let lo = Math.min(...all, 0); let hi = Math.max(...all, 0)
@@ -86,9 +86,10 @@ export function Scope ({ parts, ch2, label2 }) {
         <path d={path(c1)} fill="none" stroke="#FFD27A" stroke-width="1.8" />
         {c2 && <path d={path(c2)} fill="none" stroke="#8FA8FF" stroke-width="2" />}
       </svg>
-      <div class="sim-read" style={{ gridTemplateColumns: c2 ? '1fr 1fr 1fr' : '1fr' }}>
-        <div><small style="color:#FFD27A">CH1 generatore</small><b>{fmtV(a1.amp)}</b></div>
-        {c2 && <div><small style="color:#8FA8FF">CH2 {label2 || 'punto scelto'}</small><b>{fmtV(a2.amp)}</b></div>}
+      <div class="sim-read" style={{ gridTemplateColumns: c2 ? '1fr 1fr' : '1fr' }}>
+        <div><small style="color:#FFD27A">CH1 generatore: ampiezza</small><b>{fmtV(a1.amp)}</b></div>
+        {c2 && <div><small style="color:#8FA8FF">CH2 {label2 || 'punto scelto'}: ampiezza</small><b>{fmtV(a2.amp)}</b></div>}
+        {c2 && <div><small style="color:#8FA8FF">CH2: valore medio</small><b>{fmtV(a2.mean)}</b></div>}
         {c2 && <div><small>CH2 rispetto a CH1</small><b>{db === null ? '—' : (db > 0 ? '+' : '') + db.toFixed(1).replace('.', ',') + ' dB'}</b></div>}
       </div>
       {!c2 && <span class="muted" style="font-size:12.5px">Tocca un punto del circuito per vederne la forma d'onda sul secondo canale.</span>}
@@ -113,7 +114,8 @@ function Inspector ({ p, res, set, remove }) {
         {st && <span class="mono" style={{ fontSize: '12px', color: TONE[st.tone] }}>{st.title}</span>}
       </div>
       {st && <p style="margin:0;font-size:13px;line-height:1.45;color:var(--text-2)">{st.text}</p>}
-      {x && (p.type === 'npn'
+      {x && p.type === 'nmos' && <div class="sim-read" style="grid-template-columns:repeat(3,1fr)"><div><small>gate-source</small><b>{fmtV(x.vgs)}</b></div><div><small>corrente</small><b>{fmtI(x.id)}</b></div><div><small>scalda</small><b>{fmtP(x.p)}</b></div></div>}
+      {x && p.type !== 'nmos' && (p.type === 'npn'
         ? <div class="sim-read" style="grid-template-columns:repeat(3,1fr)"><div><small>base</small><b>{fmtI(x.ib)}</b></div><div><small>collettore</small><b>{fmtI(x.ic)}</b></div><div><small>tra C ed E</small><b>{fmtV(x.vce)}</b></div></div>
         : <div class="sim-read" style="grid-template-columns:repeat(3,1fr)"><div><small>tensione</small><b>{fmtV(Math.abs(x.v))}</b></div><div><small>corrente</small><b>{fmtI(x.i)}</b></div><div><small>potenza</small><b>{fmtP(x.p)}</b></div></div>)}
       {p.type === 'battery' && <label class="lab-range">Tensione <b class="mono">{fmtV(p.value)}</b><input type="range" min="0" max="12" step="0.5" value={p.value} onInput={e => set({ value: +e.currentTarget.value })} /></label>}
@@ -121,6 +123,8 @@ function Inspector ({ p, res, set, remove }) {
       {p.type === 'capacitor' && chips([[0.00001, '10 µF'], [0.0001, '100 µF'], [0.001, '1000 µF']], p.value, v => set({ value: v }))}
       {p.type === 'lamp' && chips([[3, '3 V'], [6, '6 V'], [9, '9 V'], [12, '12 V'], [24, '24 V']], p.value, v => set({ value: v }))}
       {p.type === 'led' && chips([['rosso', 'Rosso'], ['verde', 'Verde'], ['blu', 'Blu']], p.color || 'rosso', v => set({ color: v }))}
+      {p.type === 'nmos' && chips([['logic', 'Logic level (1,5 V)'], ['std', 'Standard (4 V)']], p.model || 'logic', v => set({ model: v }))}
+      {p.type === 'gen' && p.wave === 'square' && <label class="lab-range">Duty cycle <b class="mono">{Math.round((p.duty ?? 0.5) * 100)}%</b><input type="range" min="0.05" max="0.95" step="0.05" value={p.duty ?? 0.5} onInput={e => set({ duty: +e.currentTarget.value })} /></label>}
       {p.type === 'inductor' && chips([[0.001, '1 mH'], [0.01, '10 mH'], [0.1, '100 mH'], [1, '1 H']], p.value, v => set({ value: v }))}
       {p.type === 'gen' && <>
         {chips(Object.entries(WAVES), p.wave || 'sine', v => set({ wave: v }))}
@@ -130,7 +134,7 @@ function Inspector ({ p, res, set, remove }) {
       </>}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         {p.type === 'switch' && <button class="btn small primary" onClick={() => set({ on: !p.on })}>{p.on ? 'Apri' : 'Chiudi'}</button>}
-        {p.type !== 'npn' && p.type !== 'wire' && <button class="btn small" onClick={() => set({ a: p.b, b: p.a })}>Gira</button>}
+        {p.type !== 'npn' && p.type !== 'nmos' && p.type !== 'wire' && <button class="btn small" onClick={() => set({ a: p.b, b: p.a })}>Gira</button>}
         {p.burnt && <button class="btn small" onClick={() => set({ burnt: false })}>Sostituisci</button>}
         <button class="btn small" onClick={remove}>Rimuovi</button>
       </div>
@@ -148,10 +152,10 @@ function Bench () {
   const [tool, setTool] = useState(null); const [pend, setPend] = useState([])
   const [sel, setSel] = useState(null); const [probe, setProbe] = useState(null)
   const res = useSim(parts, setParts)
-  const need = tool === 'npn' ? 3 : 2
+  const need = tool === 'npn' || tool === 'nmos' ? 3 : 2
   const place = (n) => {
     const t = tool || 'wire'
-    const p = t === 'npn' ? { id: uid(), type: 'npn', b: n[0], c: n[1], e: n[2] } : { id: uid(), type: t, a: n[0], b: n[1], ...(DEF[t] || {}) }
+    const p = t === 'npn' ? { id: uid(), type: 'npn', b: n[0], c: n[1], e: n[2] } : t === 'nmos' ? { id: uid(), type: 'nmos', g: n[0], d: n[1], s: n[2], model: 'logic' } : { id: uid(), type: t, a: n[0], b: n[1], ...(DEF[t] || {}) }
     commit(ps => [...ps, p]); setPend([]); setSel(t === 'wire' ? null : p.id); setProbe(null)
     if (t !== 'wire') setTool(null)
   }
@@ -163,13 +167,14 @@ function Bench () {
     place(n)
   }
   const onLine = (a, b) => {
-    if (tool === 'npn') { const n = [...pend, a, b].slice(-3); if (n.length < 3) { setPend(n); return } place(n); return }
+    if (tool === 'npn' || tool === 'nmos') { const n = [...pend, a, b].slice(-3); if (n.length < 3) { setPend(n); return } place(n); return }
     place([a, b])
   }
   const sp = parts.find(p => p.id === sel)
   const gen = parts.find(p => p.type === 'gen')
   const hint = !tool ? (sp ? 'Selezionato: trascina un suo capo libero (cerchio blu) per allungarlo, o il componente per spostarlo. Tocca il vuoto per deselezionare.' : 'Trascina da un punto a un altro per stendere un filo. Trascina un componente per spostarlo. Tocca un punto per misurarne la tensione.')
     : tool === 'npn' ? ['Tocca il punto della base (B)', 'Ora il collettore (C)', 'Ora l\'emettitore (E)'][pend.length]
+    : tool === 'nmos' ? ['Tocca il punto del gate (G)', 'Ora il drain (D)', 'Ora il source (S)'][pend.length]
       : pend.length ? 'Ora tocca il secondo punto' : `Trascina dal primo al secondo punto (o tocca i due punti) per la ${NAMES[tool].toLowerCase()}${tool === 'battery' ? ': il primo è il +' : tool === 'led' || tool === 'diode' ? ': il primo è l\'anodo (+)' : ''}`
   const notes = res ? circuitNotes(parts, res) : []
   return (
@@ -256,8 +261,8 @@ function Challenge ({ id }) {
   return (
     <main class="scroll hide-sb lab-main">
       <div><b style="font-size:17px">{c.title}</b><p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-2)">{c.goal}</p></div>
-      <Board parts={parts} res={ready ? res : null} probe={c.probe} slot={c.slot && choice === null && (c.slot.a || c.slot.area) ? c.slot : null} label={c.title} />
-      {ready && parts.some(p => p.type === 'gen') && <Scope parts={parts} ch2={c.probe} label2="uscita" />}
+      <Board parts={parts} res={ready ? res : null} probe={parts.some(p => p.type === 'gen') ? null : c.probe} slot={c.slot && choice === null && (c.slot.a || c.slot.area) ? c.slot : null} label={c.title} />
+      {ready && parts.some(p => p.type === 'gen') && <Scope parts={parts} ch2={c.probe} label2="uscita" settle={c.wsettle || 10} steps={c.wsteps || 160} />}
       {c.slot && <div class="lab-choices">{c.slot.choices.map(([l], j) => <button key={l} class={'chip' + (choice === j ? ' on' : '')} aria-pressed={choice === j} onClick={() => setChoice(j)}>{l}</button>)}</div>}
       {c.param && <label class="lab-range">{c.param.label} <b class="mono">{c.param.fmt(pv)}</b><input type="range" min={c.param.min} max={c.param.max} step={c.param.step} value={pv} onInput={e => setPv(+e.currentTarget.value)} /></label>}
       {ready && !verdict && notes.slice(0, 2).map((n, j) => <Note key={j} tone={n.tone}>{n.text}</Note>)}
