@@ -18,6 +18,7 @@ import * as Ta from './tasselli'
 import * as An from './analogico'
 import * as Po from './potenza'
 import * as Bu from './bus'
+import * as Fw from './firmware'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -164,6 +165,14 @@ export const VIS = {
   ethernet: vis(Bu.Ethernet, true),
   ble: vis(Bu.Ble, true),
   mqtt: vis(Bu.Mqtt, true),
+  'macchina-stati': vis(Fw.MacchinaStati, true),
+  dma: vis(Fw.Dma, true),
+  rtos: vis(Fw.Rtos, true),
+  watchdog: vis(Fw.Watchdog, true),
+  bootloader: vis(Fw.Bootloader, true),
+  'basso-consumo': vis(Fw.BassoConsumo, true),
+  fft: vis(Fw.Fft, true),
+  fpga: vis(Fw.Fpga, true),
 }
 
 export function Visual ({ k, mode }) {

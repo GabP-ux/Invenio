@@ -6,7 +6,7 @@ Ogni livello usa quello prima: i sensori hanno senso solo dopo resistenze e part
 
 Legenda: ✅ già nell'app · ⬜ da fare
 
-Stato: piano base completo (116 schede); piano avanzato in corso (ondate 8–10 fatte, 140 schede).
+Stato: piano base completo (116 schede); piano avanzato in corso (ondate 8–11 fatte, 148 schede).
 
 ## 1 · Fondamenti — che cosa scorre nei fili
 - ✅ Tensione e corrente
@@ -70,7 +70,7 @@ Ogni ondata ha 8 schede e si appoggia su quelle già presenti.
 8. ✅ **Segnali analogici**: decibel · impedenza · filtro RC (passa-basso e passa-alto) · circuito LC e risonanza · trigger di Schmitt · amplificatore a transistor (emettitore comune) · amplificatore per strumentazione · rumore e rapporto segnale/rumore.
 9. ✅ **Potenza e controllo**: gate driver · IGBT · triac e dimmer · relè a stato solido · convertitore buck-boost · inverter · controllo PID · controllo vettoriale dei brushless (FOC).
 10. ✅ **Bus e protocolli**: CAN bus · RS-485 e Modbus · 1-Wire · USB (come funziona il protocollo) · I²S audio · Ethernet · Bluetooth Low Energy · MQTT e Internet delle cose.
-11. **Firmware ed elaborazione**: macchine a stati · DMA · RTOS · watchdog · bootloader e aggiornamento del firmware · modalità a basso consumo · DSP e FFT · FPGA.
+11. ✅ **Firmware ed elaborazione**: macchine a stati · DMA · RTOS · watchdog · bootloader e aggiornamento del firmware · modalità a basso consumo · DSP e FFT · FPGA.
 12. **Sensori e misure avanzate**: ponte di Wheatstone · anello di corrente 4–20 mA · amplificatore per termocoppia · termocamera (microbolometro) · radar a onde millimetriche · battito cardiaco ottico (PPG) · encoder assoluto · spettrometro miniaturizzato.
 13. **Progettare bene**: protezione dalle scariche (ESD e diodi TVS) · compatibilità elettromagnetica · disegno del circuito stampato (piani di massa) · dissipatori e calcolo termico · tolleranze e declassamento · simulazione SPICE · collaudo e ricerca guasti · marcatura CE e RoHS.
 
@@ -82,7 +82,7 @@ Le sfide "Completa il circuito" (`src/lab/challenges.js`, 31 per ora, divise per
 **Regola per le ondate:** ogni ondata nuova aggiunge 2–4 sfide sugli argomenti appena entrati, quando il simulatore li può rappresentare (se serve, si aggiunge il componente al simulatore). Prima di pubblicare, ogni sfida si verifica provando tutte le scelte nel simulatore: deve esserci almeno una risposta giusta, e ogni risposta sbagliata deve avere la sua spiegazione.
 
 ## Percorsi tematici
-Oltre al feed, l'app propone percorsi con un obiettivo concreto (definiti in `tools/content/percorsi.py`): Il tuo primo circuito · Suono ed elettronica audio · Comandare la potenza · Bus industriali e dell'auto · Accendere e regolare la luce · Stazione meteo connessa · Far muovere un robot · Un progetto a batteria · Il banco da lavoro · Magneti, bobine e motori · Segnali e logica · Dal sensore al telefono · Schermi e suoni · Un drone che sta in aria · Toccare, pesare, comandare. Ogni passo è una scheda con una riga che spiega perché viene lì; il passo si completa con la spunta "studiato". Quando arrivano schede nuove, si aggiungono ai percorsi adatti o se ne crea uno nuovo.
+Oltre al feed, l'app propone percorsi con un obiettivo concreto (definiti in `tools/content/percorsi.py`): Il tuo primo circuito · Suono ed elettronica audio · Comandare la potenza · Bus industriali e dell'auto · Scrivere firmware affidabile · Accendere e regolare la luce · Stazione meteo connessa · Far muovere un robot · Un progetto a batteria · Il banco da lavoro · Magneti, bobine e motori · Segnali e logica · Dal sensore al telefono · Schermi e suoni · Un drone che sta in aria · Toccare, pesare, comandare. Ogni passo è una scheda con una riga che spiega perché viene lì; il passo si completa con la spunta "studiato". Quando arrivano schede nuove, si aggiungono ai percorsi adatti o se ne crea uno nuovo.
 
 ## Regole per i quiz
 - Le alternative sbagliate sono errori che una persona potrebbe davvero fare (un fattore dimenticato, un rapporto invertito, un principio confuso con un altro), mai battute o risposte ovviamente assurde.

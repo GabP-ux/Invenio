@@ -1,0 +1,6 @@
+/* DMA: i campioni che viaggiano lungo il percorso */
+@keyframes dmaMove{from{offset-distance:0%}to{offset-distance:100%}}
+.dma-dot{animation:dmaMove 1.6s linear infinite}
+/* passi che si illuminano uno dopo l'altro (anche nel bootloader) */
+@keyframes fwStep{0%,100%{opacity:.35}8%,22%{opacity:1}30%{opacity:.35}}
+.usb-step{animation:fwStep 3.2s linear infinite;opacity:.35}

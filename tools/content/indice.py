@@ -144,6 +144,9 @@ subs = {
     "controllo": ("mcu", "Algoritmi di controllo"),
     "bus-campo": ("interfacce", "Bus di campo: CAN e RS-485"),
     "rete": ("interfacce", "Reti e protocolli internet"),
+    "firmware": ("mcu", "Firmware: tecniche di programmazione"),
+    "dsp": ("mcu", "Elaborazione dei segnali (DSP)"),
+    "fpga": ("mcu", "FPGA e logica programmabile"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -216,4 +219,7 @@ principles = [
     {"id": "campo-rotante", "name": "Campo magnetico rotante", "text": "Tre bobine disposte a 120° e alimentate con tre correnti sfasate creano un campo magnetico che gira in tondo: un magnete o un rotore lo inseguono.", "source": {"title": "Wikipedia – Campo magnetico rotante", "url": "https://it.wikipedia.org/wiki/Campo_magnetico_rotante"}},
     {"id": "segnale-differenziale", "name": "Segnale differenziale", "text": "L'informazione viaggia come differenza di tensione tra due fili vicini: un disturbo che arriva uguale su entrambi non cambia la differenza, e si cancella.", "source": {"title": "Wikipedia – Differential signalling", "url": "https://en.wikipedia.org/wiki/Differential_signalling"}},
     {"id": "pacchetti", "name": "Comunicazione a pacchetti", "text": "I dati vengono divisi in pacchetti con un'intestazione (chi manda, a chi, che cosa) e un codice di controllo per scoprire gli errori; ogni pacchetto viaggia da solo.", "source": {"title": "Wikipedia – Commutazione di pacchetto", "url": "https://it.wikipedia.org/wiki/Commutazione_di_pacchetto"}},
+    {"id": "automa-stati", "name": "Automa a stati", "text": "Un sistema si trova sempre in uno di pochi stati ben definiti e passa all'altro solo quando succede un certo evento: così il comportamento è prevedibile e facile da controllare.", "source": {"title": "Wikipedia – Automa a stati finiti", "url": "https://it.wikipedia.org/wiki/Automa_a_stati_finiti"}},
+    {"id": "multitasking", "name": "Multitasking", "text": "Un solo processore alterna velocemente più compiti, dando la precedenza a quelli più urgenti: sembra che li faccia tutti insieme.", "source": {"title": "Wikipedia – Multitasking", "url": "https://it.wikipedia.org/wiki/Multitasking"}},
+    {"id": "fourier", "name": "Scomposizione in frequenze (Fourier)", "text": "Ogni segnale che si ripete si può scrivere come somma di sinusoidi a frequenze diverse: la trasformata di Fourier dice quanta ce n'è di ciascuna.", "source": {"title": "Wikipedia – Trasformata di Fourier", "url": "https://it.wikipedia.org/wiki/Trasformata_di_Fourier"}},
 ]
