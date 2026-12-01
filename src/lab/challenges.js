@@ -5,7 +5,7 @@ import { fmtI, fmtV, fmtR, fmtP, fmtHz } from './explain'
 const W = (id, a, b) => ({ id, type: 'wire', a, b })
 const ok = (why) => ({ ok: true, why }); const no = (why) => ({ ok: false, why })
 
-export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono'], ['potenza', 'Potenza e MOSFET']]
+export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono'], ['potenza', 'Potenza e MOSFET'], ['bus', 'Bus e livelli logici']]
 const ntc = (t) => Math.round(10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)))
 
 export const CHALLENGES = [
@@ -415,5 +415,35 @@ export const CHALLENGES = [
       return ok(`${fmtV(m.mean)} con il ${Math.round(d * 100)}%: 12 V × ${Math.round(d * 100)}% ≈ ${fmtV(12 * d)}, meno le perdite. L'ondulazione residua è di soli ${Math.round(m.pp * 1000)} mV.`)
     },
     learn: 'Un buck non brucia la tensione in più come un regolatore lineare: la “fa a fette” e la media con bobina e condensatore, sprecando pochissimo.'
+  },
+  {
+    id: 'pullup-i2c', topic: 'bus', title: 'Il pull-up giusto per l\'I²C', card: 'i2c', level: 2,
+    goal: 'Sul bus I²C a 100 kHz i dispositivi possono solo tirare giù la linea; la risale una resistenza di pull-up, contro circa 200 pF di capacità dei fili. Scegli la resistenza: la linea deve tornare sopra 3 V in tempo, e chi la tira giù non deve assorbire più di 3 mA.',
+    parts: [{ id: 'v', type: 'battery', a: '0,1', b: '0,5', value: 3.3 }, W('w1', '0,1', '3,1'), { id: 'c', type: 'capacitor', a: '3,3', b: '3,5', value: 2e-10 }, { id: 'q', type: 'nmos', g: '1,3', d: '3,3', s: '3,5', model: 'logic' }, { id: 'g', type: 'gen', a: '1,3', b: '1,5', value: 1.65, offset: 1.65, f: 100000, wave: 'square' }, W('w2', '0,5', '1,5'), W('w3', '1,5', '3,5')],
+    probe: '3,3', wsettle: 3, wsteps: 200,
+    slot: { id: 's', a: '3,1', b: '3,3', choices: [['100 kΩ', { type: 'resistor', value: 100000 }], ['4,7 kΩ', { type: 'resistor', value: 4700 }], ['330 Ω', { type: 'resistor', value: 330 }]] },
+    check: (r, P, run, meas) => {
+      const R = P.find(p => p.id === 's').value; const m = meas('3,3')
+      if (3.3 / R > 0.003) return no(`Con ${fmtR(R)}, quando un dispositivo tira giù la linea ci passano ${fmtI(3.3 / R)}: più dei 3 mA che lo standard I²C garantisce.`)
+      if (m.max < 3) return no(`La linea arriva solo a ${fmtV(m.max)} prima del bit successivo: con ${fmtR(R)} e 200 pF il tempo tipico di salita R × C è di ${(R * 2e-10 * 1e6).toFixed(1).replace('.', ',')} µs, troppo per mezzo periodo da 5 µs.`)
+      return ok(`La linea risale a ${fmtV(m.max)} in tempo e la corrente da tirare giù è di soli ${fmtI(3.3 / R)}. 4,7 kΩ è il valore classico per 100 kHz.`)
+    },
+    learn: 'Il pull-up è un compromesso: troppo grande e la linea risale lenta (R × C), troppo piccolo e chi la tira giù deve assorbire troppa corrente.'
+  },
+  {
+    id: 'traslatore', topic: 'bus', title: 'Da 3,3 V a 5 V senza danni', card: 'mosfet', level: 3,
+    goal: 'Un microcontrollore a 3,3 V parla con un modulo a 5 V; entrambi hanno la loro resistenza di pull-up. Il pin a 3,3 V non deve mai vedere più di 3,6 V, e il modulo deve ricevere livelli da 0 e 5 V. Come colleghi le due linee?',
+    parts: [{ id: 'v3', type: 'battery', a: '0,1', b: '0,5', value: 3.3 }, { id: 'v5', type: 'battery', a: '5,1', b: '5,5', value: 5 }, W('m1', '0,5', '1,5'), W('m2', '1,5', '2,5'), W('m3', '2,5', '5,5'), { id: 'r3', type: 'resistor', a: '0,1', b: '2,2', value: 10000 }, { id: 'r5', type: 'resistor', a: '5,1', b: '4,2', value: 10000 },
+      { id: 'drv', type: 'nmos', g: '1,4', d: '2,2', s: '2,5', model: 'logic' }, { id: 'g', type: 'gen', a: '1,4', b: '1,5', value: 1.65, offset: 1.65, f: 10000, wave: 'square' }],
+    probe: '2,2', wsettle: 3, wsteps: 200,
+    slot: { id: 's', area: ['2,1', '4,2'], choices: [
+      ['Filo diretto', { parts: [W('x', '2,2', '4,2')] }],
+      ['MOSFET traslatore (gate a 3,3 V)', { parts: [{ id: 'q', type: 'nmos', g: '3,1', d: '4,2', s: '2,2', model: 'logic' }, W('x1', '0,1', '3,1')] }]] },
+    check: (r, P, run, meas) => {
+      const lv = meas('2,2'); const hv = meas('4,2')
+      if (lv.max > 3.6) return no(`Il pin a 3,3 V arriva a ${fmtV(lv.max)}: le due pull-up si spartiscono la tensione, e il microcontrollore riceve più di quanto regge.`)
+      return ok(`Lato 3,3 V: da ${fmtV(lv.min)} a ${fmtV(lv.max)}; lato 5 V: da ${fmtV(hv.min)} a ${fmtV(hv.max)}. Quando il microcontrollore tira giù, il MOSFET si accende e tira giù anche l'altro lato; a riposo è spento e ogni lato resta al suo livello.`)
+    },
+    learn: 'Il traslatore a un MOSFET (come il BSS138 dei moduli per Arduino) collega le linee solo quando una delle due è bassa: così ogni lato resta alla sua tensione.'
   }
 ]

@@ -142,6 +142,8 @@ subs = {
     "ssr": ("interruttori", "Relè a stato solido"),
     "inverter": ("convertitori", "Inverter DC-AC"),
     "controllo": ("mcu", "Algoritmi di controllo"),
+    "bus-campo": ("interfacce", "Bus di campo: CAN e RS-485"),
+    "rete": ("interfacce", "Reti e protocolli internet"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -212,4 +214,6 @@ principles = [
     {"id": "rumore-termico", "name": "Rumore termico", "text": "Gli elettroni in un conduttore si agitano di continuo per via del calore: ne nasce una piccola tensione casuale, presente in ogni circuito, che si somma ai segnali.", "source": {"title": "Wikipedia – Rumore termico", "url": "https://it.wikipedia.org/wiki/Rumore_termico"}},
     {"id": "taglio-di-fase", "name": "Controllo a taglio di fase", "text": "Invece di abbassare la tensione alternata, si decide in quale punto di ogni semionda accendere l'interruttore: più tardi si accende, meno energia arriva al carico.", "source": {"title": "Wikipedia – Phase-fired controller", "url": "https://en.wikipedia.org/wiki/Phase-fired_controller"}},
     {"id": "campo-rotante", "name": "Campo magnetico rotante", "text": "Tre bobine disposte a 120° e alimentate con tre correnti sfasate creano un campo magnetico che gira in tondo: un magnete o un rotore lo inseguono.", "source": {"title": "Wikipedia – Campo magnetico rotante", "url": "https://it.wikipedia.org/wiki/Campo_magnetico_rotante"}},
+    {"id": "segnale-differenziale", "name": "Segnale differenziale", "text": "L'informazione viaggia come differenza di tensione tra due fili vicini: un disturbo che arriva uguale su entrambi non cambia la differenza, e si cancella.", "source": {"title": "Wikipedia – Differential signalling", "url": "https://en.wikipedia.org/wiki/Differential_signalling"}},
+    {"id": "pacchetti", "name": "Comunicazione a pacchetti", "text": "I dati vengono divisi in pacchetti con un'intestazione (chi manda, a chi, che cosa) e un codice di controllo per scoprire gli errori; ogni pacchetto viaggia da solo.", "source": {"title": "Wikipedia – Commutazione di pacchetto", "url": "https://it.wikipedia.org/wiki/Commutazione_di_pacchetto"}},
 ]

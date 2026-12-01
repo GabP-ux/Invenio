@@ -1,4 +1,8 @@
 {
+ "1-Wire-Protocol.png": {
+  "artist": "FrankBuss",
+  "license": "pubblico dominio"
+ },
  "12664-01a.jpg": {
   "artist": "SparkFun Electronics",
   "license": "CC BY 2.0"
@@ -94,6 +98,10 @@
  "American wire gauge.jpg": {
   "artist": "Unknown authorUnknown author",
   "license": "pubblico dominio"
+ },
+ "An assortment of iBeacon from different vendors.jpg": {
+  "artist": "Nonokunono",
+  "license": "CC BY-SA 3.0"
  },
  "Asus Zenbook UX31E - Lithium-Polymer battery controller-48172.jpg": {
   "artist": "Raimond Spekking",
@@ -383,6 +391,10 @@
   "artist": "DaniSMI",
   "license": "CC BY-SA 4.0"
  },
+ "Microchip MCP2515 (Controller) and MCP2551 (Transceiver).jpg": {
+  "artist": "SimonWaldherr",
+  "license": "CC BY-SA 3.0"
+ },
  "Miniature S-beam load cell.jpg": {
   "artist": "FUTEK Advanced Sensor Technology, Inc",
   "license": "CC BY-SA 4.0"
@@ -491,6 +503,10 @@
   "artist": "Draconichiaro",
   "license": "CC BY-SA 4.0"
  },
+ "RJ45 Ethernet Cable.jpg": {
+  "artist": "Khairil Yusof from Malaysia",
+  "license": "CC BY 2.0"
+ },
  "Raspberry Pi 1, Pi 5, Pi 400, Zero 2 and Pico.jpg": {
   "artist": "SimonWaldherr",
   "license": "CC BY-SA 4.0"
@@ -542,6 +558,10 @@
  "Sensirion CO2 Humidity and Temperature Sensor - SCD30 15112.jpg": {
   "artist": "SparkFun",
   "license": "CC BY 2.0"
+ },
+ "Sensor DS18B20.jpg": {
+  "artist": "Leonardo Postay",
+  "license": "CC BY-SA 4.0"
  },
  "Serial Peripheral Interface Animation.gif": {
   "artist": "Adem Güdük",
@@ -694,6 +714,10 @@
  "WAGO 221.jpg": {
   "artist": "im_tau",
   "license": "CC0"
+ },
+ "WIZnet's W5500 image.jpg": {
+  "artist": "Wiznethk",
+  "license": "CC BY-SA 4.0"
  },
  "WS2812Closeup1.jpg": {
   "artist": "Daniele Napolitano",

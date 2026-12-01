@@ -17,6 +17,7 @@ import * as Ra from './radio'
 import * as Ta from './tasselli'
 import * as An from './analogico'
 import * as Po from './potenza'
+import * as Bu from './bus'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -155,6 +156,14 @@ export const VIS = {
   inverter: vis(Po.Inverter, true),
   pid: vis(Po.Pid, true),
   foc: vis(Po.Foc, true),
+  'can-bus': vis(Bu.CanBus, true),
+  rs485: vis(Bu.Rs485, true),
+  'one-wire': vis(Bu.OneWire, true),
+  'usb-protocollo': vis(Bu.UsbProtocollo, true),
+  i2s: vis(Bu.I2s, true),
+  ethernet: vis(Bu.Ethernet, true),
+  ble: vis(Bu.Ble, true),
+  mqtt: vis(Bu.Mqtt, true),
 }
 
 export function Visual ({ k, mode }) {

@@ -1,0 +1,6 @@
+/* USB: i passi dell'enumerazione si illuminano uno dopo l'altro */
+@keyframes usbStep{0%,100%{opacity:.35}8%,22%{opacity:1}30%{opacity:.35}}
+.usb-step{animation:usbStep 3.2s linear infinite;opacity:.35}
+/* Ethernet: il frame che corre lungo il cavo */
+@keyframes ethRun{from{transform:translateX(0)}to{transform:translateX(300px)}}
+.eth-run{animation:ethRun var(--dur,1s) linear infinite}
