@@ -3,9 +3,10 @@
 import { fmtI, fmtV, fmtR, fmtP, fmtHz } from './explain'
 
 const W = (id, a, b) => ({ id, type: 'wire', a, b })
+const v3 = (v) => v.toFixed(3).replace('.', ',') + ' V'
 const ok = (why) => ({ ok: true, why }); const no = (why) => ({ ok: false, why })
 
-export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono'], ['potenza', 'Potenza e MOSFET'], ['bus', 'Bus e livelli logici']]
+export const TOPICS = [['base', 'Circuito e interruttori'], ['ohm', 'Legge di Ohm e LED'], ['serie', 'Serie, parallelo e partitori'], ['energia', 'Pile, potenza ed energia'], ['motori', 'Motori'], ['transistor', 'Transistor'], ['condensatori', 'Condensatori'], ['misure', 'Sensori e misure'], ['segnali', 'Segnali, filtri e suono'], ['potenza', 'Potenza e MOSFET'], ['bus', 'Bus e livelli logici'], ['progetto', 'Progettare bene']]
 const ntc = (t) => Math.round(10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15)))
 
 export const CHALLENGES = [
@@ -478,5 +479,35 @@ export const CHALLENGES = [
       return ok(`Da ${fmtV(vlo)} (4 mA, vuoto) a ${fmtV(vhi)} (20 mA, pieno): dentro i 5 V e con buona parte della scala. La pressione si ricava con (V / ${fmtR(R)} − 4 mA) / 16 mA.`)
     },
     learn: 'Nell\'anello la corrente la decide il trasmettitore: la resistenza di lettura la trasforma in tensione con V = I × R. Va scelta perché il massimo stia nella scala dell\'ADC.'
+  },
+  {
+    id: 'guasto-led', topic: 'progetto', title: 'Trova il pezzo guasto', card: 'ricerca-guasti', level: 2,
+    goal: 'Questo LED dovrebbe accendersi, ma resta spento: uno dei pezzi è guasto. Prima misura: tocca i componenti per vedere tensione e corrente di ognuno. Poi scegli che cosa sostituire.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 9 }, W('w1', '0,1', '1,1'), { id: 'r1', type: 'resistor', a: '1,1', b: '3,1', value: 470 }, { id: 'r2', type: 'resistor', a: '3,1', b: '5,1', value: 470, open: true },
+      W('w2', '5,1', '5,3'), { id: 'L', type: 'led', a: '5,3', b: '5,5' }, W('w3', '5,5', '0,5')],
+    probe: '3,1',
+    slot: { id: 's', choices: [['Cambia la pila', { patch: { b: { value: 9 } } }], ['Cambia R1', { patch: { r1: { open: false } } }], ['Cambia R2', { patch: { r2: { open: false } } }], ['Gira il LED', { patch: { L: { a: '5,5', b: '5,3' } } }]] },
+    check: (r, P) => {
+      const i = r.part.L.i
+      if (i > 0.003) return ok(`Il LED si accende con ${fmtI(i)}. Il colpevole era R2: ai suoi capi c'era quasi tutta la tensione della pila, ma nessuna corrente. È il segno di un circuito aperto: dove si interrompe la strada, lì si ritrova tutta la tensione.`)
+      return no(`Il LED resta spento. Misura di nuovo: su R1 ci sono ${fmtV(Math.abs(r.part.r1.v))}, su R2 ${fmtV(Math.abs(r.part.r2.v))}, e la corrente è zero ovunque. Cerca il pezzo che ha ai capi quasi tutta la tensione senza far passare corrente.`)
+    },
+    learn: 'In un circuito in serie interrotto la corrente è zero e nessun pezzo "consuma" tensione, tranne quello aperto: ai suoi capi si misura tutta la tensione della pila.'
+  },
+  {
+    id: 'tolleranza-partitore', topic: 'progetto', title: 'Resistenze per mille schede', card: 'tolleranze', level: 3,
+    goal: 'Su ogni scheda prodotta il microcontrollore deve leggere dal partitore 2,5 V con al massimo 0,1 V di errore, e il partitore non deve consumare più di 1 mA dalla pila da 5 V. Quali resistenze compri? Il caso peggiore è una resistenza al massimo della tolleranza e l\'altra al minimo.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('w1', '0,1', '3,1'), { id: 'r1', type: 'resistor', a: '3,1', b: '3,3', value: 10000, tol: 0.05 }, { id: 'r2', type: 'resistor', a: '3,3', b: '3,5', value: 10000, tol: 0.05 }, W('w2', '3,5', '0,5')],
+    probe: '3,3',
+    slot: { id: 's', choices: [['10 kΩ ±10%', { patch: { r1: { tol: 0.1 }, r2: { tol: 0.1 } } }], ['10 kΩ ±5%', { patch: { r1: { tol: 0.05 }, r2: { tol: 0.05 } } }], ['10 kΩ ±1%', { patch: { r1: { tol: 0.01 }, r2: { tol: 0.01 } } }], ['100 Ω ±1%', { patch: { r1: { value: 100, tol: 0.01 }, r2: { value: 100, tol: 0.01 } } }]] },
+    check: (r, P, run) => {
+      const r1 = P.find(p => p.id === 'r1'); const r2 = P.find(p => p.id === 'r2'); const t = r1.tol
+      const at = (k1, k2) => run(ps => ps.map(p => p.id === 'r1' ? { ...p, value: r1.value * k1 } : p.id === 'r2' ? { ...p, value: r2.value * k2 } : p)).v['3,3']
+      const lo = at(1 + t, 1 - t); const hi = at(1 - t, 1 + t); const i = r.part.r1.i
+      if (Math.abs(i) > 0.001) return no(`La precisione va bene (da ${v3(lo)} a ${v3(hi)}), ma il partitore consuma ${fmtI(Math.abs(i))}, sempre: una pila si scaricherebbe solo per questo. Servono resistenze più grandi.`)
+      if (lo < 2.4 || hi > 2.6) return no(`Nel caso peggiore la tensione va da ${v3(lo)} a ${v3(hi)}: su alcune schede l'errore supera 0,1 V. Le tolleranze dei due pezzi si sommano: serve una tolleranza più stretta.`)
+      return ok(`Anche nel caso peggiore la tensione resta tra ${v3(lo)} e ${v3(hi)}, e il partitore consuma solo ${fmtI(Math.abs(i))}. Le resistenze all'1% costano pochissimo più di quelle al 5%.`)
+    },
+    learn: 'Per un partitore con due resistenze uguali, l\'errore relativo nel caso peggiore è circa uguale alla tolleranza: con il 5% si sbaglia fino a ±0,125 V su 2,5 V.'
   }
 ]

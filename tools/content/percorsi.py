@@ -228,4 +228,15 @@ paths = [
          ["radar-mmwave", "Sentire chi c'è, anche se sta fermo."],
          ["ppg", "Il battito visto con la luce."],
          ["spettrometro", "Scomporre la luce nei suoi colori."]]},
+    {"id": "progettare", "name": "Dal prototipo al prodotto", "icon": "shield", "color": "#FF8F80",
+     "goal": "Le abitudini dei progettisti per passare da un circuito che funziona sul banco a uno che funziona sempre, a lungo, e si può vendere.",
+     "steps": [
+         ["spice", "Provare il circuito al computer, prima di saldare."],
+         ["tolleranze", "Funzionare con qualunque componente della scatola."],
+         ["dissipatore", "Tenere i componenti abbastanza freschi."],
+         ["layout-pcb", "Disegnare la scheda perché la corrente torni nel posto giusto."],
+         ["emc", "Non disturbare e non farsi disturbare."],
+         ["tvs-esd", "Resistere alle scariche delle dita."],
+         ["ricerca-guasti", "Trovare il guasto con metodo."],
+         ["marcatura-ce", "Le regole per vendere in Europa."]]},
 ]

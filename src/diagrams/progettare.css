@@ -1,0 +1,8 @@
+/* ESD: la scintilla e l'impulso che corre lungo la pista */
+@keyframes esdSpark{0%,70%,100%{opacity:0}75%,85%{opacity:1}}
+.esd-spark{animation:esdSpark 2s linear infinite}
+@keyframes esdPulse{0%,74%{stroke-dashoffset:300;opacity:0}76%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.esd-pulse{stroke-dasharray:30 300;animation:esdPulse 2s linear infinite}
+/* EMC: onde che si allargano dall'anello */
+@keyframes emcRing{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.emc-ring{animation:emcRing 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}

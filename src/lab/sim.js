@@ -56,7 +56,7 @@ function bipole (p, vab, ctx) {
   switch (p.type) {
     case 'wire': return [vab * 1e3, 1e3]
     case 'switch': return p.on ? [vab * 1e3, 1e3] : [vab * GMIN, GMIN]
-    case 'resistor': return [vab / p.value, 1 / p.value]
+    case 'resistor': { const G = p.open ? GMIN : 1 / p.value; return [vab * G, G] } // open: resistenza guasta (interrotta)
     case 'lamp': { const G = p.burnt ? GMIN : LAMP.p / ((p.value || LAMP.v) ** 2); return [vab * G, G] }
     case 'motor': return [vab / MOTOR_R, 1 / MOTOR_R]
     case 'battery': return [(vab - p.value) / BATT_R, 1 / BATT_R]

@@ -31,6 +31,7 @@ PACKS = [  # ordine dei pacchetti: id, nome mostrato
     ("bus", "Bus e protocolli"),
     ("firmware", "Firmware ed elaborazione"),
     ("misure", "Sensori e misure avanzate"),
+    ("progettare", "Progettare bene"),
 ]
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data')
 

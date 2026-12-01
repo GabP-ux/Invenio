@@ -153,6 +153,12 @@ subs = {
     "radar": ("rf", "Sensori radar"),
     "biometrici": ("sensori", "Sensori biometrici: battito e ossigeno"),
     "spettrali": ("sensori", "Sensori ottici – spettrali"),
+    "tvs": ("protezione", "Diodi TVS e protezione ESD"),
+    "emi": ("filtri", "Filtri EMI e compatibilità elettromagnetica"),
+    "dissipatori": ("termico", "Dissipatori"),
+    "progettazione": ("fondamenti", "Progettazione e conformità"),
+    "software": ("strumenti", "Software di simulazione"),
+    "collaudo": ("strumenti", "Collaudo e ricerca guasti"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -236,4 +242,11 @@ principles = [
     {"id": "assorbimento-luce", "name": "Assorbimento della luce", "text": "Una sostanza attraversata dalla luce ne assorbe una parte: più ce n'è sul percorso, meno luce passa. Sostanze diverse assorbono di più certi colori.", "source": {"title": "Wikipedia – Legge di Lambert-Beer", "url": "https://it.wikipedia.org/wiki/Legge_di_Lambert-Beer"}},
     {"id": "codice-gray", "name": "Codice Gray", "text": "Un modo di numerare in binario in cui due numeri consecutivi differiscono per un solo bit: passando da uno all'altro non si possono leggere valori intermedi sbagliati.", "source": {"title": "Wikipedia – Codice Gray", "url": "https://it.wikipedia.org/wiki/Codice_Gray"}},
     {"id": "spettro-luce", "name": "Spettro della luce", "text": "La luce è un miscuglio di lunghezze d'onda. Un prisma, un reticolo o dei filtri le separano, e si può misurare quanta luce c'è a ciascuna.", "source": {"title": "Wikipedia – Spettro visibile", "url": "https://it.wikipedia.org/wiki/Spettro_visibile"}},
+    {"id": "scarica-elettrostatica", "name": "Scarica elettrostatica", "text": "Strofinando materiali diversi si separano cariche e un corpo può arrivare a migliaia di volt. Toccando un conduttore la carica passa di colpo, in pochi nanosecondi: una corrente forte e brevissima.", "source": {"title": "Wikipedia – Scarica elettrostatica", "url": "https://it.wikipedia.org/wiki/Scarica_elettrostatica"}},
+    {"id": "accoppiamento", "name": "Accoppiamento dei disturbi", "text": "Una corrente che cambia in fretta crea campi che inducono tensioni nei circuiti vicini: tanto di più quanto più grandi sono gli anelli e più rapidi i cambiamenti.", "source": {"title": "Wikipedia – Interferenza elettromagnetica", "url": "https://it.wikipedia.org/wiki/Interferenza_elettromagnetica"}},
+    {"id": "percorso-ritorno", "name": "Percorso di ritorno", "text": "Ogni corrente torna alla sua sorgente. Ad alta frequenza sceglie la strada con meno induttanza, cioè quella più vicina al percorso d'andata: l'anello che formano resta piccolo.", "source": {"title": "Wikipedia – Ground plane", "url": "https://en.wikipedia.org/wiki/Ground_plane"}},
+    {"id": "resistenza-termica", "name": "Resistenza termica", "text": "Il calore che attraversa un materiale incontra una resistenza, in gradi per watt: la differenza di temperatura è potenza per resistenza termica, come la tensione nella legge di Ohm.", "source": {"title": "Wikipedia – Thermal resistance", "url": "https://en.wikipedia.org/wiki/Thermal_resistance"}},
+    {"id": "tolleranza", "name": "Tolleranza", "text": "Nessun pezzo è identico al valore scritto: la tolleranza dice entro quanto può scostarsi. Un progetto robusto funziona con tutti i valori possibili.", "source": {"title": "Wikipedia – Tolleranza (meccanica)", "url": "https://it.wikipedia.org/wiki/Tolleranza_(meccanica)"}},
+    {"id": "dimezzamento", "name": "Ricerca per dimezzamento", "text": "Per trovare un elemento in una fila, si controlla quello a metà e si scarta la metà sbagliata; ripetendo, in pochi passi si isola quello cercato.", "source": {"title": "Wikipedia – Ricerca dicotomica", "url": "https://it.wikipedia.org/wiki/Ricerca_dicotomica"}},
+    {"id": "conformita", "name": "Valutazione di conformità", "text": "Prima di vendere un prodotto si verifica, con prove e documenti, che rispetti le norme che lo riguardano; il fabbricante lo dichiara e se ne assume la responsabilità.", "source": {"title": "Wikipedia – Marcatura CE", "url": "https://it.wikipedia.org/wiki/Marcatura_CE"}},
 ]

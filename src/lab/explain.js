@@ -23,6 +23,7 @@ export function partState (p, r) {
       if (I < 1e-6) return { tone: 'off', title: 'Nessuna corrente', text: 'La pila spinge, ma non c\'è un percorso chiuso dal + al −: la corrente non parte.' }
       return { tone: 'ok', title: `Eroga ${fmtI(x.i)}`, text: `Potenza fornita: ${fmtV(p.value)} × ${fmtI(x.i)} = ${fmtP(p.value * x.i)}.` }
     case 'resistor':
+      if (p.open) return { tone: 'off', title: fmtI(x.i), text: `Ai suoi capi ci sono ${fmtV(Math.abs(x.v))}, ma non passa corrente.` }
       if (x.p > 0.25) return { tone: 'warn', title: 'Scalda troppo', text: `Dissipa ${fmtP(x.p)}: una resistenza comune ne regge 0,25 W. Serve un valore più alto o una resistenza più grossa.` }
       return { tone: I > 1e-6 ? 'ok' : 'off', title: fmtI(x.i), text: `Legge di Ohm: I = V ÷ R = ${fmtV(Math.abs(x.v))} ÷ ${p.hidden ? 'R (sconosciuta)' : fmtR(p.value)} = ${fmtI(x.i)}. Scalda ${fmtP(x.p)}.` }
     case 'led': {

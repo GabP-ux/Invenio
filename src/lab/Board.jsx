@@ -22,7 +22,7 @@ export const valueLabel = (p) => {
   if (p.hidden) return '?'
   switch (p.type) {
     case 'battery': return fmtV(p.value)
-    case 'resistor': return fmtR(p.value)
+    case 'resistor': return fmtR(p.value) + (p.tol ? ' ±' + Math.round(p.tol * 100) + '%' : '')
     case 'capacitor': return fmtC(p.value)
     case 'lamp': return (p.value || LAMP.v) + ' V'
     case 'led': return p.color || 'rosso'

@@ -20,6 +20,7 @@ import * as Po from './potenza'
 import * as Bu from './bus'
 import * as Fw from './firmware'
 import * as Ms from './misure'
+import * as Pg from './progettare'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -182,6 +183,14 @@ export const VIS = {
   ppg: vis(Ms.Ppg, true),
   'encoder-assoluto': vis(Ms.EncoderAssoluto, true),
   spettrometro: vis(Ms.Spettrometro, true),
+  'tvs-esd': vis(Pg.TvsEsd, true),
+  emc: vis(Pg.Emc, true),
+  'layout-pcb': vis(Pg.LayoutPcb, true),
+  dissipatore: vis(Pg.Dissipatore, true),
+  tolleranze: vis(Pg.Tolleranze, true),
+  spice: vis(Pg.Spice, true),
+  'ricerca-guasti': vis(Pg.RicercaGuasti, true),
+  'marcatura-ce': vis(Pg.MarcaturaCe, true),
 }
 
 export function Visual ({ k, mode }) {
