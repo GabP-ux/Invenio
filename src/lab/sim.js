@@ -4,6 +4,7 @@
 // I condensatori si calcolano passo passo nel tempo (Eulero all'indietro).
 
 const VT = 0.025852 // tensione termica a circa 27 °C
+export const TX_VMIN = 8 // tensione minima di lavoro del trasmettitore 4–20 mA
 const GMIN = 1e-9 // piccolissima conduttanza verso massa: tiene "fermi" i nodi scollegati
 
 // Parametri dei componenti. I valori dei diodi danno circa la tensione di soglia indicata.
@@ -61,6 +62,9 @@ function bipole (p, vab, ctx) {
     case 'battery': return [(vab - p.value) / BATT_R, 1 / BATT_R]
     case 'gen': { const e = ctx.dc ? (p.offset || 0) : genV(p, ctx.t); return [(vab - e) / GEN_R, 1 / GEN_R] }
     case 'speaker': return [vab / SPEAKER_R, 1 / SPEAKER_R]
+    // trasmettitore 4–20 mA a due fili: regola la corrente (da a verso b) a p.value, se ai suoi morsetti ha almeno TX_VMIN;
+    // con meno tensione non ce la fa e si comporta come una resistenza
+    case 'tx': { const G = p.value / TX_VMIN; return vab < TX_VMIN ? [vab * G, G] : [p.value + (vab - TX_VMIN) * GMIN, GMIN] }
     case 'capacitor': { if (ctx.dc) return [vab * GMIN, GMIN]; const G = p.value / ctx.dt; return [G * (vab - (ctx.cap[p.id] || 0)), G] }
     case 'inductor': { if (ctx.dc) return [vab * 1e3, 1e3]; const G = ctx.dt / p.value; return [G * vab + (ctx.ind[p.id] || 0), G] }
     case 'led':

@@ -19,6 +19,7 @@ import * as An from './analogico'
 import * as Po from './potenza'
 import * as Bu from './bus'
 import * as Fw from './firmware'
+import * as Ms from './misure'
 
 const anim = (A, cap, Sim) => ({ C: ({ mode }) => (mode === 'play' && Sim) ? <Sim /> : <Fig caption={cap}><A /></Fig>, interactive: !!Sim })
 const vis = (C, interactive = false) => ({ C, interactive })
@@ -173,6 +174,14 @@ export const VIS = {
   'basso-consumo': vis(Fw.BassoConsumo, true),
   fft: vis(Fw.Fft, true),
   fpga: vis(Fw.Fpga, true),
+  'ponte-wheatstone': vis(Ms.PonteWheatstone, true),
+  'anello-4-20ma': vis(Ms.Anello420, true),
+  'amplificatore-termocoppia': vis(Ms.AmpTermocoppia, true),
+  termocamera: vis(Ms.Termocamera, true),
+  'radar-mmwave': vis(Ms.RadarFmcw, true),
+  ppg: vis(Ms.Ppg, true),
+  'encoder-assoluto': vis(Ms.EncoderAssoluto, true),
+  spettrometro: vis(Ms.Spettrometro, true),
 }
 
 export function Visual ({ k, mode }) {

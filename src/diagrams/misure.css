@@ -1,0 +1,10 @@
+/* Termocamera: onde infrarosse che scendono verso il pixel */
+@keyframes tcIr{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.tc-ir{animation:tcIr 1.2s linear infinite}
+/* PPG: l'arteriola si gonfia a ogni battito; la traccia scorre di un periodo */
+@keyframes ppgArt{0%{transform:scaleY(.7)}15%{transform:scaleY(1.3)}45%{transform:scaleY(1)}100%{transform:scaleY(.7)}}
+.ppg-art{animation:ppgArt 1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ppgScroll{from{transform:translateX(0)}to{transform:translateX(var(--pw))}}
+.ppg-scroll{animation:ppgScroll 1s linear infinite}
+.ppg-ray{animation:k-flow-ppg .8s linear infinite}
+@keyframes k-flow-ppg{to{stroke-dashoffset:-8}}

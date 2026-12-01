@@ -5,7 +5,7 @@
 import { useRef, useState } from 'preact/hooks'
 import { K } from '../diagrams/kit'
 import { LED_COLORS, LAMP, pins } from './sim'
-import { fmtR, fmtC, fmtV, fmtHz, fmtL, WAVES } from './explain'
+import { fmtR, fmtC, fmtV, fmtHz, fmtL, fmtI, WAVES } from './explain'
 
 const S = 56; const O = 28
 export const pt = (k) => { const [c, r] = k.split(',').map(Number); return [O + c * S, O + r * S] }
@@ -19,6 +19,7 @@ const Flow = ({ x1, y1, x2, y2, i }) => Math.abs(i) < 5e-5 ? null
   : <path class="k-flow" d={i > 0 ? `M${x1} ${y1} L${x2} ${y2}` : `M${x2} ${y2} L${x1} ${y1}`} stroke={K.cur} stroke-width="2.4" stroke-linecap="round" style={{ '--dur': flowDur(i) + 's' }} />
 
 export const valueLabel = (p) => {
+  if (p.hidden) return '?'
   switch (p.type) {
     case 'battery': return fmtV(p.value)
     case 'resistor': return fmtR(p.value)
@@ -29,6 +30,7 @@ export const valueLabel = (p) => {
     case 'gen': return `${fmtHz(p.f || 1)} · ${fmtV(p.value ?? 1)}`
     case 'inductor': return fmtL(p.value)
     case 'speaker': return '8 Ω'
+    case 'tx': return fmtI(p.value)
     default: return ''
   }
 }
@@ -62,6 +64,7 @@ function Body ({ p, x }) {
       <g class={I > 0.05 ? (x.i > 0 ? 'k-spin' : 'k-spin-rev') : ''} style={{ '--dur': Math.max(0.15, 0.06 / I) + 's', transformOrigin: 'center', transformBox: 'fill-box' }}><path d="M0 -8 V8 M-8 0 H8" stroke={K.cur} stroke-width="1.4" /></g>
       <text x="0" y="22" text-anchor="middle" fill={K.text} font-size="8" style={T}>M</text></g>
     case 'gen': return <g><circle r="13" fill="#1A1F2B" {...st} /><path d={p.wave === 'square' ? 'M-8 4 V-4 H0 V4 H8 V-4' : p.wave === 'triangle' ? 'M-8 3 L-4 -4 L0 3 L4 -4 L8 3' : p.wave === 'saw' ? 'M-8 4 L0 -4 V4 L8 -4' : 'M-8 0 C-6 -8 -2 -8 0 0 C2 8 6 8 8 0'} fill="none" stroke={K.light2} stroke-width="1.6" /><text x="-17" y="-9" fill={K.plus} font-size="11" style={T}>+</text></g>
+    case 'tx': return <g><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#1A1F2B" stroke={K.light2} stroke-width="1.6" /><text x="0" y="3" text-anchor="middle" fill={K.light2} font-size="7" style={T}>4–20</text></g>
     case 'inductor': return <path d="M-15 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0 a3.75 4 0 0 1 7.5 0" fill="none" stroke={K.ink} stroke-width="1.8" transform="translate(0 2)" />
     case 'speaker': { const a = Math.min(1, I / 0.1); return <g><path d="M-10 -6 H-3 V6 H-10 Z" fill="#1A1F2B" {...st} /><path d="M-3 -6 L7 -13 V13 L-3 6" fill="#1A1F2B" {...st} />{a > 0.02 && <path class="k-blink" d="M11 -8 Q15 0 11 8 M14 -12 Q20 0 14 12" fill="none" stroke={K.sound} stroke-width="1.4" opacity={0.4 + 0.6 * a} style={{ '--dur': '.6s' }} />}</g> }
     case 'switch': return <g><circle cx="-12" r="2.5" fill={K.ink} /><circle cx="12" r="2.5" fill={K.ink} />

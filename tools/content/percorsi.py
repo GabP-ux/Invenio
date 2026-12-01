@@ -214,4 +214,18 @@ paths = [
          ["watchdog", "Ripartire da soli se qualcosa si blocca."],
          ["bootloader", "Aggiornare il programma senza rischi."],
          ["basso-consumo", "Dormire per far durare la batteria."]]},
+    {"id": "misure", "name": "Misurare con precisione", "icon": "gauge", "color": "#F0B44C",
+     "goal": "Dai sensori semplici alle misure da laboratorio e da impianto: ponti, anelli di corrente, compensazioni e sensori ottici evoluti.",
+     "steps": [
+         ["estensimetro", "Una resistenza che cambia quando si deforma."],
+         ["ponte-wheatstone", "Il circuito che rende visibili variazioni minuscole."],
+         ["amplificatore-strumentazione", "Amplificare la differenza, ignorare il resto."],
+         ["anello-4-20ma", "Portare la misura lontano senza perderla."],
+         ["termocoppia", "Temperature altissime con due fili."],
+         ["amplificatore-termocoppia", "Correggere la giunzione fredda."],
+         ["encoder-assoluto", "Sapere la posizione appena acceso."],
+         ["termocamera", "Vedere il calore."],
+         ["radar-mmwave", "Sentire chi c'è, anche se sta fermo."],
+         ["ppg", "Il battito visto con la luce."],
+         ["spettrometro", "Scomporre la luce nei suoi colori."]]},
 ]

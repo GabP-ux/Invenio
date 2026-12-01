@@ -445,5 +445,38 @@ export const CHALLENGES = [
       return ok(`Lato 3,3 V: da ${fmtV(lv.min)} a ${fmtV(lv.max)}; lato 5 V: da ${fmtV(hv.min)} a ${fmtV(hv.max)}. Quando il microcontrollore tira giù, il MOSFET si accende e tira giù anche l'altro lato; a riposo è spento e ogni lato resta al suo livello.`)
     },
     learn: 'Il traslatore a un MOSFET (come il BSS138 dei moduli per Arduino) collega le linee solo quando una delle due è bassa: così ogni lato resta alla sua tensione.'
+  },
+  {
+    id: 'ponte-bilancia', topic: 'misure', title: 'Bilancia il ponte', card: 'ponte-wheatstone', level: 2,
+    goal: 'In basso a destra c\'è una resistenza di valore sconosciuto. R1 e R2 sono uguali (10 kΩ). Regola R3 finché il punto giallo (B, a destra) non ha la stessa tensione del punto di mezzo a sinistra (A): allora R3 vale quanto la resistenza misteriosa.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 5 }, W('w1', '0,1', '2,1'), W('w2', '2,1', '5,1'), W('w3', '0,5', '2,5'), W('w4', '2,5', '5,5'),
+      { id: 'r1', type: 'resistor', a: '2,1', b: '2,3', value: 10000 }, { id: 'r2', type: 'resistor', a: '2,3', b: '2,5', value: 10000 },
+      { id: 'r3', type: 'resistor', a: '5,1', b: '5,3', value: 3000 }, { id: 'rx', type: 'resistor', a: '5,3', b: '5,5', value: 6800, hidden: true }],
+    probe: '5,3',
+    param: { id: 'r3', key: 'value', label: 'Valore di R3', min: 1000, max: 15000, step: 100, init: 3000, fmt: (v) => fmtR(v) },
+    check: (r, P) => {
+      const d = r.v['5,3'] - r.v['2,3']; const R3 = P.find(p => p.id === 'r3').value
+      if (Math.abs(d) > 0.01) return no(`Tra B e A ci sono ${fmtV(d)}. ${d > 0 ? 'B è più in alto di A: R3 è più piccola della resistenza misteriosa, aumentala.' : 'B è più in basso di A: R3 è più grande della resistenza misteriosa, diminuiscila.'}`)
+      return ok(`Ponte bilanciato: A e B sono entrambi a ${fmtV(r.v['2,3'])}. Quindi R3 / Rx = R1 / R2 = 1, cioè la resistenza misteriosa vale ${fmtR(R3)}.`)
+    },
+    learn: 'A ponte bilanciato vale R1 / R2 = R3 / Rx: conoscendo tre resistenze si ricava la quarta. Così si misuravano le resistenze prima dei multimetri digitali.'
+  },
+  {
+    id: 'anello-4-20', topic: 'misure', title: 'Leggere un sensore 4–20 mA', card: 'anello-4-20ma', level: 3,
+    goal: 'Un trasmettitore di pressione regola la corrente dell\'anello da 4 mA (vuoto) a 20 mA (pieno), alimentato a 24 V. Arduino legge la tensione sul punto giallo con l\'ADC, da 0 a 5 V. Scegli la resistenza di lettura: a 20 mA non deve superare 5 V, e a 4 mA deve dare almeno 0,5 V, per non perdere risoluzione.',
+    parts: [{ id: 'b', type: 'battery', a: '0,1', b: '0,5', value: 24 }, W('w1', '0,1', '2,1'), { id: 'tx', type: 'tx', a: '2,1', b: '5,1', value: 0.012 }, W('w2', '5,1', '5,3'), W('w3', '5,5', '0,5')],
+    probe: '5,3',
+    slot: { id: 's', a: '5,3', b: '5,5', choices: [['47 Ω', { type: 'resistor', value: 47 }], ['220 Ω', { type: 'resistor', value: 220 }], ['470 Ω', { type: 'resistor', value: 470 }], ['1,5 kΩ', { type: 'resistor', value: 1500 }]] },
+    check: (r, P, run) => {
+      const R = P.find(p => p.id === 's').value
+      const at = (i) => run(ps => ps.map(p => p.id === 'tx' ? { ...p, value: i } : p))
+      const hi = at(0.02); const lo = at(0.004)
+      const ihi = hi.part.s.i; const vhi = hi.v['5,3']; const vlo = lo.v['5,3']
+      if (ihi < 0.0195) return no(`A pressione massima la corrente arriva solo a ${fmtI(ihi)}: con ${fmtR(R)} servirebbero ${fmtV(0.02 * R)} solo per la resistenza, e al trasmettitore non restano gli 8 V che gli servono per regolare.`)
+      if (vhi > 5) return no(`A 20 mA sulla resistenza ci sono ${fmtV(vhi)}: oltre i 5 V che l'ADC di Arduino sopporta.`)
+      if (vlo < 0.5) return no(`Funziona, ma la tensione va solo da ${fmtV(vlo)} a ${fmtV(vhi)}: usi meno di un quinto della scala dell'ADC e perdi risoluzione.`)
+      return ok(`Da ${fmtV(vlo)} (4 mA, vuoto) a ${fmtV(vhi)} (20 mA, pieno): dentro i 5 V e con buona parte della scala. La pressione si ricava con (V / ${fmtR(R)} − 4 mA) / 16 mA.`)
+    },
+    learn: 'Nell\'anello la corrente la decide il trasmettitore: la resistenza di lettura la trasforma in tensione con V = I × R. Va scelta perché il massimo stia nella scala dell\'ADC.'
   }
 ]

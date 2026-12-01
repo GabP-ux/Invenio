@@ -11,7 +11,7 @@ export const fmtC = (c) => c >= 1e-3 ? it(c * 1e6, 0) + ' µF' : c >= 1e-6 ? it(
 export const fmtHz = (f) => f >= 1000 ? it(f / 1000, 1) + ' kHz' : it(f, f < 10 ? 1 : 0) + ' Hz'
 export const fmtL = (l) => l >= 1 ? it(l, 1) + ' H' : it(l * 1000, 1) + ' mH'
 export const WAVES = { sine: 'sinusoide', square: 'quadra', triangle: 'triangolo', saw: 'dente di sega' }
-export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN', gen: 'Generatore di segnali', nmos: 'MOSFET', inductor: 'Bobina', speaker: 'Altoparlante' }
+export const NAMES = { wire: 'Filo', battery: 'Pila', resistor: 'Resistenza', led: 'LED', diode: 'Diodo', lamp: 'Lampadina', motor: 'Motore', switch: 'Interruttore', capacitor: 'Condensatore', npn: 'Transistor NPN', gen: 'Generatore di segnali', nmos: 'MOSFET', inductor: 'Bobina', speaker: 'Altoparlante', tx: 'Trasmettitore 4–20 mA' }
 
 // Stato di un singolo componente: { tone: 'ok'|'off'|'warn'|'bad', title, text }
 export function partState (p, r) {
@@ -24,7 +24,7 @@ export function partState (p, r) {
       return { tone: 'ok', title: `Eroga ${fmtI(x.i)}`, text: `Potenza fornita: ${fmtV(p.value)} × ${fmtI(x.i)} = ${fmtP(p.value * x.i)}.` }
     case 'resistor':
       if (x.p > 0.25) return { tone: 'warn', title: 'Scalda troppo', text: `Dissipa ${fmtP(x.p)}: una resistenza comune ne regge 0,25 W. Serve un valore più alto o una resistenza più grossa.` }
-      return { tone: I > 1e-6 ? 'ok' : 'off', title: fmtI(x.i), text: `Legge di Ohm: I = V ÷ R = ${fmtV(Math.abs(x.v))} ÷ ${fmtR(p.value)} = ${fmtI(x.i)}. Scalda ${fmtP(x.p)}.` }
+      return { tone: I > 1e-6 ? 'ok' : 'off', title: fmtI(x.i), text: `Legge di Ohm: I = V ÷ R = ${fmtV(Math.abs(x.v))} ÷ ${p.hidden ? 'R (sconosciuta)' : fmtR(p.value)} = ${fmtI(x.i)}. Scalda ${fmtP(x.p)}.` }
     case 'led': {
       const m = LED_COLORS[p.color || 'rosso']
       if (p.burnt) return { tone: 'bad', title: 'Bruciato', text: `Gli sono passati più di ${it(LED_MAX * 1000, 0)} mA. Un LED va sempre in serie a una resistenza: R = (tensione della pila − ${it(m.vf, 1)} V) ÷ 0,015 A circa.` }
@@ -55,6 +55,9 @@ export function partState (p, r) {
       return { tone: 'ok', title: `${WAVES[p.wave || 'sine']}, ${fmtHz(p.f || 1)}`, text: `Produce una tensione che cambia nel tempo: ${fmtV(p.value ?? 1)} di ampiezza${p.offset ? ` attorno a ${fmtV(p.offset)}` : ' attorno allo zero'}. Guarda le forme d'onda nell'oscilloscopio qui sotto.` }
     case 'inductor':
       return { tone: 'ok', title: fmtL(p.value), text: 'Si oppone ai cambiamenti di corrente. In continua è quasi un filo; a una frequenza f la sua impedenza è 2π × f × L, quindi cresce con la frequenza.' }
+    case 'tx':
+      if (Math.abs(x.v) < 7.9) return { tone: 'bad', title: 'Non regola', text: `Ai suoi morsetti restano solo ${fmtV(Math.abs(x.v))}: un trasmettitore a due fili ha bisogno di circa 8 V per lavorare. Il resto dell'anello si mangia troppa tensione, e la corrente scende a ${fmtI(I)} invece di ${fmtI(p.value)}.` }
+      return { tone: 'ok', title: `Regola ${fmtI(I)}`, text: `Misura la pressione e fa passare nell'anello una corrente tra 4 e 20 mA: in questo momento ${fmtI(I)}. Ai suoi morsetti ci sono ${fmtV(Math.abs(x.v))}, più degli 8 V che gli servono.` }
     case 'speaker':
       return { tone: I > 0.005 ? 'ok' : 'off', title: I > 0.005 ? 'Suona' : 'Muto', text: 'Una bobina da 8 Ω su una membrana: la corrente che cambia la fa vibrare. Tocca “Ascolta” per sentire che cosa arriva.' }
     case 'nmos': {

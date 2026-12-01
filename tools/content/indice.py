@@ -147,6 +147,12 @@ subs = {
     "firmware": ("mcu", "Firmware: tecniche di programmazione"),
     "dsp": ("mcu", "Elaborazione dei segnali (DSP)"),
     "fpga": ("mcu", "FPGA e logica programmabile"),
+    "condizionamento": ("sensori", "Condizionamento dei segnali dei sensori"),
+    "trasmettitori": ("sensori", "Trasmettitori e anelli 4–20 mA"),
+    "termocamere": ("sensori", "Sensori di immagine termica"),
+    "radar": ("rf", "Sensori radar"),
+    "biometrici": ("sensori", "Sensori biometrici: battito e ossigeno"),
+    "spettrali": ("sensori", "Sensori ottici – spettrali"),
 }
 principles = [
     {"id": "tempo-di-volo", "name": "Tempo di volo", "text": "Si misura quanto tempo impiega un segnale a viaggiare. Conoscendo la sua velocità si ricava la distanza.", "source": {"title": "Wikipedia – Time of flight", "url": "https://en.wikipedia.org/wiki/Time_of_flight"}},
@@ -222,4 +228,12 @@ principles = [
     {"id": "automa-stati", "name": "Automa a stati", "text": "Un sistema si trova sempre in uno di pochi stati ben definiti e passa all'altro solo quando succede un certo evento: così il comportamento è prevedibile e facile da controllare.", "source": {"title": "Wikipedia – Automa a stati finiti", "url": "https://it.wikipedia.org/wiki/Automa_a_stati_finiti"}},
     {"id": "multitasking", "name": "Multitasking", "text": "Un solo processore alterna velocemente più compiti, dando la precedenza a quelli più urgenti: sembra che li faccia tutti insieme.", "source": {"title": "Wikipedia – Multitasking", "url": "https://it.wikipedia.org/wiki/Multitasking"}},
     {"id": "fourier", "name": "Scomposizione in frequenze (Fourier)", "text": "Ogni segnale che si ripete si può scrivere come somma di sinusoidi a frequenze diverse: la trasformata di Fourier dice quanta ce n'è di ciascuna.", "source": {"title": "Wikipedia – Trasformata di Fourier", "url": "https://it.wikipedia.org/wiki/Trasformata_di_Fourier"}},
+    {"id": "ponte-bilanciato", "name": "Ponte bilanciato", "text": "Due partitori di tensione affiancati sulla stessa alimentazione: se sono uguali, tra i loro punti centrali non c'è tensione. Basta che una resistenza cambi di poco per far comparire una piccola differenza.", "source": {"title": "Wikipedia – Ponte di Wheatstone", "url": "https://it.wikipedia.org/wiki/Ponte_di_Wheatstone"}},
+    {"id": "anello-corrente", "name": "Anello di corrente", "text": "In un circuito in serie la corrente è la stessa in ogni punto: se l'informazione è una corrente, la resistenza dei fili non la cambia.", "source": {"title": "Wikipedia – Current loop", "url": "https://en.wikipedia.org/wiki/Current_loop"}},
+    {"id": "giunzione-fredda", "name": "Giunzione fredda", "text": "Una termocoppia misura una differenza di temperatura tra le sue due estremità. Per sapere quella della punta bisogna conoscere la temperatura dell'altra estremità e sommarla.", "source": {"title": "Wikipedia – Thermocouple", "url": "https://en.wikipedia.org/wiki/Thermocouple"}},
+    {"id": "radiazione-termica", "name": "Radiazione termica", "text": "Ogni corpo emette radiazione elettromagnetica in base alla sua temperatura: più è caldo, più ne emette e a lunghezze d'onda più corte. A temperatura ambiente è infrarosso invisibile.", "source": {"title": "Wikipedia – Radiazione termica", "url": "https://it.wikipedia.org/wiki/Radiazione_termica"}},
+    {"id": "fmcw", "name": "Rampa di frequenza (FMCW)", "text": "Si trasmette un'onda la cui frequenza sale in modo regolare. L'eco torna in ritardo, quindi con una frequenza un po' più bassa di quella che si sta trasmettendo: la differenza è proporzionale alla distanza.", "source": {"title": "Wikipedia – Continuous-wave radar", "url": "https://en.wikipedia.org/wiki/Continuous-wave_radar"}},
+    {"id": "assorbimento-luce", "name": "Assorbimento della luce", "text": "Una sostanza attraversata dalla luce ne assorbe una parte: più ce n'è sul percorso, meno luce passa. Sostanze diverse assorbono di più certi colori.", "source": {"title": "Wikipedia – Legge di Lambert-Beer", "url": "https://it.wikipedia.org/wiki/Legge_di_Lambert-Beer"}},
+    {"id": "codice-gray", "name": "Codice Gray", "text": "Un modo di numerare in binario in cui due numeri consecutivi differiscono per un solo bit: passando da uno all'altro non si possono leggere valori intermedi sbagliati.", "source": {"title": "Wikipedia – Codice Gray", "url": "https://it.wikipedia.org/wiki/Codice_Gray"}},
+    {"id": "spettro-luce", "name": "Spettro della luce", "text": "La luce è un miscuglio di lunghezze d'onda. Un prisma, un reticolo o dei filtri le separano, e si può misurare quanta luce c'è a ciascuna.", "source": {"title": "Wikipedia – Spettro visibile", "url": "https://it.wikipedia.org/wiki/Spettro_visibile"}},
 ]
